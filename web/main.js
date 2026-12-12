@@ -149,9 +149,9 @@ function renderRows() {
   resetComparison();
 }
 $('language').onchange = $('outcome').onchange = renderRows;
-for (const button of document.querySelectorAll('nav button')) button.onclick = () => {
+for (const button of document.querySelectorAll('nav [data-page]')) button.onclick = () => {
   page = button.dataset.page;
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b===button));
+  document.querySelectorAll('nav [data-page]').forEach(b=>b.classList.toggle('active', b===button));
   $('lab').hidden = page!=='lab';
   $('report').hidden = page!=='report';
   $('title').textContent = page==='lab' ? 'Decision playground' : 'Baseline evaluation';
@@ -159,29 +159,6 @@ for (const button of document.querySelectorAll('nav button')) button.onclick = (
   if (page==='report' && data) renderRows();
   else simulate();
 };
-function draw() {
-  const canvas = document.querySelector('canvas');
-  const w = canvas.clientWidth, h = canvas.clientHeight;
-  canvas.width = w*2;
-  canvas.height = h*2;
-  const ctx = canvas.getContext('2d');
-  ctx.scale(2,2);
-  const gradient = ctx.createLinearGradient(0,0,w,0);
-  gradient.addColorStop(0,'#00988800');
-  gradient.addColorStop(.55,'#14958b88');
-  gradient.addColorStop(1,'#14958b16');
-  ctx.strokeStyle = gradient;
-  ctx.lineWidth = .8;
-  for (let i=0;i<34;i++) {
-    ctx.beginPath();
-    ctx.moveTo(0,h*.64+i*.8);
-    ctx.bezierCurveTo(w*.4,h*.9-i*4,w*.46,10+i*6,w*.69,50+i*2.8);
-    ctx.bezierCurveTo(w*.82,18+i*3,w*.89,87-i*2,w,62+i*2);
-    ctx.stroke();
-  }
-}
-window.onresize = draw;
-draw();
 loadPreset();
 api('benchmark').then(result => {
   data = result;

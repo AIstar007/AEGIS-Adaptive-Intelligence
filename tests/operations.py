@@ -48,6 +48,7 @@ with sync_playwright() as p:
     t.select_option('[name=stage]', 'In progress')
     t.click('#save')
     expect(t.locator('#rows')).to_contain_text('In progress')
+    if t.locator(".menu").is_visible(): t.click(".menu")
     with t.expect_download() as download:
         t.click('#export')
     assert 'Reconciled' in download.value.path().read_text()

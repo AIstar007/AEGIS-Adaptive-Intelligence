@@ -7,19 +7,21 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/desk.css">
+<link rel="stylesheet" href="/shell.css">
+<script defer src="/shell.js"></script>
 <script defer src="/desk.js"></script>
 </head>
-<body>
+<body class="subpage">
 <header><div class="wrap bar">
-<a class="brand" style="display:flex;margin:0" href="/">‹ Dashboard</a>
+<b class="sectionName">Refund review</b>
 <nav><button class="active" id="reviewTab">Review</button><button id="historyTab">History</button></nav>
-<a class="labLink" href="/lab.html">Research lab ↗</a>
+
 </div></header>
 <main class="wrap">
 <section id="review">
-<div class="intro deskIntro"><div><small>SUPPORT OPERATIONS</small>
+<div class="panorama intro deskIntro"><div><small>SUPPORT OPERATIONS</small>
 <h1>Refund review desk</h1>
-<p>Check a request against your records before issuing a refund.</p></div>
+<p>Check eligibility against your payment records.</p></div>
 <button class="outline" id="import">Import orders</button></div>
 <dialog id="importDialog">
 <div class="row"><h2>Import orders</h2><button id="close" aria-label="Close">✕</button></div>
@@ -61,7 +63,7 @@
 </div></div>
 </section>
 <section id="history" hidden>
-<div class="intro"><small>ON THIS DEVICE</small><h1>Review history</h1><p>Clearing browser data removes saved reviews. Export a CSV to keep a copy.</p></div>
+<div class="panorama intro"><small>ON THIS DEVICE</small><h1>Review history</h1><p>Clearing browser data removes saved reviews. Export a CSV to keep a copy.</p></div>
 <div class="card"><div class="row"><h2 id="count"></h2><button class="link" id="export">Export all CSV</button></div>
 <input id="search" type="search" aria-label="Find order" placeholder="Find an order ID">
 <div class="scroll"><table><thead><tr><th>Reviewed</th><th>Order ID</th><th>Requested</th><th>Outcome</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>

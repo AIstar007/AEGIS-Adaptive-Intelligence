@@ -6,29 +6,17 @@
 <title>AEGIS · Support operations</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/operations.css">
+<link rel="stylesheet" href="/shell.css">
+<script defer src="/shell.js"></script>
 <script defer src="/config.js"></script>
 <script defer src="/operations.js"></script>
 </head>
 <body>
-<aside>
-<a class="logo" href="#dashboard"><img src="/favicon.svg" width="35" alt=""> AEGIS</a>
-<nav>
-<small>Workspace</small>
-<a href="#dashboard" data-icon="grid">Dashboard</a>
-<a href="#tickets" data-icon="ticket">Tickets <b id="badge"></b></a>
-<a href="/review.html" data-icon="shield">Refund review</a>
-<a href="#monitor" data-icon="pulse">Monitoring</a>
-<small>Tools</small>
-<a href="/lab.html" data-icon="lab">Research lab</a>
-<button id="export" data-icon="download">Export tickets</button>
-</nav>
-<div class="local"><span data-icon="disk">Local workspace</span><p>Tickets stay in this browser profile. Clearing site data removes them.</p></div>
-</aside>
 <main>
-<header><label data-icon="search"><input id="search" type="search" aria-label="Search tickets" placeholder="Search tickets, orders, owners…"><kbd>/</kbd></label>
+<header><div class="trail">Workspace <span> / </span> <b id="crumb">Dashboard</b></div><label data-icon="search"><input id="search" type="search" aria-label="Search tickets" aria-description="Search by subject, order ID or owner" placeholder="Search tickets…"><kbd>/</kbd></label>
 <a href="#monitor" id="health">Checking API</a></header>
 <div class="body">
-<div class="heading"><div><div class="eyebrow" id="date"></div><h1 id="title">Dashboard</h1></div>
+<div class="heading panorama"><div><div class="eyebrow" id="date"></div><h1 id="title">Operations overview</h1></div>
 <button id="create" class="primary" data-icon="plus">New ticket</button></div>
 <p role="alert" id="alert" hidden></p>
 <section id="dashboard">
@@ -36,7 +24,7 @@
 <div class="charts">
 <article><div class="row"><h2>Ticket activity</h2><select id="range" aria-label="Chart period"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select></div>
 <div class="legend"><span>Created</span><span>Resolved</span></div>
-<div id="volume"></div><p class="caption">Each resolution counts, including repeat resolutions.</p></article>
+<div id="volume"></div><p class="caption">Includes repeat resolutions.</p></article>
 <article><h2>Ticket status</h2><div class="mix"><div id="ring"></div><div id="stages"></div></div></article>
 </div>
 </section>
@@ -57,7 +45,7 @@
 <div id="samples"></div><div id="latency"></div><p id="healthDetail" aria-live="polite"></p></article>
 <article><h2>Resolution performance</h2><div id="performance"></div><p>Calculated from currently resolved tickets and their latest resolution. Reopened tickets count as active. Due dates use your local time.</p></article>
 </section>
-<footer>Local workspace · No payment actions · <a href="/review.html">Open refund review ↗</a></footer>
+<footer>Browser storage only · <a href="/review.html">Open refund review ↗</a></footer>
 </div>
 </main>
 <dialog id="editor">

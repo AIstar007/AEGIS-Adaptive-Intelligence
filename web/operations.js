@@ -1,21 +1,5 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const icons = {
- grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
- ticket:'M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z M15 5v3m0 3v2m0 3v3',
- shield:'M12 2 3 6q0 12 9 16 9-4 9-16z M8 11l3 3 5-5',
- pulse:'M2 12h5l3-9 4 18 3-9h5',
- lab:'M9 3h6m-5 0v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 14h8',
- download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
- disk:'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 1 0 18 0V6M3 12a9 3 0 1 0 18 0',
- search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
- plus:'M12 4v16M4 12h16',
- clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',
- check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
- alert:'M12 3 2 21h20zM12 9v5m0 3v.1'
-};
-const icon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
-document.querySelectorAll('[data-icon]').forEach(n=>n.insertAdjacentHTML('afterbegin',icon(n.dataset.icon)));
 const stages=['Open','In progress','Waiting','Resolved'];
 const priorities=['Urgent','High','Normal','Low'];
 const colors=['#5379d0','#7761b7','#cc8122','#128779'];
@@ -176,8 +160,9 @@ function queue(){
   const i=stages.indexOf(t.stage);
   return '<tr><td><button data-id="'+t.id+'">'+esc(t.subject)+'</button><span>'+number(t.id)+' · '+esc(t.order)+'</span></td><td>'+esc(t.priority)+'</td><td><em style="--bg:'+backgrounds[i]+';--fg:'+['#33589a','#64469c','#87540d','#096654'][i]+'">'+esc(t.stage)+'</em></td><td>'+esc(owner(t))+'</td><td class="'+(late(t)?'late':'')+'">'+(late(t)?'Overdue · ':'')+fmt(t.due)+'</td></tr>';
  }).join('');
+ $('queue').classList.toggle('noRows',!visible.length);
  $('empty').hidden=!!visible.length;
- $('empty').innerHTML=!tickets.length?'<strong>No tickets yet</strong>Start with a <button id="first">new ticket</button> or <a href="/review.html">check a refund</a>.':full?'No matching tickets.':'All tickets resolved.';
+ $('empty').innerHTML=!tickets.length?'<div class="emptyIcon">'+icon('ticket')+'</div><div><strong>No tickets yet</strong><button id="first">Create a ticket</button> or <a href="/review.html">review a refund</a> to get started.</div>':full?'No matching tickets.':'All tickets resolved.';
  if($('first'))$('first').onclick=()=>edit();
 }
 $('rows').onclick=e=>{if(e.target.dataset.id)edit(tickets.find(t=>String(t.id)===e.target.dataset.id))};
@@ -192,7 +177,7 @@ $('dashboard').onclick=e=>{
  const button=e.target.closest('[data-filter]');
  if(button)openQueue(button.dataset.filter);
 };
-document.querySelector('nav a[href="#tickets"]').onclick=()=>openQueue();
+document.querySelector('#rail a[href="#tickets"]').onclick=()=>openQueue();
 $('view').onclick=()=>openQueue();
 $('clear').onclick=()=>openQueue();
 $('filters').onchange=queue;
@@ -258,11 +243,12 @@ function route(){
  const hash=location.hash.slice(1);
  page=['tickets','monitor'].includes(hash)?hash:'dashboard';
  if(page!=='tickets')resetFilters();
- $('title').textContent={dashboard:'Dashboard',tickets:'Ticket queue',monitor:'Monitoring'}[page];
+ $('title').textContent={dashboard:'Operations overview',tickets:'Ticket queue',monitor:'Monitoring'}[page];
+ $('crumb').textContent=page==='dashboard'?'Dashboard':$('title').textContent;
  $('dashboard').hidden=page!=='dashboard';
  $('queue').hidden=page==='monitor';
  $('monitor').hidden=page!=='monitor';
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+page));
+ document.querySelectorAll('#rail nav a').forEach(a=>{const on=a.hash==='#'+page;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  render();
  if(hash.startsWith('new?')){
   history.replaceState(null,'',location.pathname);
