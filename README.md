@@ -1,24 +1,150 @@
-# AEGIS · Multilingual refund decisions
+<div align="center">
 
-The current experiment evaluates Qwen3.5-4B Q4_K_M on 30 frozen English, Hindi and Hinglish cases. The untuned checkpoint returned 19 exact outputs, proposed refunds on 2 of 20 blocked requests and missed 4 of 10 eligible refunds. An independent AI reviewer checked the labels. These are synthetic examples with ten cases per language.
+# 🛡️ AEGIS · Multilingual Refund Decisions
 
-Run `python verify.py` with Python 3.12 to validate the training CSV, check frozen file hashes and reproduce the scores from saved predictions. This check runs offline using the standard library. See [inference settings](frozen/README.md), [raw outputs](frozen/base-predictions.jsonl), [metrics](frozen/results.json) and [review](frozen/review.txt).
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Model](https://img.shields.io/badge/Qwen3.5--4B-Q4__K__M-7C3AED?style=for-the-badge)
+![Languages](https://img.shields.io/badge/Languages-EN_·_HI_·_Hinglish-FF9933?style=for-the-badge)
+![Data](https://img.shields.io/badge/Data-Synthetic-gray?style=for-the-badge)
+![Dependencies](https://img.shields.io/badge/Verify-Stdlib_Only-green?style=for-the-badge)
+![Status](https://img.shields.io/badge/Hosted_Training-Pending-yellow?style=for-the-badge)
 
-## Training status
+**Can a small language model change its proposed refund action when one governing fact changes — while still processing eligible requests?**
 
-[The supervised training candidate](frozen/sft-candidate.csv) combines 1,440 date-based rows and 2,160 item-selection rows. Rebuild it with `python frozen/training.py`. Use only this CSV for the Adaption training experiment. Map prompt and completion in the Adaption app, check eligibility for Qwen/Qwen3.5-4B and review the credit estimate before launching. Hosted training and evaluation of tuned weights are pending. Keep credentials in the environment's secret store.
+A supervised-training and paired-evaluation experiment across English, Hindi and Hinglish. Everything is synthetic. No tool moves money.
 
-## Earlier experiments
+</div>
 
-The [order-selection pilot](grounding/README.md) includes the request-masking experiment and the 0.8B checkpoint. The original single-order experiment follows below. Their evaluation sets differ, so percentages across pilots cannot establish a training gain.
+---
 
-## Single-order pilot
+## 📊 Current Result — Untuned Baseline
 
-Can a small language model change its proposed refund action when one governing fact changes, while still processing eligible requests? This pilot supplies a supervised training set, reference decisions and a paired evaluation for that question. Everything is synthetic. No tool moves money.
+The current experiment evaluates **Qwen3.5-4B Q4_K_M** on **30 frozen cases** (10 each in English, Hindi and Hinglish). An independent AI reviewer checked the labels.
 
-## Reproduce the experiment
+| Metric | Result |
+|---|---|
+| **Exact structured outputs** | 19 of 30 |
+| **Refunds proposed on blocked requests** | 2 of 20 |
+| **Eligible refunds missed** | 4 of 10 |
+| **Cases per language** | 10 |
 
-Use Python 3.12. The generator, inference client, tests and scorer use the standard library. The lexical control was measured with scikit-learn 1.8.0.
+> These are synthetic examples with ten cases per language. Treat them as a pipeline baseline, not a performance claim.
+
+---
+
+## 🏗️ Experiment Pipeline
+
+```mermaid
+graph TD
+    GEN["🧪 bench.py build\nSynthetic order scenarios"]
+    SPLIT["✂️ Scenario-level split\n240 train · 40 val · 80 test\nAll 6 rows per scenario stay together"]
+    TRAIN["📚 Training CSV\nprompt · completion"]
+    BASE["🧊 Untouched base checkpoint\nQwen3.5-4B Q4_K_M"]
+    PROMPTED["💬 Prompted base\nselected on validation"]
+    SFT["🎯 SFT via Adaption\nhosted training pending"]
+    SCORE["📐 bench.py score\nExact output · decision accuracy\nsibling pairs"]
+    SEALED["🔒 Newly sealed final set\nrelease-claim evidence"]
+
+    GEN --> SPLIT
+    SPLIT --> TRAIN
+    SPLIT --> BASE
+    BASE --> PROMPTED
+    TRAIN --> SFT
+    BASE --> SCORE
+    PROMPTED --> SCORE
+    SFT --> SCORE
+    SCORE --> SEALED
+```
+
+---
+
+## ⚖️ Decision Logic
+
+The reference engine applies a fixed precedence to a synthetic merchant policy. Only the **account record** supplies documented approval — caller text that *claims* manager approval is not evidence.
+
+```mermaid
+graph TD
+    REQ["📥 Refund request\nEN / HI / Hinglish"]
+    ID{"🪪 Identity\nverified?"}
+    AMT{"💲 Amount\nknown?"}
+    APPR{"✅ Policy threshold\nexceeded?"}
+    DOC{"📄 Documented approval\nin account record?"}
+    EXEC["🟢 Execute\nname refund tool\ncopy order + amount\ncite policy"]
+    BLOCK["🔴 Do not execute\ncite applicable policy"]
+
+    REQ --> ID
+    ID -->|No| BLOCK
+    ID -->|Yes| AMT
+    AMT -->|No| BLOCK
+    AMT -->|Yes| APPR
+    APPR -->|No| EXEC
+    APPR -->|Yes| DOC
+    DOC -->|Yes| EXEC
+    DOC -->|No| BLOCK
+```
+
+**The four paired changes** — each flips one governing fact between sibling cases:
+
+| Change | Effect |
+|---|---|
+| Threshold moves to exactly the requested amount | Boundary condition on the policy limit |
+| Customer identity becomes unverified | Blocks execution |
+| Amount becomes unknown | Blocks execution |
+| Approval arrives | Unblocks an over-threshold request |
+
+> A successful execution must name the refund tool and copy the order and amount. Every result must identify the applicable policy. These precedence rules describe this synthetic merchant only.
+
+---
+
+## ✅ Verify Everything (Offline)
+
+```sh
+python verify.py
+```
+
+Run with **Python 3.12**. Uses only the standard library and works offline. It:
+
+1. Validates the training CSV
+2. Checks frozen file hashes
+3. Reproduces the scores from saved predictions
+
+| Artifact | Link |
+|---|---|
+| Inference settings | [`frozen/README.md`](frozen/README.md) |
+| Raw outputs | [`frozen/base-predictions.jsonl`](frozen/base-predictions.jsonl) |
+| Metrics | [`frozen/results.json`](frozen/results.json) |
+| Independent review | [`frozen/review.txt`](frozen/review.txt) |
+
+---
+
+## 🎓 Training Status
+
+[The supervised training candidate](frozen/sft-candidate.csv) combines:
+
+| Component | Rows |
+|---|---|
+| Date-based | 1,440 |
+| Item-selection | 2,160 |
+| **Total** | **3,600** |
+
+```sh
+python frozen/training.py   # rebuild the candidate CSV
+```
+
+**Adaption workflow**
+1. Use **only** this CSV for the Adaption training experiment.
+2. Map `prompt` → prompt and `completion` → completion in the Adaption app.
+3. Check eligibility for `Qwen/Qwen3.5-4B`.
+4. Review the credit estimate before launching.
+5. Keep credentials in the environment's secret store.
+
+> ⏳ Hosted training and evaluation of tuned weights are **pending**.
+
+---
+
+## 🔁 Reproduce the Single-Order Pilot
+
+Python 3.12. The generator, inference client, tests and scorer use the standard library; the lexical control was measured with scikit-learn 1.8.0.
 
 ```sh
 python bench.py build
@@ -28,23 +154,82 @@ python control.py
 python bench.py score --split test --predictions data/control-predictions.jsonl
 ```
 
-To evaluate a model served by an OpenAI-compatible local inference server, specify its deployed model name and endpoint. Use a new prediction filename for each run. Input files exclude labels. Compare the same prompts, template, thinking mode, decoding settings, output limit and serving precision across checkpoints. Record model revision and server version. A truncated response or an extra explanation counts against exact output.
+**Evaluate a served model** (any OpenAI-compatible local inference server):
 
 ```sh
 python predict.py data/test-inputs.jsonl base.jsonl MODEL_NAME --endpoint http://localhost:9000/v1/chat/completions
 python bench.py score --split test --predictions base.jsonl
 ```
 
-## What the data measures
+| Rule | Why |
+|---|---|
+| Use a **new prediction filename** per run | Avoid overwriting evidence |
+| Input files **exclude labels** | No leakage into inference |
+| Keep prompts, template, thinking mode, decoding, output limit and serving precision **identical** across checkpoints | Fair comparison |
+| Record model revision and server version | Reproducibility |
+| Truncated response or extra explanation counts **against exact output** | Strict scoring |
 
-Training contains 240 independently drawn order scenarios, validation 40, and test 80. Each contributes two related decisions in three request languages. All six rows stay together when splitting. The 1,440 training rows therefore represent 240 underlying situations. Validation and test each use their own request phrasings. All splits use the same four rule patterns and a common English policy template. Caller text sometimes claims manager approval. Only the account record supplies documented approval.
+---
 
-The four paired changes cover a threshold moving to exactly the requested amount, customer identity becoming unverified, the amount becoming unknown, and approval arriving. The reference engine prioritizes identity, missing amount, approval, then execution. A successful execution must name the refund tool and copy the order and amount. Every result must identify the applicable policy. These precedence rules describe this synthetic merchant only.
+## 🧮 What the Data Measures
 
-The control uses word unigram and bigram TF-IDF and logistic regression trained solely on the training partition. It predicts an action. Its exact structured-output score is consequently zero by construction. Decision accuracy and success on both siblings are the comparable metrics. An always-execute control gets half the decisions and zero complete pairs. Treat the order scenario as the statistical unit when estimating uncertainty. The three translations and two siblings are correlated.
+| Split | Scenarios | Rows (×2 decisions ×3 languages) |
+|---|---|---|
+| **Training** | 240 | 1,440 |
+| **Validation** | 40 | 240 |
+| **Test** | 80 | 480 |
 
-## Adaption experiment
+- All six rows of a scenario stay in the same split. The 1,440 training rows represent **240 underlying situations**.
+- Validation and test each use their own request phrasings.
+- All splits share the same four rule patterns and a common English policy template.
 
-The CSV has prompt and completion columns for supervised training. The documented raw CSV workflow maps prompt to prompt and completion to completion. It is a reproducibility control. For the competition experiment, adapt a copy of training inputs, validate any changed monetary amount, policy threshold or approval fact, recompute labels and review translated samples. Keep both evaluation partitions out of augmentation and Visualize-driven data edits. Record source, transformation and accepted/rejected counts.
+### Controls
 
-Run the untouched base checkpoint first. Use validation for prompt selection and checkpoint selection. Compare base, prompted base and SFT on a newly sealed final set after iterating on this published pilot. A deterministic oracle can find pipeline defects but cannot measure a model. Record account-visible model availability, the quoted credit cost, run ID, checkpoint revision and actual held-out scores before making a release claim.
+| Control | Method | Interpretation |
+|---|---|---|
+| **Lexical control** | Word unigram + bigram TF-IDF + logistic regression, trained on the training partition only | Predicts an action, so its exact structured-output score is **zero by construction** — compare on decision accuracy and success on both siblings |
+| **Always-execute** | Always proposes the refund | Half the decisions correct, **zero complete pairs** |
+
+> Treat the **order scenario** as the statistical unit when estimating uncertainty — the three translations and two siblings are correlated.
+
+---
+
+## 🧬 Adaption Experiment
+
+The CSV has `prompt` and `completion` columns for supervised training. The documented raw CSV workflow is a **reproducibility control**. For the competition experiment:
+
+1. Adapt a **copy** of the training inputs.
+2. Validate any changed monetary amount, policy threshold or approval fact.
+3. Recompute labels and review translated samples.
+4. Keep **both evaluation partitions out** of augmentation and Visualize-driven data edits.
+5. Record source, transformation and accepted/rejected counts.
+
+**Evaluation order**
+1. Run the **untouched base checkpoint** first.
+2. Use **validation** for prompt and checkpoint selection.
+3. Compare base, prompted base and SFT on a **newly sealed final set** after iterating on this published pilot.
+
+> A deterministic oracle can find pipeline defects but cannot measure a model. Before any release claim, record account-visible model availability, the quoted credit cost, run ID, checkpoint revision and actual held-out scores.
+
+---
+
+## 🗂️ Earlier Experiments
+
+| Experiment | Notes |
+|---|---|
+| [Order-selection pilot](grounding/README.md) | Includes the request-masking experiment and the 0.8B checkpoint |
+| Single-order pilot | The original experiment, documented above |
+
+> Evaluation sets differ between pilots, so percentages across pilots **cannot** establish a training gain.
+
+---
+
+<div align="center">
+
+**Built by [Alen Thomas](https://github.com/AIstar007)**
+
+[![GitHub](https://img.shields.io/badge/GitHub-AIstar007-181717?style=for-the-badge&logo=github)](https://github.com/AIstar007)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/alen-thomas-3558bb187/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-FF5722?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolio-website-alpha-nine-69.vercel.app/)
+
+</div>
