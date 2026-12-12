@@ -13,10 +13,12 @@ from typing import Literal
 
 from bench import label, decision_object
 from frozen.metrics import read, grade
+from training_api import router as training_router
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "frozen"
 app = FastAPI(title="AEGIS")
+app.include_router(training_router)
 app.add_middleware(CORSMiddleware, allow_origins=[os.getenv("WEB_ORIGIN", "")],
                    allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-Demo-Key"])
 inputs = read(DATA / "inputs.jsonl")

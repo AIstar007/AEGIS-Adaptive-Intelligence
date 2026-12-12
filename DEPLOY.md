@@ -23,3 +23,15 @@ On Render only, set HF_TOKEN to a Hugging Face inference token, DEMO_KEY to a se
 The default endpoint is https://router.huggingface.co/v1/chat/completions. Verify provider support for each model, especially custom checkpoints. For a dedicated endpoint, set HF_CHAT_URL to its trusted HTTPS chat completions URL. Both models must be served by that endpoint for simultaneous live comparison. Configure only TUNED_MODEL to compare a live tuned response against a saved baseline in Evaluation. Verify chat template compatibility and disable thinking in the provider configuration if necessary.
 
 Live responses are displayed as untrusted JSON. Model calls never trigger payments. The recorded scores stay tied to the original quantized checkpoint. Rerun the frozen benchmark under matched serving settings before claiming an improvement.
+
+## Adaption training on Render
+
+Open the [API service](https://dashboard.render.com/web/srv-dcespv7f3r2c73etrc5g) and choose **Environment → Edit → Add variable**. Set ADAPTION_API_KEY to a fresh Adaption API key. Set TRAINING_ADMIN_KEY to a different, randomly generated secret of at least 32 characters. Keep it separate from DEMO_KEY. Save and deploy. Keep APPROVED_TRAINING_DATASET_ID unset until the price has been reviewed.
+
+Use [Render API docs](https://aegis-refund-api.onrender.com/docs) directly. Choose **Authorize**, enter only the training admin secret in X-Training-Key and click Authorize. Use Try it out → Execute on these routes.
+
+1. GET /api/training/check reads the account model catalog. Check that Qwen/Qwen3.5-4B supports supervised LoRA training.
+2. POST /api/training/datasets creates a new raw dataset from frozen/sft-candidate.csv. Run once and retain the dataset ID. If interrupted, check the Adaption dashboard for the existing upload before retrying. This raw control skips Adaptive Data.
+3. GET /api/training/datasets/{dataset_id} reports processing and recommended settings for 3,600 rows. Review the actual AutoScientist credit quote in Adaption for instruction training with LoRA and zero augmentation. The API does not enforce a spending cap. For guaranteed review at purchase time, confirm directly in Adaption and skip step 4.
+4. Optional paid API launch after approval only. Set APPROVED_TRAINING_DATASET_ID on Render to the exact reviewed upload ID and redeploy. POST /api/training/datasets/{dataset_id}/train requires the JSON body `{"confirm":"START ONE PAID RUN"}`. Record the run ID and remove the approval variable after launch. Existing runs for that dataset are returned instead of launching another. Check the dashboard after a timeout.
+5. GET /api/training/runs/{run_id} reports status and checkpoint availability. Use the Adaption dashboard to export and review the checkpoint before serving it. Log out of the API docs when done.
