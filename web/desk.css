@@ -1,0 +1,29 @@
+.deskIntro{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.outline{background:white;color:var(--teal);padding:11px 20px;border:1px solid #9ebbb9;border-radius:9px}
+.outline:hover{background:#e2f4ef}
+[hidden]{display:none!important}
+#caseForm>label:not(.switch){margin-top:18px}
+.numbers{margin:18px 0;gap:14px}
+input:read-only:not([type=checkbox]){background:#f5f8f8}
+.assessment{display:flex;flex-direction:column}
+.balance{background:#edf7f5;padding:18px 20px;margin:22px 0 0;color:#26595b;border-radius:12px}
+.balance strong{font-size:30px;display:block;letter-spacing:-1px}
+#empty{text-align:center;margin:auto;padding:40px 8%}
+#empty h3{font-size:20px;margin:12px auto 6px}
+#empty p{max-width:340px;margin:auto}
+#locale{width:auto;margin:0;font-size:13px;padding:6px}
+#reply{margin:15px 0 6px;color:var(--ink);line-height:1.7}
+.note{margin-top:auto;padding-top:24px}
+#assessment{padding-bottom:12px}
+#problem,#importError{color:#973915;margin-top:10px}
+dialog{width:min(480px,95vw);border:0;border-radius:16px;color:inherit;padding:26px}
+dialog::backdrop{background:#0c283477}
+dialog p,#search,#none{margin:18px 0}
+td button{min-width:0;margin:4px 12px 4px 0;color:var(--teal)}
+td:last-child{min-width:145px}
+td{overflow-wrap:anywhere}
+input,select{min-width:0}
+.numbers label{min-width:0}
+@media(max-width:560px){.bar .labLink{display:block;font-size:12px}.bar{gap:10px}.brand{letter-spacing:0}nav{gap:10px}nav button{font-size:13px}.deskIntro{gap:14px}.numbers{grid-template-columns:1fr}.assessment{min-width:0}}
+@media(max-width:800px){.bar .labLink{display:block;margin-left:auto}}
+#reply{overflow-wrap:anywhere}

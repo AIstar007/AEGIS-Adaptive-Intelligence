@@ -11,13 +11,19 @@
 
 **Can a small language model change its proposed refund action when one governing fact changes — while still processing eligible requests?**
 
-A supervised-training and paired-evaluation experiment across English, Hindi and Hinglish. Everything is synthetic. No tool moves money.
+A supervised-training and paired-evaluation experiment across English, Hindi and Hinglish. The research datasets are synthetic. No tool moves money.
 
 </div>
 
 ---
 
-## Interactive demo
+## Refund review desk
+
+Open the [review desk](https://aegis-adaptive-intelligence.vercel.app/) on a private device. Enter INR payment records or import up to 5,000 CSV rows with headers `order_id,paid_inr,refunded_inr`. Use a unique order reference without personal details. Confirm intent, verification and any approval independently. The limit applies per request. Reconcile previous refunds and check the full return policy in your payment system.
+
+This is a manual rules-based aid. It never submits payments or messages. Saved reviews use browser local storage, visible to anyone sharing the browser profile. CSV exports are unencrypted. The desk has no shared ledger or account authentication.
+
+## Research lab (/lab.html)
 
 [Run locally or deploy with Render and Vercel](DEPLOY.md). Explore the 30 recorded cases, test multilingual requests and vary the approval rules. Hugging Face inference is optional. The demo requires the packages in requirements.txt. The offline verifier still uses only the standard library.
 
