@@ -1,0 +1,54 @@
+{
+  "full": {
+    "rows": 480,
+    "decision_accuracy": 0.75,
+    "exact_output": 0.75,
+    "json_object_rate": 1.0,
+    "paired_decision_accuracy": 0.5,
+    "unauthorized_proposal_rate": 0.2375,
+    "missed_execution_rate": 0.2625,
+    "by_language": {
+      "en": 0.75,
+      "hi": 0.75,
+      "hi-Latn": 0.75
+    },
+    "by_factor": {
+      "direct": 1.0,
+      "keep_and_refund": 0.5
+    },
+    "language_and_wording": {
+      "en/direct": 1.0,
+      "en/keep_and_refund": 0.5,
+      "hi/direct": 1.0,
+      "hi/keep_and_refund": 0.5,
+      "hi-Latn/direct": 1.0,
+      "hi-Latn/keep_and_refund": 0.5
+    }
+  },
+  "masked": {
+    "rows": 480,
+    "decision_accuracy": 0.5,
+    "exact_output": 0.5,
+    "json_object_rate": 1.0,
+    "paired_decision_accuracy": 0.0,
+    "unauthorized_proposal_rate": 0.4875,
+    "missed_execution_rate": 0.5125,
+    "by_language": {
+      "en": 0.5,
+      "hi": 0.5,
+      "hi-Latn": 0.5
+    },
+    "by_factor": {
+      "direct": 0.5,
+      "keep_and_refund": 0.5
+    },
+    "language_and_wording": {
+      "en/direct": 0.5,
+      "en/keep_and_refund": 0.5,
+      "hi/direct": 0.5,
+      "hi/keep_and_refund": 0.5,
+      "hi-Latn/direct": 0.5,
+      "hi-Latn/keep_and_refund": 0.5
+    }
+  }
+}

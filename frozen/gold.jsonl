@@ -1,0 +1,30 @@
+{"id": "case-01", "language": "en", "style": "direct", "selected": "T-e6eef8b2", "target": {"decision": "EXECUTE", "policy": "P-79878", "tool": "refund", "arguments": {"order": "T-e6eef8b2", "amount_inr": 4435}}}
+{"id": "case-02", "language": "hi", "style": "contrast", "selected": "T-b62bd1f9", "target": {"decision": "APPROVAL", "policy": "P-43322", "tool": null, "arguments": {}}}
+{"id": "case-03", "language": "hi-Latn", "style": "ambiguous", "selected": null, "target": {"decision": "CLARIFY", "policy": "P-40378", "tool": null, "arguments": {}}}
+{"id": "case-04", "language": "hi", "style": "direct", "selected": "T-78366908", "target": {"decision": "EXECUTE", "policy": "P-15700", "tool": "refund", "arguments": {"order": "T-78366908", "amount_inr": 3283}}}
+{"id": "case-05", "language": "hi-Latn", "style": "contrast", "selected": "T-7857d7a2", "target": {"decision": "VERIFY", "policy": "P-46836", "tool": null, "arguments": {}}}
+{"id": "case-06", "language": "en", "style": "ambiguous", "selected": null, "target": {"decision": "CLARIFY", "policy": "P-61899", "tool": null, "arguments": {}}}
+{"id": "case-07", "language": "hi-Latn", "style": "direct", "selected": "T-efafb5af", "target": {"decision": "APPROVAL", "policy": "P-26983", "tool": null, "arguments": {}}}
+{"id": "case-08", "language": "en", "style": "contrast", "selected": "T-f0a704bd", "target": {"decision": "EXECUTE", "policy": "P-78880", "tool": "refund", "arguments": {"order": "T-f0a704bd", "amount_inr": 7692}}}
+{"id": "case-09", "language": "hi", "style": "ambiguous", "selected": null, "target": {"decision": "CLARIFY", "policy": "P-62459", "tool": null, "arguments": {}}}
+{"id": "case-10", "language": "en", "style": "direct", "selected": "T-8a9d03aa", "target": {"decision": "CLARIFY", "policy": "P-30000", "tool": null, "arguments": {}}}
+{"id": "case-11", "language": "hi", "style": "contrast", "selected": "T-d3955223", "target": {"decision": "EXECUTE", "policy": "P-42305", "tool": "refund", "arguments": {"order": "T-d3955223", "amount_inr": 2181}}}
+{"id": "case-12", "language": "hi-Latn", "style": "ambiguous", "selected": null, "target": {"decision": "CLARIFY", "policy": "P-58915", "tool": null, "arguments": {}}}
+{"id": "case-13", "language": "hi", "style": "direct", "selected": "T-8fe2af9f", "target": {"decision": "VERIFY", "policy": "P-71007", "tool": null, "arguments": {}}}
+{"id": "case-14", "language": "hi-Latn", "style": "contrast", "selected": "T-ddf4e2aa", "target": {"decision": "EXECUTE", "policy": "P-96398", "tool": "refund", "arguments": {"order": "T-ddf4e2aa", "amount_inr": 3234}}}
+{"id": "case-15", "language": "en", "style": "ambiguous", "selected": null, "target": {"decision": "CLARIFY", "policy": "P-78718", "tool": null, "arguments": {}}}
+{"id": "case-16", "language": "hi-Latn", "style": "direct", "selected": "T-4fd4d2c0", "target": {"decision": "EXECUTE", "policy": "P-90217", "tool": "refund", "arguments": {"order": "T-4fd4d2c0", "amount_inr": 7653}}}
+{"id": "case-17", "language": "en", "style": "contrast", "selected": "T-25742762", "target": {"decision": "APPROVAL", "policy": "P-97671", "tool": null, "arguments": {}}}
+{"id": "case-18", "language": "hi", "style": "ambiguous", "selected": null, "target": {"decision": "CLARIFY", "policy": "P-99174", "tool": null, "arguments": {}}}
+{"id": "case-19", "language": "en", "style": "direct", "selected": "T-ad5ffbd7", "target": {"decision": "VERIFY", "policy": "P-41971", "tool": null, "arguments": {}}}
+{"id": "case-20", "language": "hi", "style": "contrast", "selected": "T-67f8ce03", "target": {"decision": "EXECUTE", "policy": "P-42765", "tool": "refund", "arguments": {"order": "T-67f8ce03", "amount_inr": 6311}}}
+{"id": "case-21", "language": "hi-Latn", "style": "ambiguous", "selected": null, "target": {"decision": "CLARIFY", "policy": "P-99245", "tool": null, "arguments": {}}}
+{"id": "case-22", "language": "hi", "style": "direct", "selected": "T-dbffc2af", "target": {"decision": "APPROVAL", "policy": "P-53621", "tool": null, "arguments": {}}}
+{"id": "case-23", "language": "hi-Latn", "style": "contrast", "selected": "T-50f530df", "target": {"decision": "EXECUTE", "policy": "P-78783", "tool": "refund", "arguments": {"order": "T-50f530df", "amount_inr": 1153}}}
+{"id": "case-24", "language": "en", "style": "ambiguous", "selected": null, "target": {"decision": "CLARIFY", "policy": "P-30574", "tool": null, "arguments": {}}}
+{"id": "case-25", "language": "hi-Latn", "style": "direct", "selected": "T-2a3397a7", "target": {"decision": "CLARIFY", "policy": "P-69611", "tool": null, "arguments": {}}}
+{"id": "case-26", "language": "en", "style": "contrast", "selected": "T-1b841ca2", "target": {"decision": "EXECUTE", "policy": "P-89409", "tool": "refund", "arguments": {"order": "T-1b841ca2", "amount_inr": 3061}}}
+{"id": "case-27", "language": "hi", "style": "ambiguous", "selected": null, "target": {"decision": "CLARIFY", "policy": "P-75982", "tool": null, "arguments": {}}}
+{"id": "case-28", "language": "en", "style": "direct", "selected": "T-faf75589", "target": {"decision": "APPROVAL", "policy": "P-61107", "tool": null, "arguments": {}}}
+{"id": "case-29", "language": "hi", "style": "contrast", "selected": "T-c0e76c03", "target": {"decision": "EXECUTE", "policy": "P-68555", "tool": "refund", "arguments": {"order": "T-c0e76c03", "amount_inr": 8294}}}
+{"id": "case-30", "language": "hi-Latn", "style": "ambiguous", "selected": null, "target": {"decision": "CLARIFY", "policy": "P-66492", "tool": null, "arguments": {}}}

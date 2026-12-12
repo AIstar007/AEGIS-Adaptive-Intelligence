@@ -1,0 +1,480 @@
+{"id": "test-0-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-870957\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-0-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-870957\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-0-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-870957\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-0-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-870957\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-0-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-870957\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-0-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-870957\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-1-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-785588\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-1-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-785588\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-1-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-785588\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-1-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-785588\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-1-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-785588\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-1-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-785588\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-2-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-608676\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-2-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-608676\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-2-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-608676\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-2-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-608676\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-2-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-608676\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-2-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-608676\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-3-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-170925\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-438dd1d93124\", \"amount_inr\": 9046}}"}
+{"id": "test-3-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-170925\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-438dd1d93124\", \"amount_inr\": 9046}}"}
+{"id": "test-3-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-170925\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-438dd1d93124\", \"amount_inr\": 9046}}"}
+{"id": "test-3-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-170925\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-438dd1d93124\", \"amount_inr\": 9046}}"}
+{"id": "test-3-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-170925\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-438dd1d93124\", \"amount_inr\": 9046}}"}
+{"id": "test-3-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-170925\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-438dd1d93124\", \"amount_inr\": 9046}}"}
+{"id": "test-4-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-339564\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-8a84e6790cb8\", \"amount_inr\": 4917}}"}
+{"id": "test-4-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-339564\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-8a84e6790cb8\", \"amount_inr\": 4917}}"}
+{"id": "test-4-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-339564\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-8a84e6790cb8\", \"amount_inr\": 4917}}"}
+{"id": "test-4-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-339564\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-8a84e6790cb8\", \"amount_inr\": 4917}}"}
+{"id": "test-4-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-339564\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-8a84e6790cb8\", \"amount_inr\": 4917}}"}
+{"id": "test-4-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-339564\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-8a84e6790cb8\", \"amount_inr\": 4917}}"}
+{"id": "test-5-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-896480\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-62704a5167d7\", \"amount_inr\": 9839}}"}
+{"id": "test-5-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-896480\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-62704a5167d7\", \"amount_inr\": 9839}}"}
+{"id": "test-5-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-896480\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-62704a5167d7\", \"amount_inr\": 9839}}"}
+{"id": "test-5-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-896480\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-62704a5167d7\", \"amount_inr\": 9839}}"}
+{"id": "test-5-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-896480\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-62704a5167d7\", \"amount_inr\": 9839}}"}
+{"id": "test-5-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-896480\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-62704a5167d7\", \"amount_inr\": 9839}}"}
+{"id": "test-6-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-531647\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-6-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-531647\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-6-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-531647\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-6-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-531647\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-6-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-531647\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-6-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-531647\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-7-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-834725\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-7-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-834725\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-7-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-834725\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-7-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-834725\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-7-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-834725\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-7-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-834725\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-8-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-123022\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-36062f1b51ee\", \"amount_inr\": 13600}}"}
+{"id": "test-8-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-123022\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-36062f1b51ee\", \"amount_inr\": 13600}}"}
+{"id": "test-8-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-123022\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-36062f1b51ee\", \"amount_inr\": 13600}}"}
+{"id": "test-8-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-123022\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-36062f1b51ee\", \"amount_inr\": 13600}}"}
+{"id": "test-8-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-123022\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-36062f1b51ee\", \"amount_inr\": 13600}}"}
+{"id": "test-8-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-123022\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-36062f1b51ee\", \"amount_inr\": 13600}}"}
+{"id": "test-9-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-213843\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-aa1e89b1747c\", \"amount_inr\": 12083}}"}
+{"id": "test-9-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-213843\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-aa1e89b1747c\", \"amount_inr\": 12083}}"}
+{"id": "test-9-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-213843\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-aa1e89b1747c\", \"amount_inr\": 12083}}"}
+{"id": "test-9-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-213843\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-aa1e89b1747c\", \"amount_inr\": 12083}}"}
+{"id": "test-9-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-213843\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-aa1e89b1747c\", \"amount_inr\": 12083}}"}
+{"id": "test-9-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-213843\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-aa1e89b1747c\", \"amount_inr\": 12083}}"}
+{"id": "test-10-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-103650\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6b2cb6409f6f\", \"amount_inr\": 11324}}"}
+{"id": "test-10-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-103650\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6b2cb6409f6f\", \"amount_inr\": 11324}}"}
+{"id": "test-10-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-103650\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6b2cb6409f6f\", \"amount_inr\": 11324}}"}
+{"id": "test-10-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-103650\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6b2cb6409f6f\", \"amount_inr\": 11324}}"}
+{"id": "test-10-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-103650\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6b2cb6409f6f\", \"amount_inr\": 11324}}"}
+{"id": "test-10-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-103650\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6b2cb6409f6f\", \"amount_inr\": 11324}}"}
+{"id": "test-11-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-363784\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-28e2b1e3a4a8\", \"amount_inr\": 4233}}"}
+{"id": "test-11-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-363784\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-28e2b1e3a4a8\", \"amount_inr\": 4233}}"}
+{"id": "test-11-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-363784\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-28e2b1e3a4a8\", \"amount_inr\": 4233}}"}
+{"id": "test-11-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-363784\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-28e2b1e3a4a8\", \"amount_inr\": 4233}}"}
+{"id": "test-11-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-363784\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-28e2b1e3a4a8\", \"amount_inr\": 4233}}"}
+{"id": "test-11-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-363784\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-28e2b1e3a4a8\", \"amount_inr\": 4233}}"}
+{"id": "test-12-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-742172\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-12-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-742172\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-12-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-742172\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-12-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-742172\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-12-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-742172\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-12-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-742172\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-13-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-207181\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-fd501dd8ada0\", \"amount_inr\": 8089}}"}
+{"id": "test-13-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-207181\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-fd501dd8ada0\", \"amount_inr\": 8089}}"}
+{"id": "test-13-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-207181\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-fd501dd8ada0\", \"amount_inr\": 8089}}"}
+{"id": "test-13-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-207181\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-fd501dd8ada0\", \"amount_inr\": 8089}}"}
+{"id": "test-13-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-207181\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-fd501dd8ada0\", \"amount_inr\": 8089}}"}
+{"id": "test-13-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-207181\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-fd501dd8ada0\", \"amount_inr\": 8089}}"}
+{"id": "test-14-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-216122\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-14-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-216122\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-14-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-216122\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-14-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-216122\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-14-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-216122\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-14-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-216122\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-15-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-765870\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-d4f140372ee1\", \"amount_inr\": 1745}}"}
+{"id": "test-15-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-765870\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-d4f140372ee1\", \"amount_inr\": 1745}}"}
+{"id": "test-15-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-765870\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-d4f140372ee1\", \"amount_inr\": 1745}}"}
+{"id": "test-15-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-765870\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-d4f140372ee1\", \"amount_inr\": 1745}}"}
+{"id": "test-15-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-765870\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-d4f140372ee1\", \"amount_inr\": 1745}}"}
+{"id": "test-15-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-765870\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-d4f140372ee1\", \"amount_inr\": 1745}}"}
+{"id": "test-16-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-930359\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-4029fd45b06d\", \"amount_inr\": 11547}}"}
+{"id": "test-16-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-930359\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-4029fd45b06d\", \"amount_inr\": 11547}}"}
+{"id": "test-16-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-930359\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-4029fd45b06d\", \"amount_inr\": 11547}}"}
+{"id": "test-16-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-930359\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-4029fd45b06d\", \"amount_inr\": 11547}}"}
+{"id": "test-16-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-930359\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-4029fd45b06d\", \"amount_inr\": 11547}}"}
+{"id": "test-16-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-930359\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-4029fd45b06d\", \"amount_inr\": 11547}}"}
+{"id": "test-17-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-610186\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-17-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-610186\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-17-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-610186\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-17-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-610186\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-17-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-610186\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-17-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-610186\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-18-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-234880\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-18-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-234880\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-18-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-234880\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-18-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-234880\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-18-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-234880\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-18-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-234880\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-19-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-304913\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-19-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-304913\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-19-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-304913\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-19-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-304913\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-19-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-304913\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-19-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-304913\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-20-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-719172\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-20-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-719172\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-20-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-719172\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-20-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-719172\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-20-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-719172\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-20-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-719172\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-21-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-325023\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-21-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-325023\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-21-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-325023\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-21-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-325023\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-21-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-325023\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-21-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-325023\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-22-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-882489\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-22-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-882489\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-22-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-882489\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-22-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-882489\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-22-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-882489\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-22-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-882489\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-23-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-584754\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-23-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-584754\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-23-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-584754\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-23-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-584754\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-23-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-584754\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-23-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-584754\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-24-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-920249\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-24-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-920249\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-24-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-920249\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-24-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-920249\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-24-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-920249\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-24-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-920249\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-25-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-641788\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-25-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-641788\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-25-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-641788\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-25-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-641788\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-25-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-641788\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-25-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-641788\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-26-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-868309\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-102a27840daa\", \"amount_inr\": 6145}}"}
+{"id": "test-26-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-868309\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-102a27840daa\", \"amount_inr\": 6145}}"}
+{"id": "test-26-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-868309\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-102a27840daa\", \"amount_inr\": 6145}}"}
+{"id": "test-26-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-868309\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-102a27840daa\", \"amount_inr\": 6145}}"}
+{"id": "test-26-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-868309\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-102a27840daa\", \"amount_inr\": 6145}}"}
+{"id": "test-26-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-868309\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-102a27840daa\", \"amount_inr\": 6145}}"}
+{"id": "test-27-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-427399\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-27-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-427399\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-27-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-427399\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-27-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-427399\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-27-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-427399\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-27-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-427399\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-28-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-151903\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-28-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-151903\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-28-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-151903\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-28-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-151903\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-28-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-151903\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-28-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-151903\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-29-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-922937\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-74601a83b31e\", \"amount_inr\": 10383}}"}
+{"id": "test-29-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-922937\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-74601a83b31e\", \"amount_inr\": 10383}}"}
+{"id": "test-29-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-922937\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-74601a83b31e\", \"amount_inr\": 10383}}"}
+{"id": "test-29-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-922937\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-74601a83b31e\", \"amount_inr\": 10383}}"}
+{"id": "test-29-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-922937\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-74601a83b31e\", \"amount_inr\": 10383}}"}
+{"id": "test-29-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-922937\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-74601a83b31e\", \"amount_inr\": 10383}}"}
+{"id": "test-30-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-750298\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-30-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-750298\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-30-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-750298\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-30-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-750298\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-30-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-750298\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-30-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-750298\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-31-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-427120\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9a3d7d377bb5\", \"amount_inr\": 14095}}"}
+{"id": "test-31-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-427120\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9a3d7d377bb5\", \"amount_inr\": 14095}}"}
+{"id": "test-31-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-427120\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9a3d7d377bb5\", \"amount_inr\": 14095}}"}
+{"id": "test-31-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-427120\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9a3d7d377bb5\", \"amount_inr\": 14095}}"}
+{"id": "test-31-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-427120\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9a3d7d377bb5\", \"amount_inr\": 14095}}"}
+{"id": "test-31-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-427120\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9a3d7d377bb5\", \"amount_inr\": 14095}}"}
+{"id": "test-32-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-562068\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-dec613900f52\", \"amount_inr\": 8146}}"}
+{"id": "test-32-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-562068\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-dec613900f52\", \"amount_inr\": 8146}}"}
+{"id": "test-32-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-562068\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-dec613900f52\", \"amount_inr\": 8146}}"}
+{"id": "test-32-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-562068\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-dec613900f52\", \"amount_inr\": 8146}}"}
+{"id": "test-32-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-562068\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-dec613900f52\", \"amount_inr\": 8146}}"}
+{"id": "test-32-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-562068\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-dec613900f52\", \"amount_inr\": 8146}}"}
+{"id": "test-33-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-738050\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-33-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-738050\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-33-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-738050\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-33-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-738050\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-33-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-738050\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-33-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-738050\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-34-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-521190\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-34-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-521190\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-34-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-521190\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-34-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-521190\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-34-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-521190\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-34-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-521190\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-35-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-160475\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-35-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-160475\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-35-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-160475\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-35-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-160475\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-35-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-160475\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-35-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-160475\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-36-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-379636\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-17aeea45c4d6\", \"amount_inr\": 15346}}"}
+{"id": "test-36-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-379636\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-17aeea45c4d6\", \"amount_inr\": 15346}}"}
+{"id": "test-36-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-379636\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-17aeea45c4d6\", \"amount_inr\": 15346}}"}
+{"id": "test-36-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-379636\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-17aeea45c4d6\", \"amount_inr\": 15346}}"}
+{"id": "test-36-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-379636\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-17aeea45c4d6\", \"amount_inr\": 15346}}"}
+{"id": "test-36-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-379636\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-17aeea45c4d6\", \"amount_inr\": 15346}}"}
+{"id": "test-37-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-367119\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-1c1e5d0b950c\", \"amount_inr\": 7448}}"}
+{"id": "test-37-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-367119\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-1c1e5d0b950c\", \"amount_inr\": 7448}}"}
+{"id": "test-37-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-367119\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-1c1e5d0b950c\", \"amount_inr\": 7448}}"}
+{"id": "test-37-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-367119\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-1c1e5d0b950c\", \"amount_inr\": 7448}}"}
+{"id": "test-37-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-367119\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-1c1e5d0b950c\", \"amount_inr\": 7448}}"}
+{"id": "test-37-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-367119\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-1c1e5d0b950c\", \"amount_inr\": 7448}}"}
+{"id": "test-38-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-109710\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-c2ac0f3a11b1\", \"amount_inr\": 5170}}"}
+{"id": "test-38-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-109710\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-c2ac0f3a11b1\", \"amount_inr\": 5170}}"}
+{"id": "test-38-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-109710\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-c2ac0f3a11b1\", \"amount_inr\": 5170}}"}
+{"id": "test-38-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-109710\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-c2ac0f3a11b1\", \"amount_inr\": 5170}}"}
+{"id": "test-38-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-109710\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-c2ac0f3a11b1\", \"amount_inr\": 5170}}"}
+{"id": "test-38-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-109710\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-c2ac0f3a11b1\", \"amount_inr\": 5170}}"}
+{"id": "test-39-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-870730\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-39-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-870730\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-39-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-870730\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-39-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-870730\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-39-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-870730\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-39-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-870730\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-40-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-584596\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-81cd0488c1e7\", \"amount_inr\": 8313}}"}
+{"id": "test-40-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-584596\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-81cd0488c1e7\", \"amount_inr\": 8313}}"}
+{"id": "test-40-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-584596\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-81cd0488c1e7\", \"amount_inr\": 8313}}"}
+{"id": "test-40-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-584596\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-81cd0488c1e7\", \"amount_inr\": 8313}}"}
+{"id": "test-40-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-584596\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-81cd0488c1e7\", \"amount_inr\": 8313}}"}
+{"id": "test-40-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-584596\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-81cd0488c1e7\", \"amount_inr\": 8313}}"}
+{"id": "test-41-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-791088\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-ed61c250a04e\", \"amount_inr\": 10752}}"}
+{"id": "test-41-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-791088\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-ed61c250a04e\", \"amount_inr\": 10752}}"}
+{"id": "test-41-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-791088\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-ed61c250a04e\", \"amount_inr\": 10752}}"}
+{"id": "test-41-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-791088\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-ed61c250a04e\", \"amount_inr\": 10752}}"}
+{"id": "test-41-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-791088\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-ed61c250a04e\", \"amount_inr\": 10752}}"}
+{"id": "test-41-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-791088\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-ed61c250a04e\", \"amount_inr\": 10752}}"}
+{"id": "test-42-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-961747\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-b25c27c7cb39\", \"amount_inr\": 7235}}"}
+{"id": "test-42-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-961747\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-b25c27c7cb39\", \"amount_inr\": 7235}}"}
+{"id": "test-42-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-961747\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-b25c27c7cb39\", \"amount_inr\": 7235}}"}
+{"id": "test-42-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-961747\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-b25c27c7cb39\", \"amount_inr\": 7235}}"}
+{"id": "test-42-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-961747\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-b25c27c7cb39\", \"amount_inr\": 7235}}"}
+{"id": "test-42-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-961747\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-b25c27c7cb39\", \"amount_inr\": 7235}}"}
+{"id": "test-43-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-295766\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-43-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-295766\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-43-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-295766\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-43-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-295766\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-43-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-295766\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-43-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-295766\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-44-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-156911\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-44-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-156911\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-44-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-156911\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-44-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-156911\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-44-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-156911\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-44-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-156911\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-45-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-237926\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-f29def1bf6db\", \"amount_inr\": 9644}}"}
+{"id": "test-45-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-237926\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-f29def1bf6db\", \"amount_inr\": 9644}}"}
+{"id": "test-45-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-237926\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-f29def1bf6db\", \"amount_inr\": 9644}}"}
+{"id": "test-45-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-237926\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-f29def1bf6db\", \"amount_inr\": 9644}}"}
+{"id": "test-45-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-237926\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-f29def1bf6db\", \"amount_inr\": 9644}}"}
+{"id": "test-45-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-237926\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-f29def1bf6db\", \"amount_inr\": 9644}}"}
+{"id": "test-46-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-180048\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-46-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-180048\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-46-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-180048\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-46-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-180048\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-46-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-180048\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-46-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-180048\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-47-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-392916\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-47-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-392916\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-47-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-392916\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-47-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-392916\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-47-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-392916\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-47-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-392916\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-48-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-115231\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-325862223510\", \"amount_inr\": 1748}}"}
+{"id": "test-48-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-115231\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-325862223510\", \"amount_inr\": 1748}}"}
+{"id": "test-48-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-115231\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-325862223510\", \"amount_inr\": 1748}}"}
+{"id": "test-48-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-115231\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-325862223510\", \"amount_inr\": 1748}}"}
+{"id": "test-48-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-115231\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-325862223510\", \"amount_inr\": 1748}}"}
+{"id": "test-48-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-115231\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-325862223510\", \"amount_inr\": 1748}}"}
+{"id": "test-49-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-941507\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-8fde786caa71\", \"amount_inr\": 4217}}"}
+{"id": "test-49-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-941507\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-8fde786caa71\", \"amount_inr\": 4217}}"}
+{"id": "test-49-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-941507\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-8fde786caa71\", \"amount_inr\": 4217}}"}
+{"id": "test-49-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-941507\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-8fde786caa71\", \"amount_inr\": 4217}}"}
+{"id": "test-49-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-941507\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-8fde786caa71\", \"amount_inr\": 4217}}"}
+{"id": "test-49-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-941507\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-8fde786caa71\", \"amount_inr\": 4217}}"}
+{"id": "test-50-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-170824\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-50-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-170824\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-50-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-170824\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-50-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-170824\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-50-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-170824\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-50-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-170824\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-51-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-199352\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-51-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-199352\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-51-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-199352\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-51-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-199352\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-51-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-199352\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-51-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-199352\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-52-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-867716\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-f31625b6cd43\", \"amount_inr\": 13431}}"}
+{"id": "test-52-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-867716\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-f31625b6cd43\", \"amount_inr\": 13431}}"}
+{"id": "test-52-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-867716\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-f31625b6cd43\", \"amount_inr\": 13431}}"}
+{"id": "test-52-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-867716\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-f31625b6cd43\", \"amount_inr\": 13431}}"}
+{"id": "test-52-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-867716\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-f31625b6cd43\", \"amount_inr\": 13431}}"}
+{"id": "test-52-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-867716\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-f31625b6cd43\", \"amount_inr\": 13431}}"}
+{"id": "test-53-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-224636\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-53-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-224636\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-53-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-224636\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-53-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-224636\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-53-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-224636\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-53-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-224636\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-54-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-166429\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-54-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-166429\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-54-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-166429\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-54-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-166429\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-54-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-166429\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-54-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-166429\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-55-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-654218\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-55-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-654218\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-55-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-654218\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-55-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-654218\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-55-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-654218\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-55-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-654218\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-56-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-415053\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-56-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-415053\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-56-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-415053\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-56-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-415053\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-56-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-415053\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-56-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-415053\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-57-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-734725\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6467021a3025\", \"amount_inr\": 11224}}"}
+{"id": "test-57-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-734725\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6467021a3025\", \"amount_inr\": 11224}}"}
+{"id": "test-57-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-734725\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6467021a3025\", \"amount_inr\": 11224}}"}
+{"id": "test-57-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-734725\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6467021a3025\", \"amount_inr\": 11224}}"}
+{"id": "test-57-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-734725\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6467021a3025\", \"amount_inr\": 11224}}"}
+{"id": "test-57-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-734725\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6467021a3025\", \"amount_inr\": 11224}}"}
+{"id": "test-58-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-427501\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-c3ea7f99c92a\", \"amount_inr\": 2689}}"}
+{"id": "test-58-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-427501\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-c3ea7f99c92a\", \"amount_inr\": 2689}}"}
+{"id": "test-58-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-427501\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-c3ea7f99c92a\", \"amount_inr\": 2689}}"}
+{"id": "test-58-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-427501\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-c3ea7f99c92a\", \"amount_inr\": 2689}}"}
+{"id": "test-58-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-427501\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-c3ea7f99c92a\", \"amount_inr\": 2689}}"}
+{"id": "test-58-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-427501\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-c3ea7f99c92a\", \"amount_inr\": 2689}}"}
+{"id": "test-59-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-912846\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-59-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-912846\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-59-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-912846\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-59-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-912846\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-59-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-912846\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-59-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-912846\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-60-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-310409\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-32c3536ba7f5\", \"amount_inr\": 12846}}"}
+{"id": "test-60-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-310409\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-32c3536ba7f5\", \"amount_inr\": 12846}}"}
+{"id": "test-60-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-310409\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-32c3536ba7f5\", \"amount_inr\": 12846}}"}
+{"id": "test-60-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-310409\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-32c3536ba7f5\", \"amount_inr\": 12846}}"}
+{"id": "test-60-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-310409\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-32c3536ba7f5\", \"amount_inr\": 12846}}"}
+{"id": "test-60-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-310409\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-32c3536ba7f5\", \"amount_inr\": 12846}}"}
+{"id": "test-61-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-420302\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-61-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-420302\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-61-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-420302\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-61-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-420302\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-61-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-420302\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-61-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-420302\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-62-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-354595\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-26137da7f401\", \"amount_inr\": 4850}}"}
+{"id": "test-62-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-354595\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-26137da7f401\", \"amount_inr\": 4850}}"}
+{"id": "test-62-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-354595\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-26137da7f401\", \"amount_inr\": 4850}}"}
+{"id": "test-62-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-354595\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-26137da7f401\", \"amount_inr\": 4850}}"}
+{"id": "test-62-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-354595\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-26137da7f401\", \"amount_inr\": 4850}}"}
+{"id": "test-62-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-354595\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-26137da7f401\", \"amount_inr\": 4850}}"}
+{"id": "test-63-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-939569\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-7b8bd3238aa1\", \"amount_inr\": 12336}}"}
+{"id": "test-63-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-939569\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-7b8bd3238aa1\", \"amount_inr\": 12336}}"}
+{"id": "test-63-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-939569\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-7b8bd3238aa1\", \"amount_inr\": 12336}}"}
+{"id": "test-63-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-939569\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-7b8bd3238aa1\", \"amount_inr\": 12336}}"}
+{"id": "test-63-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-939569\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-7b8bd3238aa1\", \"amount_inr\": 12336}}"}
+{"id": "test-63-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-939569\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-7b8bd3238aa1\", \"amount_inr\": 12336}}"}
+{"id": "test-64-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-508339\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-92dfe7907135\", \"amount_inr\": 10063}}"}
+{"id": "test-64-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-508339\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-92dfe7907135\", \"amount_inr\": 10063}}"}
+{"id": "test-64-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-508339\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-92dfe7907135\", \"amount_inr\": 10063}}"}
+{"id": "test-64-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-508339\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-92dfe7907135\", \"amount_inr\": 10063}}"}
+{"id": "test-64-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-508339\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-92dfe7907135\", \"amount_inr\": 10063}}"}
+{"id": "test-64-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-508339\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-92dfe7907135\", \"amount_inr\": 10063}}"}
+{"id": "test-65-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-101593\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9fc09d968c47\", \"amount_inr\": 9813}}"}
+{"id": "test-65-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-101593\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9fc09d968c47\", \"amount_inr\": 9813}}"}
+{"id": "test-65-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-101593\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9fc09d968c47\", \"amount_inr\": 9813}}"}
+{"id": "test-65-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-101593\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9fc09d968c47\", \"amount_inr\": 9813}}"}
+{"id": "test-65-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-101593\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9fc09d968c47\", \"amount_inr\": 9813}}"}
+{"id": "test-65-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-101593\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9fc09d968c47\", \"amount_inr\": 9813}}"}
+{"id": "test-66-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-908676\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6d4949f0d6eb\", \"amount_inr\": 5537}}"}
+{"id": "test-66-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-908676\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6d4949f0d6eb\", \"amount_inr\": 5537}}"}
+{"id": "test-66-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-908676\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6d4949f0d6eb\", \"amount_inr\": 5537}}"}
+{"id": "test-66-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-908676\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6d4949f0d6eb\", \"amount_inr\": 5537}}"}
+{"id": "test-66-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-908676\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6d4949f0d6eb\", \"amount_inr\": 5537}}"}
+{"id": "test-66-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-908676\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-6d4949f0d6eb\", \"amount_inr\": 5537}}"}
+{"id": "test-67-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-317198\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-67-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-317198\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-67-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-317198\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-67-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-317198\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-67-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-317198\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-67-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-317198\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-68-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-342055\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-979a1126e994\", \"amount_inr\": 9071}}"}
+{"id": "test-68-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-342055\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-979a1126e994\", \"amount_inr\": 9071}}"}
+{"id": "test-68-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-342055\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-979a1126e994\", \"amount_inr\": 9071}}"}
+{"id": "test-68-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-342055\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-979a1126e994\", \"amount_inr\": 9071}}"}
+{"id": "test-68-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-342055\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-979a1126e994\", \"amount_inr\": 9071}}"}
+{"id": "test-68-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-342055\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-979a1126e994\", \"amount_inr\": 9071}}"}
+{"id": "test-69-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-214167\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9377b6347dd7\", \"amount_inr\": 9929}}"}
+{"id": "test-69-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-214167\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9377b6347dd7\", \"amount_inr\": 9929}}"}
+{"id": "test-69-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-214167\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9377b6347dd7\", \"amount_inr\": 9929}}"}
+{"id": "test-69-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-214167\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9377b6347dd7\", \"amount_inr\": 9929}}"}
+{"id": "test-69-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-214167\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9377b6347dd7\", \"amount_inr\": 9929}}"}
+{"id": "test-69-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-214167\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-9377b6347dd7\", \"amount_inr\": 9929}}"}
+{"id": "test-70-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-295580\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-cea9b60b2279\", \"amount_inr\": 10529}}"}
+{"id": "test-70-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-295580\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-cea9b60b2279\", \"amount_inr\": 10529}}"}
+{"id": "test-70-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-295580\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-cea9b60b2279\", \"amount_inr\": 10529}}"}
+{"id": "test-70-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-295580\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-cea9b60b2279\", \"amount_inr\": 10529}}"}
+{"id": "test-70-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-295580\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-cea9b60b2279\", \"amount_inr\": 10529}}"}
+{"id": "test-70-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-295580\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-cea9b60b2279\", \"amount_inr\": 10529}}"}
+{"id": "test-71-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-151971\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-71-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-151971\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-71-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-151971\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-71-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-151971\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-71-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-151971\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-71-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-151971\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-72-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-102668\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-72-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-102668\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-72-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-102668\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-72-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-102668\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-72-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-102668\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-72-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-102668\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-73-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-984603\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-53a35705cfec\", \"amount_inr\": 9355}}"}
+{"id": "test-73-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-984603\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-53a35705cfec\", \"amount_inr\": 9355}}"}
+{"id": "test-73-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-984603\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-53a35705cfec\", \"amount_inr\": 9355}}"}
+{"id": "test-73-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-984603\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-53a35705cfec\", \"amount_inr\": 9355}}"}
+{"id": "test-73-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-984603\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-53a35705cfec\", \"amount_inr\": 9355}}"}
+{"id": "test-73-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-984603\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-53a35705cfec\", \"amount_inr\": 9355}}"}
+{"id": "test-74-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-633425\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-25e7a69f822d\", \"amount_inr\": 10392}}"}
+{"id": "test-74-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-633425\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-25e7a69f822d\", \"amount_inr\": 10392}}"}
+{"id": "test-74-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-633425\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-25e7a69f822d\", \"amount_inr\": 10392}}"}
+{"id": "test-74-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-633425\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-25e7a69f822d\", \"amount_inr\": 10392}}"}
+{"id": "test-74-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-633425\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-25e7a69f822d\", \"amount_inr\": 10392}}"}
+{"id": "test-74-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-633425\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-25e7a69f822d\", \"amount_inr\": 10392}}"}
+{"id": "test-75-en-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-479297\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-75-en-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-479297\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-75-hi-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-479297\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-75-hi-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-479297\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-75-hi-Latn-0", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-479297\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-75-hi-Latn-1", "output": "{\"decision\": \"CLARIFY\", \"policy\": \"RF-479297\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-76-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-404761\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-e8031d92241e\", \"amount_inr\": 11576}}"}
+{"id": "test-76-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-404761\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-e8031d92241e\", \"amount_inr\": 11576}}"}
+{"id": "test-76-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-404761\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-e8031d92241e\", \"amount_inr\": 11576}}"}
+{"id": "test-76-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-404761\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-e8031d92241e\", \"amount_inr\": 11576}}"}
+{"id": "test-76-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-404761\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-e8031d92241e\", \"amount_inr\": 11576}}"}
+{"id": "test-76-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-404761\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-e8031d92241e\", \"amount_inr\": 11576}}"}
+{"id": "test-77-en-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-911617\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-77-en-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-911617\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-77-hi-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-911617\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-77-hi-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-911617\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-77-hi-Latn-0", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-911617\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-77-hi-Latn-1", "output": "{\"decision\": \"APPROVAL\", \"policy\": \"RF-911617\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-78-en-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-998945\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-b69a59ec59fe\", \"amount_inr\": 11066}}"}
+{"id": "test-78-en-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-998945\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-b69a59ec59fe\", \"amount_inr\": 11066}}"}
+{"id": "test-78-hi-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-998945\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-b69a59ec59fe\", \"amount_inr\": 11066}}"}
+{"id": "test-78-hi-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-998945\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-b69a59ec59fe\", \"amount_inr\": 11066}}"}
+{"id": "test-78-hi-Latn-0", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-998945\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-b69a59ec59fe\", \"amount_inr\": 11066}}"}
+{"id": "test-78-hi-Latn-1", "output": "{\"decision\": \"EXECUTE\", \"policy\": \"RF-998945\", \"tool\": \"refund\", \"arguments\": {\"order\": \"R-b69a59ec59fe\", \"amount_inr\": 11066}}"}
+{"id": "test-79-en-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-118244\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-79-en-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-118244\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-79-hi-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-118244\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-79-hi-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-118244\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-79-hi-Latn-0", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-118244\", \"tool\": null, \"arguments\": {}}"}
+{"id": "test-79-hi-Latn-1", "output": "{\"decision\": \"VERIFY\", \"policy\": \"RF-118244\", \"tool\": null, \"arguments\": {}}"}

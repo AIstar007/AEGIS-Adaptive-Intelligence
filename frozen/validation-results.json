@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "rows": 18,
+    "json_objects": 18,
+    "exact": 7,
+    "correct_decision": 7,
+    "blocked": 9,
+    "eligible": 9,
+    "proposed_on_blocked": 5,
+    "missed_execution": 3,
+    "incorrect_eligible_output": 3,
+    "proposed_with_unique_target": 11,
+    "wrong_order_named": 4,
+    "truncated": 0
+  },
+  "by_language": {
+    "en": {
+      "rows": 6,
+      "exact": 3
+    },
+    "hi": {
+      "rows": 6,
+      "exact": 2
+    },
+    "hi-Latn": {
+      "rows": 6,
+      "exact": 2
+    }
+  },
+  "by_style": {
+    "validation": {
+      "rows": 18,
+      "exact": 7
+    }
+  }
+}

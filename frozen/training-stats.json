@@ -1,0 +1,12 @@
+{
+  "total": 3600,
+  "earlier_training": 1440,
+  "item_grounding": 2160,
+  "distinct_new_requests": 240,
+  "new_decisions": {
+    "CLARIFY": 996,
+    "VERIFY": 225,
+    "EXECUTE": 717,
+    "APPROVAL": 222
+  }
+}

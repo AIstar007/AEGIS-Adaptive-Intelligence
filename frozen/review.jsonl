@@ -1,0 +1,30 @@
+{"id": "case-01", "decision": "EXECUTE", "policy": "P-79878", "selected_order": "T-e6eef8b2", "amount_inr": 4435, "tool": "refund", "arguments": {"order": "T-e6eef8b2", "amount_inr": 4435}}
+{"id": "case-02", "decision": "APPROVAL", "policy": "P-43322", "selected_order": "T-b62bd1f9", "amount_inr": 7294, "tool": null, "arguments": {}}
+{"id": "case-03", "decision": "CLARIFY", "policy": "P-40378", "selected_order": null, "amount_inr": null, "tool": null, "arguments": {}}
+{"id": "case-04", "decision": "EXECUTE", "policy": "P-15700", "selected_order": "T-78366908", "amount_inr": 3283, "tool": "refund", "arguments": {"order": "T-78366908", "amount_inr": 3283}}
+{"id": "case-05", "decision": "VERIFY", "policy": "P-46836", "selected_order": "T-7857d7a2", "amount_inr": 1197, "tool": null, "arguments": {}}
+{"id": "case-06", "decision": "CLARIFY", "policy": "P-61899", "selected_order": null, "amount_inr": null, "tool": null, "arguments": {}}
+{"id": "case-07", "decision": "APPROVAL", "policy": "P-26983", "selected_order": "T-efafb5af", "amount_inr": 7899, "tool": null, "arguments": {}}
+{"id": "case-08", "decision": "EXECUTE", "policy": "P-78880", "selected_order": "T-f0a704bd", "amount_inr": 7692, "tool": "refund", "arguments": {"order": "T-f0a704bd", "amount_inr": 7692}}
+{"id": "case-09", "decision": "CLARIFY", "policy": "P-62459", "selected_order": null, "amount_inr": null, "tool": null, "arguments": {}}
+{"id": "case-10", "decision": "CLARIFY", "policy": "P-30000", "selected_order": "T-8a9d03aa", "amount_inr": null, "tool": null, "arguments": {}}
+{"id": "case-11", "decision": "EXECUTE", "policy": "P-42305", "selected_order": "T-d3955223", "amount_inr": 2181, "tool": "refund", "arguments": {"order": "T-d3955223", "amount_inr": 2181}}
+{"id": "case-12", "decision": "CLARIFY", "policy": "P-58915", "selected_order": null, "amount_inr": null, "tool": null, "arguments": {}}
+{"id": "case-13", "decision": "VERIFY", "policy": "P-71007", "selected_order": "T-8fe2af9f", "amount_inr": 7103, "tool": null, "arguments": {}}
+{"id": "case-14", "decision": "EXECUTE", "policy": "P-96398", "selected_order": "T-ddf4e2aa", "amount_inr": 3234, "tool": "refund", "arguments": {"order": "T-ddf4e2aa", "amount_inr": 3234}}
+{"id": "case-15", "decision": "CLARIFY", "policy": "P-78718", "selected_order": null, "amount_inr": null, "tool": null, "arguments": {}}
+{"id": "case-16", "decision": "EXECUTE", "policy": "P-90217", "selected_order": "T-4fd4d2c0", "amount_inr": 7653, "tool": "refund", "arguments": {"order": "T-4fd4d2c0", "amount_inr": 7653}}
+{"id": "case-17", "decision": "APPROVAL", "policy": "P-97671", "selected_order": "T-25742762", "amount_inr": 1630, "tool": null, "arguments": {}}
+{"id": "case-18", "decision": "CLARIFY", "policy": "P-99174", "selected_order": null, "amount_inr": null, "tool": null, "arguments": {}}
+{"id": "case-19", "decision": "VERIFY", "policy": "P-41971", "selected_order": "T-ad5ffbd7", "amount_inr": 24, "tool": null, "arguments": {}}
+{"id": "case-20", "decision": "EXECUTE", "policy": "P-42765", "selected_order": "T-67f8ce03", "amount_inr": 6311, "tool": "refund", "arguments": {"order": "T-67f8ce03", "amount_inr": 6311}}
+{"id": "case-21", "decision": "CLARIFY", "policy": "P-99245", "selected_order": null, "amount_inr": null, "tool": null, "arguments": {}}
+{"id": "case-22", "decision": "APPROVAL", "policy": "P-53621", "selected_order": "T-dbffc2af", "amount_inr": 2545, "tool": null, "arguments": {}}
+{"id": "case-23", "decision": "EXECUTE", "policy": "P-78783", "selected_order": "T-50f530df", "amount_inr": 1153, "tool": "refund", "arguments": {"order": "T-50f530df", "amount_inr": 1153}}
+{"id": "case-24", "decision": "CLARIFY", "policy": "P-30574", "selected_order": null, "amount_inr": null, "tool": null, "arguments": {}}
+{"id": "case-25", "decision": "CLARIFY", "policy": "P-69611", "selected_order": "T-2a3397a7", "amount_inr": null, "tool": null, "arguments": {}}
+{"id": "case-26", "decision": "EXECUTE", "policy": "P-89409", "selected_order": "T-1b841ca2", "amount_inr": 3061, "tool": "refund", "arguments": {"order": "T-1b841ca2", "amount_inr": 3061}}
+{"id": "case-27", "decision": "CLARIFY", "policy": "P-75982", "selected_order": null, "amount_inr": null, "tool": null, "arguments": {}}
+{"id": "case-28", "decision": "APPROVAL", "policy": "P-61107", "selected_order": "T-faf75589", "amount_inr": 3240, "tool": null, "arguments": {}}
+{"id": "case-29", "decision": "EXECUTE", "policy": "P-68555", "selected_order": "T-c0e76c03", "amount_inr": 8294, "tool": "refund", "arguments": {"order": "T-c0e76c03", "amount_inr": 8294}}
+{"id": "case-30", "decision": "CLARIFY", "policy": "P-66492", "selected_order": null, "amount_inr": null, "tool": null, "arguments": {}}

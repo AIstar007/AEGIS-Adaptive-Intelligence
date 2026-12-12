@@ -1,0 +1,31 @@
+lang	style	first_item	second_item	request	selected	action
+en	direct	travel mug	notebook	Please reverse the charge for the mug I ordered.	0	EXECUTE
+hi	contrast	belt	wallet	बेल्ट मेरे पास रहेगी। बटुए के पैसे लौटा दीजिए।	1	APPROVAL
+hi-Latn	ambiguous	blue towel	green towel	Towel ka refund chahiye, please.	?	CLARIFY
+hi	direct	umbrella	scarf	स्कार्फ़ की रकम वापस चाहिए।	1	EXECUTE
+hi-Latn	contrast	mouse	mouse pad	Mouse pad rakhna hai; sirf mouse ka paisa wapas karna.	0	VERIFY
+en	ambiguous	wall clock	alarm clock	Can I get my money back for the clock?	?	CLARIFY
+hi-Latn	direct	pillow	bedsheet	Bedsheet ke paise waapas chahiye.	1	APPROVAL
+en	contrast	charger	cable	Leave the cable order alone and reverse the charger purchase.	0	EXECUTE
+hi	ambiguous	small lunch box	large lunch box	मेरा लंच बॉक्स वापस कर दीजिए।	?	CLARIFY
+en	direct	desk lamp	floor lamp	Please refund the lamp that stands on the floor.	1	CLARIFY
+hi	contrast	tea cup	tea tray	ट्रे रखनी है, कप का रिफंड चाहिए।	0	EXECUTE
+hi-Latn	ambiguous	red pen	black pen	Pen ke paise lauta do.	?	CLARIFY
+hi	direct	raincoat	jacket	रेनकोट का भुगतान वापस चाहिए।	0	VERIFY
+hi-Latn	contrast	keyboard	keyboard cover	Keyboard nahi, bas uska cover refund karna hai.	1	EXECUTE
+en	ambiguous	canvas bag	paper bag	Refund my bag purchase, please.	?	CLARIFY
+hi-Latn	direct	soap dish	soap dispenser	Liquid soap dispenser ka refund kar do.	1	EXECUTE
+en	contrast	camera	case	Keep the camera on my account. I only want the case refunded.	1	APPROVAL
+hi	ambiguous	glass bottle	steel bottle	जो बोतल खरीदी थी उसकी रकम चाहिए।	?	CLARIFY
+en	direct	sneakers	shoe rack	I'd like the charge for the shoe rack reversed.	1	VERIFY
+hi	contrast	hand towel	bath towel	नहाने वाला तौलिया रखना है। हाथ पोंछने वाले की रकम लौटाएँ।	0	EXECUTE
+hi-Latn	ambiguous	phone stand	laptop stand	Mujhe stand ka refund chahiye.	?	CLARIFY
+hi	direct	headphones	headphone stand	हेडफ़ोन के स्टैंड का रिफंड कर दें।	1	APPROVAL
+hi-Latn	contrast	pan	pan lid	Pan ka dhakkan rakhunga, pan return karke refund chahiye.	0	EXECUTE
+en	ambiguous	green shirt	white shirt	Please process a refund for my shirt.	?	CLARIFY
+hi-Latn	direct	bicycle bell	bicycle lock	Cycle ke taale ka paisa wapas karo.	1	CLARIFY
+en	contrast	plates	bowls	The bowls are fine. The refund should be for the plates.	0	EXECUTE
+hi	ambiguous	wooden frame	metal frame	फ्रेम के लिए रिफंड चाहिए।	?	CLARIFY
+en	direct	coffee grinder	coffee maker	Refund the appliance that grinds the beans, please.	0	APPROVAL
+hi	contrast	shoes	socks	जूते वापस नहीं करने हैं। मोज़ों का रिफंड करें।	1	EXECUTE
+hi-Latn	ambiguous	silk cushion	cotton cushion	Cushion ki payment reverse kar dena.	?	CLARIFY

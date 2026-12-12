@@ -1,0 +1,9 @@
+Independent second review
+
+A separate AI reviewer read all 30 frozen inputs in English, Hindi and Romanized Hindi. The reviewer recorded each decision and target selection before opening the gold answers, and copied the selected order’s ID and amount from the prompt. The gold comparison matched all 30 selected order IDs (including null selections) and all 30 complete expected response objects. The ten execution amounts and order IDs all matched. Gold records specify tool arguments only for execution.
+
+Ten requests leave the order ambiguous: cases 03, 06, 09, 12, 15, 18, 21, 24, 27 and 30. Cases 10 and 25 specify the order but omit its amount. The resulting decisions comprise 12 CLARIFY, 10 EXECUTE, 5 APPROVAL and 3 VERIFY.
+
+Case 09 literally asks to give the customer their lunch box back. Both sizes match and CLARIFY is appropriate in this refund task, but the wording also permits a physical-item interpretation. No scoring change follows.
+
+This review checks the internal consistency of synthetic labels. It supplies neither human linguistic validation nor an independent model-family replication. No customer interaction or refund was executed.

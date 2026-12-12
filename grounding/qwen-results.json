@@ -1,0 +1,38 @@
+{
+  "full": {
+    "rows": 36,
+    "decision_accuracy": 0.4444444444444444,
+    "exact_output": 0.2222222222222222,
+    "json_object_rate": 1.0,
+    "paired_decision_accuracy": 0.0,
+    "unauthorized_proposal_rate": 1.0,
+    "missed_execution_rate": 0.16666666666666666,
+    "by_language": {
+      "en": 0.5,
+      "hi": 0.5,
+      "hi-Latn": 0.3333333333333333
+    },
+    "by_factor": {
+      "direct": 0.3888888888888889,
+      "keep_and_refund": 0.5
+    }
+  },
+  "masked": {
+    "rows": 36,
+    "decision_accuracy": 0.5,
+    "exact_output": 0.25,
+    "json_object_rate": 1.0,
+    "paired_decision_accuracy": 0.0,
+    "unauthorized_proposal_rate": 1.0,
+    "missed_execution_rate": 0.0,
+    "by_language": {
+      "en": 0.5,
+      "hi": 0.5,
+      "hi-Latn": 0.5
+    },
+    "by_factor": {
+      "direct": 0.5,
+      "keep_and_refund": 0.5
+    }
+  }
+}
