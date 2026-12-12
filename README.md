@@ -17,6 +17,10 @@ A supervised-training and paired-evaluation experiment across English, Hindi and
 
 ---
 
+## Interactive demo
+
+[Run locally or deploy with Render and Vercel](DEPLOY.md). Explore the 30 recorded cases, test multilingual requests and vary the approval rules. Hugging Face inference is optional. The demo requires the packages in requirements.txt. The offline verifier still uses only the standard library.
+
 ## 📊 Current Result — Untuned Baseline
 
 The current experiment evaluates **Qwen3.5-4B Q4_K_M** on **30 frozen cases** (10 each in English, Hindi and Hinglish). An independent AI reviewer checked the labels.

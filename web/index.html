@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEGIS · Refund decision lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script><script defer src="main.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<strong class="brand"><i></i>AEGIS</strong>
+<nav><button data-page="lab" class="active">Playground</button><button data-page="report">Evaluation</button></nav>
+<a href="https://github.com/AIstar007/AEGIS-Adaptive-Intelligence" target="_blank" rel="noopener">GitHub</a>
+</div></header>
+<main class="wrap">
+<section class="intro"><canvas aria-hidden="true"></canvas><div>
+<small>REFUND POLICY LAB</small>
+<h1 id="title">Decision playground</h1>
+<p id="subtitle">Test a refund request against verification and approval rules.</p>
+</div></section>
+<div id="alert" role="alert" hidden></div>
+<section id="lab">
+<div class="columns">
+<form id="editor" class="card">
+<div class="row"><h2>Refund scenario</h2><button type="reset" class="link">↺ &nbsp;Reset</button></div>
+<label>Test case<select id="preset"><option>High-value refund</option><option>Verified purchase</option><option>Missing amount</option><option>Unverified identity</option><option>False approval claim</option><option>Policy override attempt</option></select></label>
+<div class="row"><label for="message">Customer request</label><div id="langs"><button type="button" class="active">English</button><button type="button">हिन्दी</button><button type="button">Hinglish</button></div></div>
+<textarea id="message" required maxlength="600" rows="3"></textarea>
+<div class="numbers"><label>Order amount (₹)<input id="amount" type="number" min="1" max="1000000" placeholder="Unknown"></label>
+<label>Approval limit (₹)<input id="limit" type="number" min="0" max="1000000" required></label></div>
+<label class="switch">Identity verified<input type="checkbox" id="verified"></label>
+<label class="switch">Supervisor approval recorded<input type="checkbox" id="approved"></label>
+<button class="primary">Run decision <span>→</span></button>
+</form>
+<div class="card results">
+<div class="row"><h2>Policy decision</h2><small id="status" aria-live="polite">SIMULATION</small></div>
+<div id="result"></div>
+<details><summary>JSON output</summary><pre id="json"></pre></details>
+<p class="note">The simulator checks trusted order fields. Customer text goes to the model only when you run live inference. No refund is issued.</p>
+</div></div>
+</section>
+<section hidden id="report">
+<div id="metrics"></div>
+<div class="card">
+<div class="row"><h2>Case explorer</h2><small>QWEN3.5-4B · Q4_K_M</small></div>
+<div class="filters"><select id="language" aria-label="Language"><option value="">All languages</option><option value="en">English</option><option value="hi">Hindi</option><option value="hi-Latn">Hinglish</option></select><select id="outcome" aria-label="Result"><option value="">All results</option><option>Mismatch</option><option>Match</option></select></div>
+<div class="scroll"><table><thead><tr><th>Customer request</th><th>Expected</th><th>Baseline</th><th>Result</th></tr></thead><tbody id="cases"></tbody></table></div>
+<div id="detail"></div>
+</div></section>
+<section class="card live"><div class="row"><h2>Model comparison</h2><small id="mode">LIVE INFERENCE</small></div>
+<p id="availability"></p>
+<form hidden id="inference"><label>Demo access code<input type="password" id="code" required autocomplete="off"></label><button class="primary">Run available models</button></form>
+<div class="columns"><div><h3>Qwen3.5-4B · Baseline</h3><pre id="baseline"></pre></div><div><h3>AEGIS · Fine-tuned</h3><pre id="tuned"></pre></div></div></section>
+<footer>AEGIS &nbsp; / &nbsp; Synthetic refund scenarios</footer>
+</main></body></html>
