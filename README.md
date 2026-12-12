@@ -17,9 +17,17 @@ A supervised-training and paired-evaluation experiment across English, Hindi and
 
 ---
 
+## Ticket dashboard
+
+The [support workspace](https://aegis-adaptive-intelligence.vercel.app/) opens on the ticket dashboard. Start a ticket or create one from a review. Set the owner alias, priority and due date (defaults to 24 hours). Add work notes and record a resolution before closing. Reopen a case by choosing an active status. Each change appears in the activity log. A closed ticket does not imply a refund.
+
+The cards and status legend open filtered queues. Daily bars count ticket creation and resolution events in local time. Monitoring shows outcomes and browser-to-API health checks, capped at the latest 30 samples in the open tab. Checks pause while hidden. The data cannot establish historical server uptime.
+
+Tickets use IndexedDB on this origin and browser profile. Changes sync across tabs, with conflicting edits rejected. Owner aliases do not grant permissions or send notifications. CSV exports include work notes. Keep exports private and avoid personal data. There is no cross-device sync, server backup or immutable audit trail.
+
 ## Refund review desk
 
-Open the [review desk](https://aegis-adaptive-intelligence.vercel.app/) on a private device. Enter INR payment records or import up to 5,000 CSV rows with headers `order_id,paid_inr,refunded_inr`. Use a unique order reference without personal details. Confirm intent, verification and any approval independently. The limit applies per request. Reconcile previous refunds and check the full return policy in your payment system.
+Open the [review desk](https://aegis-adaptive-intelligence.vercel.app/review.html) on a private device. Enter INR payment records or import up to 5,000 CSV rows with headers `order_id,paid_inr,refunded_inr`. Use a unique order reference without personal details. Confirm intent, verification and any approval independently. The limit applies per request. Reconcile previous refunds and check the full return policy in your payment system.
 
 This is a manual rules-based aid. It never submits payments or messages. Saved reviews use browser local storage, visible to anyone sharing the browser profile. CSV exports are unencrypted. The desk has no shared ledger or account authentication.
 

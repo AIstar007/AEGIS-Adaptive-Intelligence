@@ -8,7 +8,7 @@ python -m unittest test_app
 python -m uvicorn app:app --port 9021
 ```
 
-Open http://127.0.0.1:9021. FastAPI serves both the playground and the API. The simulator takes trusted refund fields for a single order. It ignores customer claims. Use Evaluation to inspect the two-order benchmark and the recorded, quantized Qwen responses. The live panel sends customer text to the configured model only on an explicit run. Use synthetic requests.
+Open http://127.0.0.1:9021 for the dashboard, /review.html for the review desk and /lab.html for the playground. FastAPI serves the pages and the API. The simulator takes trusted refund fields for a single order. It ignores customer claims. Use Evaluation to inspect the two-order benchmark and the recorded, quantized Qwen responses. The live panel sends customer text to the configured model only on an explicit run. Use synthetic requests.
 
 ## Hosting
 

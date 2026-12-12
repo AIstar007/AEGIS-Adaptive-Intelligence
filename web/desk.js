@@ -56,6 +56,12 @@ function invalidate() {
   } catch { /* Partial input is checked on submit. */ }
 }
 for (const id of amounts) el(id).inputMode = 'decimal';
+const incoming = new URLSearchParams(location.hash.slice(1));
+if (validOrder(incoming.get('order')||'')) {
+  el('order').value=incoming.get('order');
+  el('requested').value=incoming.get('amount')||'';
+  history.replaceState(null,'',location.pathname);
+}
 form.oninput = ({target:{id}}) => {
   if (orderFields.includes(id) || id==='requested' || id==='intent') el('supervisor').checked = false;
   if (id==='order') {
@@ -94,6 +100,7 @@ form.onsubmit=e=>{
     r.intent=el('intent').value;
     const [decision,reason,,,,style]=decide(r);
     current={...r,decision};
+    el('ticketLink').href='/#new?'+new URLSearchParams({order:r.order,amount:(r.requested/100).toFixed(2),outcome:decision});
     el('decision').textContent=decision;
     el('reason').textContent=reason;
     try {

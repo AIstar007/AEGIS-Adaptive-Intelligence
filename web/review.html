@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEGIS · Refund review desk</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/desk.css">
+<script defer src="/desk.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" style="display:flex;margin:0" href="/">‹ Dashboard</a>
+<nav><button class="active" id="reviewTab">Review</button><button id="historyTab">History</button></nav>
+<a class="labLink" href="/lab.html">Research lab ↗</a>
+</div></header>
+<main class="wrap">
+<section id="review">
+<div class="intro deskIntro"><div><small>SUPPORT OPERATIONS</small>
+<h1>Refund review desk</h1>
+<p>Check a request against your records before issuing a refund.</p></div>
+<button class="outline" id="import">Import orders</button></div>
+<dialog id="importDialog">
+<div class="row"><h2>Import orders</h2><button id="close" aria-label="Close">✕</button></div>
+<p>Choose a UTF-8 CSV with one row per order. Use the template columns and enter amounts in INR without currency symbols or grouping commas. Up to 5,000 orders. Imports replace the current list after validation.</p>
+<button class="link" id="template">Download CSV template</button>
+<input type="file" id="csv" accept=".csv,text/csv" aria-label="Orders CSV">
+<p role="alert" id="importError"></p>
+</dialog>
+<div class="columns">
+<form class="card" id="caseForm" autocomplete="off">
+<div class="row"><h2>Order details</h2><button type="reset" class="link">Clear form</button></div>
+<label id="picker" hidden>Imported orders<select id="orders"></select></label>
+<label>Order ID<input id="order" maxlength="64" pattern="[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]{0,63}" placeholder="Enter the merchant’s order ID" required></label>
+<div class="numbers">
+<label>Amount paid (₹)<input id="paid" required></label>
+<label>Already refunded (₹)<input id="refunded" required></label>
+<label>Requested refund (₹)<input id="requested" required></label>
+<label>Per-request limit (₹)<input id="threshold" required title="Largest refund allowed without supervisor approval"></label>
+</div>
+<label>Request confirmed by customer
+<select id="intent"><option value="unknown">Awaiting confirmation</option><option value="yes">Yes, for this order and amount</option><option value="no">No, request withdrawn</option></select></label>
+<label class="switch">Identity verified<input id="identity" type="checkbox"></label>
+<label class="switch">Supervisor approved this amount<input id="supervisor" type="checkbox"></label>
+<button class="primary">Check eligibility <span>→</span></button>
+<p id="problem" role="alert"></p>
+</form>
+<div class="card assessment">
+<div class="row"><h2>Review outcome</h2><small>RULES-BASED</small></div>
+<div class="balance"><span>Remaining refundable balance</span><strong id="balance">—</strong></div>
+<div id="empty"><img src="/favicon.svg" width="48" alt=""><h3>Ready for review</h3><p>Enter an order or import a CSV. Confirm the customer’s intent and use your team’s approval limit.</p></div>
+<div id="assessment" hidden>
+<div class="verdict" id="verdict" aria-live="polite"><strong id="decision"></strong><p id="reason"></p></div>
+<div class="row"><h3>Customer reply</h3><select id="locale" aria-label="Reply language"><option>English</option><option>हिन्दी</option><option>Hinglish</option></select></div>
+<p id="reply"></p><button class="link" id="copy">Copy reply</button>
+<button class="primary" id="save">Save to history</button>
+<a id="ticketLink" class="link" style="display:block;margin-top:16px" href="/">Create ticket from review →</a>
+</div>
+<p class="note">Use order IDs only. Anyone using this browser profile can read saved reviews. AEGIS never sends replies or moves money.</p>
+</div></div>
+</section>
+<section id="history" hidden>
+<div class="intro"><small>ON THIS DEVICE</small><h1>Review history</h1><p>Clearing browser data removes saved reviews. Export a CSV to keep a copy.</p></div>
+<div class="card"><div class="row"><h2 id="count"></h2><button class="link" id="export">Export all CSV</button></div>
+<input id="search" type="search" aria-label="Find order" placeholder="Find an order ID">
+<div class="scroll"><table><thead><tr><th>Reviewed</th><th>Order ID</th><th>Requested</th><th>Outcome</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="none">Save a review to see it here.</p></div>
+</section>
+<footer>AEGIS &nbsp; / &nbsp; INR refunds · Manual review</footer>
+</main>
+</body></html>

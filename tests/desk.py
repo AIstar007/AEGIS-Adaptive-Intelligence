@@ -6,7 +6,7 @@ with sync_playwright() as p:
  t=b.new_page()
  t.set_default_timeout(4000)
  t.on("pageerror",lambda e:print("ERROR",e))
- t.goto(sys.argv[1],wait_until="domcontentloaded")
+ t.goto(sys.argv[1].rstrip('/')+'/review.html',wait_until="domcontentloaded")
  requests=[]
  t.on('request',lambda r: requests.append(r.url))
  L=lambda i:t.locator('#'+i)
