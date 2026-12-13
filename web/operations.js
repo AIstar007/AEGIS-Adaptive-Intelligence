@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const stages=['Open','In progress','Waiting','Resolved'];
 const priorities=['Urgent','High','Normal','Low'];
-const colors=['#5379d0','#7761b7','#cc8122','#128779'];
+const colors=stages.map((_,i)=>'var(--stage'+(i+1)+')');
 const backgrounds=['#edf3ff','#f3effe','#fff5df','#ddf6ee'];
 const fmt=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const day=t=>new Date(t).toLocaleDateString('en-CA');
@@ -91,6 +91,7 @@ form.onsubmit=e=>{
  tx.oncomplete=()=>{
   $('save').disabled=false;
   $('editor').close();
+  notifySaved(!editing);
   channel?.postMessage('updated');
   load();
   if(page==='tickets')resetFilters();
@@ -106,6 +107,80 @@ form.onsubmit=e=>{
   };
  }
 };
+let toastTimer;
+function notifySaved(created){
+ const toast=$('toast');
+ toast.textContent=created?'✓ Ticket created':'✓ Ticket updated';
+ toast.hidden=false;
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.hidden=true,2800);
+}
+
+let mode=appearance.read('chart')==='line'?'line':'bars';
+function showDay(date,label){
+ const entries=[];
+ for(const t of tickets){
+  if(day(t.created)===date)entries.push({t,at:t.created,event:'Created'});
+  for(const e of t.events)if(e.closed&&day(e.at)===date)entries.push({t,at:e.at,event:'Resolved'});
+ }
+ $('dayTitle').textContent='Activity · '+label;
+ const list=$('dayList');
+ list.replaceChildren();
+ if(!entries.length)list.textContent='No tickets created or resolved on this day.';
+ for(const {t,at,event} of entries.sort((a,b)=>b.at-a.at)){
+  const button=document.createElement('button');
+  button.textContent=number(t.id)+' · '+t.subject;
+  const meta=document.createElement('span');
+  meta.textContent=event+' · '+new Date(at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  button.append(meta);
+  button.onclick=()=>{$('dayDetail').close();edit(tickets.find(item=>item.id===t.id));};
+  list.append(button);
+ }
+ $('dayDetail').showModal();
+}
+$('dayClose').onclick=()=>$('dayDetail').close();
+function interactivePlot(points){
+ const line=mode==='line';
+ $('bars').setAttribute('aria-pressed',String(!line));
+ $('trend').setAttribute('aria-pressed',String(line));
+ $('volume').classList.toggle('line',line);
+ const plot=$('volume').querySelector('.plot');
+ plot.querySelectorAll('.bar').forEach((bar,i)=>{
+  bar.setAttribute('role','button');
+  bar.setAttribute('aria-haspopup','dialog');
+  bar.onclick=()=>showDay(points[i].date,points[i].label);
+  bar.onkeydown=e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();bar.click();}
+   if(e.key==='ArrowRight')bar.nextElementSibling?.focus();
+   if(e.key==='ArrowLeft')bar.previousElementSibling?.focus();
+  };
+ });
+ if(!line)return;
+ const top=Math.max(1,Math.ceil(Math.max(...points.flatMap(p=>p.values))/4))*4;
+ const paths=['var(--accent)','var(--second)'].map((color,index)=>{
+  const path=points.map((p,i)=>(i?'L':'M')+(i+.5)*100/points.length+' '+(100-p.values[index]*100/top)).join(' ');
+  return '<path pathLength="1" stroke="'+color+'" d="'+path+'"/>';
+ });
+ plot.insertAdjacentHTML('beforeend','<svg aria-hidden="true" class="series" viewBox="0 0 100 100" preserveAspectRatio="none">'+paths.join('')+'</svg>');
+}
+for(const [key,value] of [['bars','bars'],['trend','line']]){
+ $(key).onclick=()=>{mode=value;appearance.save('chart',mode);dashboard();};
+}
+function ringPreview(counts){
+ const center=$('ring').firstElementChild;
+ const total=center.innerHTML;
+ $('stages').querySelectorAll('button').forEach((b,i)=>{
+  const highlight=()=>{
+   center.innerHTML='<strong>'+(tickets.length?Math.round(counts[i]*100/tickets.length)+'%':'0')+'</strong>'+stages[i];
+   $('ring').style.background=counts[i]?'conic-gradient('+colors[i]+' '+100*counts[i]/tickets.length+'%,var(--line) 0)':'var(--line)';
+  };
+  const original=$('ring').style.background;
+  const reset=()=>{center.innerHTML=total;$('ring').style.background=original;};
+  b.onpointerenter=b.onfocus=highlight;
+  b.onpointerleave=b.onblur=reset;
+ });
+}
+
 function plot(node,points){
  const top=Math.max(1,Math.ceil(Math.max(...points.flatMap(p=>p.values))/4));
  node.style.setProperty('--axis',Math.max(26,String(top*4).length*8+7)+'px');
@@ -123,14 +198,15 @@ function dashboard(){
   start+=100*n/(tickets.length||1);
   return colors[i]+' '+from+'% '+start+'%';
  });
- $('ring').style.background=tickets.length?'conic-gradient('+slices.join(',')+')':'#e9eff2';
+ $('ring').style.background=tickets.length?'conic-gradient('+slices.join(',')+')':'var(--line)';
  $('ring').innerHTML='<div><strong>'+tickets.length+'</strong>Total</div>';
  $('stages').innerHTML=stages.map((s,i)=>'<button data-filter="'+s+'"><i style="--c:'+colors[i]+'"></i>'+s+'<b>'+counts[i]+'</b></button>').join('');
+ ringPreview(counts);
  const days=Number($('range').value);
  const points=new Map();
  for(let i=days-1;i>=0;i--){
   const d=new Date();d.setDate(d.getDate()-i);
-  points.set(day(d),{label:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),values:[0,0]});
+  points.set(day(d),{date:day(d),label:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),values:[0,0]});
  }
  for(const t of tickets){
   if(points.has(day(t.created)))points.get(day(t.created)).values[0]++;
@@ -138,6 +214,7 @@ function dashboard(){
  }
  $('volume').classList.toggle('blank',![...points.values()].some(p=>p.values.some(Boolean)));
  plot($('volume'),[...points.values()].map(p=>({...p,hint:p.label+' · '+p.values[0]+' created, '+p.values[1]+' resolved'})));
+ interactivePlot([...points.values()]);
 }
 function queue(){
  const full=page==='tickets';
@@ -184,7 +261,7 @@ $('filters').onchange=queue;
 $('range').onchange=dashboard;
 $('search').oninput=()=>{if(page!=='tickets')location.hash='tickets';else queue()};
 document.addEventListener('keydown',e=>{
- if(e.key==='/'&&!$('editor').open&&e.target!==$('search')){e.preventDefault();$('search').focus();}
+ if(e.key==='/'&&!document.querySelector('dialog[open]')&&e.target!==$('search')){e.preventDefault();$('search').focus();}
 });
 $('export').onclick=()=>{
  if(!tickets.length){alert('No tickets to export.');return;}

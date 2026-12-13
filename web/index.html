@@ -7,6 +7,8 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/operations.css">
 <link rel="stylesheet" href="/shell.css">
+<link rel="stylesheet" href="/appearance.css">
+<script src="/appearance.js"></script>
 <script defer src="/shell.js"></script>
 <script defer src="/config.js"></script>
 <script defer src="/operations.js"></script>
@@ -23,8 +25,12 @@
 <div id="stats"></div>
 <div class="charts">
 <article><div class="row"><h2>Ticket activity</h2><select id="range" aria-label="Chart period"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select></div>
-<div class="legend"><span>Created</span><span>Resolved</span></div>
-<div id="volume"></div><p class="caption">Includes repeat resolutions.</p></article>
+<div class="legend"><span>Created</span><span>Resolved</span>
+<div class="chartType" role="group" aria-label="Chart style">
+<button id="bars" title="Bar chart" aria-label="Bar chart" data-icon="bars"></button>
+<button id="trend" title="Line chart" aria-label="Line chart" data-icon="trend"></button>
+</div></div>
+<div id="volume"></div><p class="caption">Select a day to see activity. Repeat resolutions count.</p></article>
 <article><h2>Ticket status</h2><div class="mix"><div id="ring"></div><div id="stages"></div></div></article>
 </div>
 </section>
@@ -48,6 +54,8 @@
 <footer>Browser storage only · <a href="/review.html">Open refund review ↗</a></footer>
 </div>
 </main>
+<dialog id="dayDetail" aria-labelledby="dayTitle"><div class="row"><h2 id="dayTitle"></h2><button aria-label="Close daily activity" id="dayClose">✕</button></div><div id="dayList"></div></dialog>
+<div id="toast" role="status" hidden></div>
 <dialog id="editor">
 <form id="ticketForm">
 <div class="row"><h2 id="dialogTitle">New ticket</h2><button type="button" id="close" aria-label="Close">✕</button></div>

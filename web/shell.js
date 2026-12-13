@@ -38,6 +38,8 @@ toggle.onclick=()=>menu(!rail.classList.contains('expanded'));
 rail.querySelector('nav').addEventListener('click',()=>menu(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.contains('expanded')){menu(false);toggle.focus()}});
 const icons = {
+ bars:'M4 20V10h2v10zM11 20V4h2v16zM18 20V8h2v12z',
+ trend:'M2 18l7-9 5 5 8-10',
  grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
  ticket:'M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4z M15 5v3m0 3v2m0 3v3',
  shield:'M12 2 3 6q0 12 9 16 9-4 9-16z M8 11l3 3 5-5',

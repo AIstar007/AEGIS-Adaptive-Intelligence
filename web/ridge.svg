@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" preserveAspectRatio="xMidYMid slice">
+<style>
+#night:target ~ .sun{display:none}
+#night:target ~ .moon{display:block}
+.moon{display:none}
+</style>
 <defs>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#80c4b4"/><stop offset="1" stop-color="#e0edc2"/></linearGradient>
  <linearGradient id="fade"><stop stop-color="#103c3c"/><stop offset=".27" stop-color="#103c3c" stop-opacity=".91"/><stop offset=".65" stop-color="#103c3c" stop-opacity="0"/></linearGradient>
@@ -6,7 +11,13 @@
  <g id="grove"><use href="#pine" transform="translate(4 18) scale(.65)"/><use href="#pine" x="16"/><use href="#pine" transform="translate(28 8) scale(.91)"/><use href="#pine" transform="translate(39 23) scale(.6)"/><use href="#pine" transform="translate(49 13) scale(.8)"/></g>
 </defs>
 <path fill="url(#sky)" d="M0 0h900v180H0z"/>
-<circle cx="601" cy="69" r="40" fill="#ffe7a7"/>
+<g id="night"/>
+<circle class="sun" cx="601" cy="69" r="40" fill="#ffe7a7"/>
+<g class="moon" fill="white">
+ <path d="M615 33a40 40 0 1 0 24 52 34 34 0 0 1-24-52Z"/>
+ <path d="M503 51h6m-3-3v6m153-19h8m-4-4v8m38-18h5m-2-3v6m-166 5h6m-3-3v6" stroke="white" stroke-width="1.4"/>
+ <circle cx="687" cy="50" r="1.6"/><circle cx="638" cy="26" r="1.7"/><circle cx="575" cy="31" r="2"/><circle cx="740" cy="37" r="1.8"/>
+</g>
 <g fill="none" stroke="#fff2c9" opacity=".45"><circle cx="601" cy="69" r="49"/><circle cx="601" cy="69" r="60"/></g>
 <path fill="#ebf1d1" opacity=".55" d="M424 47h97l-29-3-18 1-9-4zm104 25h94l-43-3-12 1-12-4zm124-37h134l-56-4-18 2-16-5z"/>
 <path fill="#74b2a1" d="M180 135 388 62l49 13 38-16 55 24 17-6 19 8 26-4 22 9 71-41 52 15 80-47 83 8v155H180Z"/>
