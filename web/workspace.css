@@ -135,3 +135,8 @@ article,#stats button{box-shadow:0 3px 8px #073c3304,0 1px 2px #073c3304;border-
  .inbox svg{width:28px;height:28px}
  #queue #empty strong{font-size:16px}
 }
+#switcher #localHint{font-size:13px;font-weight:500;margin-left:auto}
+#account{max-width:440px}
+#account .primary{margin-top:8px}
+#loginStatus{color:var(--ink)}
+@media(max-width:620px){#switcher #localHint{display:none}}

@@ -23,7 +23,7 @@ The [support workspace](https://aegis-adaptive-intelligence.vercel.app/) opens o
 
 The cards and status legend open filtered queues. Daily bars count ticket creation and resolution events in local time. Monitoring shows outcomes and browser-to-API health checks, capped at the latest 30 samples in the open tab. Checks pause while hidden. The data cannot establish historical server uptime.
 
-Tickets use IndexedDB on this origin and browser profile. Changes sync across tabs, with conflicting edits rejected. Owner aliases do not grant permissions or send notifications. CSV exports include work notes. Keep exports private and avoid personal data. There is no cross-device sync, server backup or immutable audit trail.
+Tickets use IndexedDB on this origin and browser profile. Changes sync across tabs, with conflicting edits rejected. Owner aliases do not grant permissions or send notifications. CSV exports include work notes. Keep exports private and avoid personal data. Local mode has no cross-device sync, server backup or immutable audit trail. See [Team setup](supabase/README.md) for the optional shared ticket queue.
 
 ## Refund review desk
 

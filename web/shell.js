@@ -9,6 +9,7 @@ const railMarkup=`<aside id="rail">
 <a href="#monitor" data-icon="pulse">Monitoring</a>
 <small>Tools</small>
 <a href="/lab.html" data-icon="lab">Research lab</a>
+<button id="accountButton" data-icon="shield">Team sign-in</button>
 <button id="export" data-icon="download">Export tickets</button>
 </nav>
 <div class="local"><span data-icon="disk">Local workspace</span><p>Saved in this browser only. Export tickets before clearing site data.</p></div>
@@ -18,6 +19,7 @@ document.body.insertAdjacentHTML('afterbegin',railMarkup);
 const rail=document.getElementById('rail');
 if(!document.getElementById('dashboard')){
  rail.querySelector('#export').remove();
+ rail.querySelector('#accountButton').remove();
  for(const a of rail.querySelectorAll('a')){
   if(a.getAttribute('href').startsWith('#'))a.href='/'+a.hash;
   else if(a.pathname===location.pathname){a.classList.add('on');a.setAttribute('aria-current','page');}

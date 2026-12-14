@@ -12,6 +12,7 @@
 <script src="/appearance.js"></script>
 <script defer src="/shell.js"></script>
 <script defer src="/config.js"></script>
+<script defer src="/team.js"></script>
 <script defer src="/operations.js"></script>
 </head>
 <body>
@@ -23,7 +24,7 @@
 <button id="create" class="primary" data-icon="plus">New ticket</button><a href="/review.html" data-icon="shield">Review refund</a></div></div>
 <p role="alert" id="alert" hidden></p>
 <section id="dashboard">
-<div id="switcher"><button id="workTab" data-icon="grid">Workspace</button><button id="dataTab" data-icon="pulse">Analytics</button><span id="localHint" data-icon="disk">Local storage</span></div>
+<div id="switcher"><button id="workTab" data-icon="grid">Workspace</button><button id="dataTab" data-icon="pulse">Analytics</button><button id="localHint" data-icon="disk">Local storage</button></div>
 <div id="workbench">
 <div class="launch">
 <a href="/review.html#import">
@@ -76,6 +77,17 @@
 
 </div>
 </main>
+<dialog id="account" aria-labelledby="accountTitle">
+<div class="row"><h2 id="accountTitle">Team sign-in</h2><button id="closeAccount" aria-label="Close sign-in">✕</button></div>
+<p id="accountNote">Approved team members share a ticket queue. Local tickets and refund history stay separate. Sign in again when this tab's session expires.</p>
+<form id="login" method="dialog">
+<label>Email<input id="loginEmail" type="email" required autocomplete="username"></label>
+<label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+<p id="loginStatus" role="alert"></p>
+<button id="signIn" class="primary">Sign in</button>
+</form>
+<button id="logout" class="primary" hidden>Sign out to local workspace</button>
+</dialog>
 <dialog id="dayDetail" aria-labelledby="dayTitle"><div class="row"><h2 id="dayTitle"></h2><button aria-label="Close daily activity" id="dayClose">✕</button></div><div id="dayList"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <dialog id="editor">

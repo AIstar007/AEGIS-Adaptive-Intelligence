@@ -24,12 +24,33 @@ options($('priority'),priorities,'All priorities');
 let tickets=[],page='dashboard',editing=null,db;
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('aegis-queue'):null;
 function warn(message){$('alert').hidden=false;$('alert').textContent=message;}
+let requestVersion=0, synced=false;
 function load(){
+ if(team.active){
+  const version=++requestVersion;
+  team.list().then(rows=>{
+   if(version!==requestVersion)return;
+   tickets=rows;
+   synced=true;
+   $('alert').hidden=true;
+   render();
+  }).catch(()=>{
+   if(version!==requestVersion)return;
+   synced=false;
+   tickets=[];
+   render();
+   warn('Team queue unavailable. Check your connection. Retrying in 30 seconds.');
+  });
+  return;
+ }
  const q=db.transaction('tickets').objectStore('tickets').getAll();
  q.onsuccess=()=>{tickets=q.result;render()};
  q.onerror=()=>warn('Could not read local tickets.');
 }
-try {
+if(team.active){
+ load();
+ setInterval(()=>{if(!document.hidden)load();},30000);
+}else try {
  const req=indexedDB.open('aegis-operations',1);
  req.onupgradeneeded=()=>req.result.createObjectStore('tickets',{keyPath:'id',autoIncrement:true});
  req.onsuccess=()=>{db=req.result;load();if(channel)channel.onmessage=load;};
@@ -37,6 +58,13 @@ try {
 } catch { warn('Local ticket storage unavailable. Enable site storage.'); }
 const number=id=>'RF-'+String(id).padStart(5,'0');
 function edit(t=null,params=new URLSearchParams()){
+ if(team.active&&!synced)return warn('Wait for the shared queue to load.');
+ if(team.role==='viewer'&&!t)return warn('Viewers have read-only access.');
+ const locked=team.role==='viewer'||(team.role==='agent'&&t?.stage==='Resolved');
+ for(const control of form.querySelectorAll('input,select,textarea'))control.disabled=locked;
+ field('stage').querySelector('[value="Resolved"]').disabled=team.role==='agent';
+ $('save').hidden=locked;
+ $('noteLabel').hidden=locked;
  editing=t;
  form.reset();
  $('error').textContent='';
@@ -63,10 +91,10 @@ $('reviewLink').onclick=e=>{
 };
 $('create').onclick=()=>edit();
 $('close').onclick=()=>$('editor').close();
-form.onsubmit=e=>{
+form.onsubmit=async e=>{
  e.preventDefault();
  const error=m=>$('error').textContent=m;
- if(!db)return error('Storage unavailable. Ticket was not saved.');
+ if(!db&&!team.active)return error('Storage unavailable. Ticket was not saved.');
  const data=Object.fromEntries(new FormData(form));
  const note=data.note.trim();
  delete data.note;
@@ -84,6 +112,29 @@ form.onsubmit=e=>{
  if(!changes.length&&!note)return error('No changes to save.');
  const event={at:now,change:(editing?'':'Created · ')+changes.join(' · '),note,closed:closing};
  const record={...data,created:editing?.created??now,updated:now,resolved:resolved?(editing?.resolved??now):null,events:[...(editing?.events||[]),event]};
+ if(team.active){
+  if(!synced)return error('Wait for the team queue to reconnect.');
+  $('save').disabled=true;
+  $('close').disabled=true;
+  $('editor').oncancel=e=>e.preventDefault();
+  try{
+   await team.save(editing?.id??null,editing?.events.length??0,data,note);
+   $('editor').close();
+   notifySaved(!editing);
+   if(page==='tickets')resetFilters();
+   if(page==='monitor'||resolved)location.hash='tickets';
+   load();
+  }catch(e){
+   error(e.status===409?'Updated elsewhere. Copy your note, close and reopen the ticket.':
+     e.status===403?'Your role does not allow this change.':'Save unconfirmed. Check the shared queue before retrying.');
+   load();
+  }finally{
+   $('save').disabled=false;
+   $('close').disabled=false;
+   $('editor').oncancel=null;
+  }
+  return;
+ }
  const tx=db.transaction('tickets','readwrite'),store=tx.objectStore('tickets');
  let conflict=false;
  $('save').disabled=true;
@@ -241,6 +292,8 @@ function queue(){
  $('empty').hidden=!!visible.length;
  $('empty').innerHTML=!tickets.length?'<div class="inbox">'+icon('ticket')+'</div><div><strong>Your queue is clear</strong>New support tickets will appear here.<br><button id="first">Create your first ticket →</button></div>':full?'No matching tickets.':'All tickets resolved.';
  if($('first'))$('first').onclick=()=>edit();
+ if(team.active&&!synced)$('empty').textContent='Waiting for the shared queue…';
+ else if(team.role==='viewer'&&!tickets.length)$('empty').textContent='No shared tickets yet.';
 }
 $('rows').onclick=e=>{if(e.target.dataset.id)edit(tickets.find(t=>String(t.id)===e.target.dataset.id))};
 function resetFilters(){
@@ -339,6 +392,7 @@ $('dataTab').onclick=()=>{viewChoice=true;workspace();};
 function render(){
  $('date').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',month:'short',day:'numeric',year:'numeric'});
  $('badge').textContent=tickets.filter(active).length;
+ $('create').hidden=team.role==='viewer'||(team.active&&!synced);
  workspace();
  if(page==='monitor')monitoring();else queue();
 }
@@ -362,4 +416,4 @@ window.onhashchange=route;
 route();
 probe();
 setInterval(()=>{if(!document.hidden){render();probe();}},60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(db)load();probe();}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(db||team.active)load();probe();}});
