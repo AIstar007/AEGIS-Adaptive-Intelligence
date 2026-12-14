@@ -231,3 +231,6 @@ el('export').onclick=()=>{
   const rows=reviews().map(r=>[r.time,r.order,...amounts.map(id=>(r[id]/100).toFixed(2)),r.intent,r.identity,r.supervisor,r.decision]);
   download('refund-reviews',[['reviewed_utc',...columns,'requested_inr','limit_inr','confirmed','verified','approved','outcome'],...rows]);
 };
+
+if (location.hash==='#import') el('import').click();
+if (location.hash==='#history') showHistory(true);

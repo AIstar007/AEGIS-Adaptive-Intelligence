@@ -239,7 +239,7 @@ function queue(){
  }).join('');
  $('queue').classList.toggle('noRows',!visible.length);
  $('empty').hidden=!!visible.length;
- $('empty').innerHTML=!tickets.length?'<div class="emptyIcon">'+icon('ticket')+'</div><div><strong>No tickets yet</strong><button id="first">Create a ticket</button> or <a href="/review.html">review a refund</a> to get started.</div>':full?'No matching tickets.':'All tickets resolved.';
+ $('empty').innerHTML=!tickets.length?'<div class="inbox">'+icon('ticket')+'</div><div><strong>Your queue is clear</strong>New support tickets will appear here.<br><button id="first">Create your first ticket →</button></div>':full?'No matching tickets.':'All tickets resolved.';
  if($('first'))$('first').onclick=()=>edit();
 }
 $('rows').onclick=e=>{if(e.target.dataset.id)edit(tickets.find(t=>String(t.id)===e.target.dataset.id))};
@@ -289,6 +289,8 @@ function monitoring(){
 async function probe(){
  if($('probe').disabled)return;
  $('probe').disabled=true;
+ $('refresh').disabled=true;
+ $('refresh').textContent='Checking…';
  const start=performance.now();
  let ok=false,status='Network error';
  try{
@@ -307,13 +309,37 @@ async function probe(){
  $('health').className=ok?'ok':'down';
  $('health').title=status+' · '+ms+' ms';
  $('probe').disabled=false;
+ $('refresh').disabled=false;
+ $('refresh').textContent='Check now';
+ $('probeState').textContent=ok?'Healthy':'Failed';
+ $('probeState').classList.toggle('failure',!ok);
+ $('reading').innerHTML=ok?ms+' <small>ms</small>':'—';
+ $('checked').textContent='Checked '+checks.at(-1).label;
+ $('probeTrail').innerHTML='<i></i>'.repeat(30-checks.length)+checks.map(c=>'<i class="'+(c.ok?'success':'fail')+'" title="'+c.label+' · '+c.status+' · '+c.ms+' ms"></i>').join('');
  if(page==='monitor')monitoring();
 }
-$('probe').onclick=probe;
+$('refresh').onclick=$('probe').onclick=probe;
+let viewChoice=null;
+function workspace(){
+ const home=page==='dashboard';
+ const work=home && !(viewChoice ?? (tickets.length>0));
+ $('workbench').hidden=!work;
+ $('analytics').hidden=work||!home;
+ $('pulsePanel').hidden=!work;
+ $('lower').classList.toggle('split',work);
+ $('workTab').setAttribute('aria-pressed',String(work));
+ $('dataTab').setAttribute('aria-pressed',String(!work));
+ const count=tickets.filter(active).length;
+ const overdue=tickets.filter(late).length;
+ $('summary').textContent=page==='monitor'?'Track API checks and ticket resolution times.':count?count+' active ticket'+(count===1?'':'s')+' · '+overdue+' overdue':tickets.length?'All tickets resolved.':'Manage tickets, review refunds and track service health.';
+ if(home&&!work)dashboard();
+}
+$('workTab').onclick=()=>{viewChoice=false;workspace();};
+$('dataTab').onclick=()=>{viewChoice=true;workspace();};
 function render(){
  $('date').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',month:'short',day:'numeric',year:'numeric'});
  $('badge').textContent=tickets.filter(active).length;
- if(page==='dashboard')dashboard();
+ workspace();
  if(page==='monitor')monitoring();else queue();
 }
 function route(){
