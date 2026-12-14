@@ -1,0 +1,39 @@
+#ask,#analyze{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px;gap:7px;white-space:nowrap;font-size:13px}
+#ask:hover,#analyze:hover{border-color:var(--teal)}
+#analyze{margin-top:16px}
+#helper{margin:0 0 0 auto;width:min(540px,100%);height:100dvh;max-height:100dvh;max-width:100%;padding:0 26px 26px;border-radius:20px 0 0 20px;overscroll-behavior:contain}
+#helper::backdrop{background:#071d2b63;backdrop-filter:blur(3px)}
+.helperTop{position:sticky;top:0;background:var(--surface);padding:22px 0;border-bottom:1px solid var(--line);margin-bottom:20px;z-index:1}
+#helperTitle{color:var(--teal)}
+#helperTitle svg{width:26px;height:26px}
+#helperClose{font-size:18px;padding:4px 10px}
+#helper h3{margin:0;letter-spacing:-.7px;font-size:22px}
+#helper :is(p,button,div){overflow-wrap:anywhere}
+#askForm{display:flex;gap:8px}
+#helper :is(input,textarea,select){border-color:var(--line)}
+#helper :is(input,textarea){width:100%;font-size:14px}
+#helper :is(.primary,button){font-size:13px}
+#helper .primary{padding:10px 16px}
+#prompts{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 25px}
+#prompts button{padding:6px 11px;background:var(--soft);border-radius:18px;font-size:12px}
+#matches button{display:grid;gap:4px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;margin:9px 0}
+#matches button:hover{border-color:var(--teal)}
+#matches strong{font-size:16px;color:var(--ink)}
+#matches span:last-child{color:var(--gray);font-weight:400}
+#helper .helperFoot{border-top:1px solid var(--line);padding-top:16px;margin-top:24px;font-size:12px}
+#caseSnapshot{margin:20px 0}
+#caseSnapshot small{display:block;color:var(--teal);margin-bottom:10px}
+#caseSnapshot h3{margin-bottom:12px}
+#caseSnapshot div{margin:4px 0;color:var(--gray)}
+#caseSnapshot p,#recommendation{padding:13px 15px;border-radius:10px;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.55}
+#caseSnapshot p.tip,#recommendation{background:var(--soft)}
+#policyPanel{margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:12px}
+#policyPanel summary{color:var(--teal);cursor:pointer;font-weight:600}
+#helper .policyCheck{display:flex;gap:8px;align-items:center;margin:14px 0}
+#helper .policyCheck input{width:18px;height:18px;accent-color:var(--teal)}
+#recommendation{margin-bottom:18px}
+#draftLang{width:auto}
+#helper #draft{margin:12px 0;resize:vertical;line-height:1.55}
+#draftInfo{font-size:12px}
+@media(max-width:1080px){#ask span{display:none}#ask{padding:8px}main header{gap:10px}.trail{display:none}}
+@media(max-width:540px){#helper{padding-inline:16px;border-radius:0}main header{gap:7px}#ask{padding:6px}#ask svg{width:16px}#health{font-size:10px}#helper h3{font-size:19px}}

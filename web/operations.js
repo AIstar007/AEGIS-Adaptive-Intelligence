@@ -68,6 +68,8 @@ function edit(t=null,params=new URLSearchParams()){
  field('stage').querySelector('[value="Resolved"]').disabled=team.role==='agent';
  $('save').hidden=locked;
  $('noteLabel').hidden=locked;
+ $('analyze').hidden=!t;
+ $('analyze').onclick=()=>assistant.open(t.id);
  editing=t;
  form.reset();
  $('error').textContent='';
@@ -404,11 +406,17 @@ function render(){
  $('badge').textContent=tickets.filter(active).length;
  $('create').hidden=team.role==='viewer'||(team.active&&!synced);
  workspace();
+ assistant.refresh();
  notices();
  if(page==='monitor')monitoring();else queue();
 }
 function route(){
  const hash=location.hash.slice(1);
+ if(hash==='assistant'){
+  history.replaceState(null,'',location.pathname+(boardView?'#board':page==='dashboard'?'':'#'+page));
+  if(!document.querySelector('dialog[open]'))assistant.open();
+ }
+ if(hash==='assistant'&&$('date').textContent)return;
  boardView=hash==='board';
  page=boardView?'tickets':['tickets','monitor'].includes(hash)?hash:'dashboard';
  if(page!=='tickets')resetFilters();
@@ -428,6 +436,7 @@ function route(){
  }
 }
 setupBoard();
+assistant.init();
 window.onhashchange=route;
 route();
 probe();

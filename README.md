@@ -261,3 +261,13 @@ Auto triage orders the visible queue by effective priority, then due time. It ra
 The bell shows deadline warnings and the latest 30 activity entries (up to 20 per ticket). Read status is browser-local. The page must be open for in-app alerts. The analytics tab breaks down active tickets by owner and deadline risk.
 
 Visible team sessions use Supabase Realtime broadcast to signal a refresh after a successful app save. The public channel carries an empty refresh event only. Its timing can be observed. All ticket data is fetched separately under authenticated database policies. The 30-second fallback also covers direct database edits. No new SQL migration is required.
+
+### Ask AEGIS
+
+Open **Ask AEGIS** or visit `/#assistant`. Try “Who has the most work?”, “Show overdue refunds over ₹500” or “Summarize RF-00001”. Select a ticket to review the saved details, latest internal comment, other tickets for the order and suggested next steps. Search includes internal comments. Keep copied internal summaries within the team.
+
+Search uses supported phrases and keywords. Topic suggestions use local TF-IDF similarity against short examples and intent rules. Summaries use ticket fields. Check suggestions against the latest customer message and enter verified payment details for the refund check. The approval checkbox records your input for this calculation only. It cannot grant approval.
+
+English, Hindi and Hinglish replies are editable templates. A compatible browser with an already available LanguageModel can optionally rewrite ordinary English templates on-device. Only the editable reply goes into that prompt. Review it before sharing. The assistant does not download models, call paid services, send replies, issue payments or change tickets.
+
+Run `python tests/assistant.py http://localhost:9191` against the web server with Playwright and Chromium installed. The test uses synthetic local records and a stub for browser AI.

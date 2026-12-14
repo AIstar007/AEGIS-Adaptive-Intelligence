@@ -4,6 +4,7 @@ const railMarkup=`<aside id="rail">
 <nav aria-label="Workspace">
 <small>Workspace</small>
 <a href="#dashboard" data-icon="grid">Dashboard</a>
+<a href="#assistant" data-icon="spark">Assistant</a>
 <a href="#tickets" data-icon="ticket">Tickets <b id="badge"></b></a>
 <a href="#board" data-icon="kanban">Board</a>
 <a href="/review.html" data-icon="shield">Refund review</a>

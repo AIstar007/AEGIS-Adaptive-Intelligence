@@ -10,16 +10,20 @@
 <link rel="stylesheet" href="/appearance.css">
 <link rel="stylesheet" href="/workspace.css">
 <link rel="stylesheet" href="/board.css">
+<link rel="stylesheet" href="/assistant.css">
 <script src="/appearance.js"></script>
 <script defer src="/shell.js"></script>
 <script defer src="/config.js"></script>
 <script defer src="/team.js"></script>
 <script defer src="/board.js"></script>
+<script defer src="/refund-policy.js"></script>
+<script defer src="/assistant.js"></script>
 <script defer src="/operations.js"></script>
 </head>
 <body>
 <main>
 <header><div class="trail">Workspace <span> / </span> <b id="crumb">Dashboard</b></div><label data-icon="search"><input id="search" type="search" aria-label="Search tickets" aria-description="Search by subject, order ID or owner" placeholder="Search tickets…"><kbd>/</kbd></label>
+<button id="ask" aria-label="Ask AEGIS" data-icon="spark"><span>Ask AEGIS</span></button>
 <button id="bell" aria-label="Notifications" data-icon="bell"><b id="unread" hidden></b></button>
 <a href="#monitor" id="health">Checking API</a></header>
 <div class="body">
@@ -89,6 +93,47 @@
 
 </div>
 </main>
+<dialog id="helper" aria-labelledby="helperTitle">
+<div class="row helperTop"><h2 id="helperTitle" data-icon="spark">AEGIS Assistant</h2><button id="helperClose" aria-label="Close assistant">✕</button></div>
+<div id="findPanel">
+<h3>What needs attention?</h3>
+<p>Find tickets by status, due date, owner, topic or order ID.</p>
+<form id="askForm"><input type="search" id="question" aria-label="Ask about tickets" placeholder="Show overdue refund tickets…" maxlength="160"><button class="primary">Find</button></form>
+<div id="prompts"><button>What should I work on next?</button><button>Due today</button><button>Unassigned tickets</button><button>Refunds over ₹500</button><button>Who has the most work?</button></div>
+<div class="row"><strong id="answer" aria-live="polite"></strong><button id="allIssues">Reset</button></div>
+<p id="interpretation"></p>
+<div id="matches"></div>
+<button id="moreMatches" hidden>Show more</button>
+</div>
+<section id="insight" hidden>
+<button id="backResults">← Search results</button>
+<div id="caseSnapshot"></div>
+<div class="row"><button id="editCase">Open ticket ↗</button><button id="copySummary">Copy internal summary</button></div>
+<details id="policyPanel">
+<summary>Check refund eligibility</summary>
+<p>Use current merchant records. These checks stay in this panel and cannot issue a refund.</p>
+<form id="policyForm">
+<div class="pair">
+<label>Paid (₹)<input required inputmode="decimal" name="paid"></label>
+<label>Already refunded (₹)<input required inputmode="decimal" name="refunded"></label>
+<label>Request (₹)<input required inputmode="decimal" name="requested"></label>
+<label>Approval limit (₹)<input required inputmode="decimal" name="limit"></label>
+</div>
+<label>Customer intent<select name="intent"><option value="unknown">Awaiting confirmation</option><option value="yes">Confirmed for this amount</option><option value="no">Withdrawn</option></select></label>
+<label class="policyCheck"><input type="checkbox" name="identity"> Identity verified</label>
+<label class="policyCheck"><input type="checkbox" name="supervisor"> Supervisor approved this amount</label>
+<button class="primary">Check and draft reply</button>
+</form>
+</details>
+<div id="recommendation" role="status" hidden></div>
+<div class="row"><h3>Customer reply</h3><select id="draftLang" aria-label="Draft language"><option>English</option><option>हिन्दी</option><option>Hinglish</option></select></div>
+<textarea id="draft" rows="5" aria-label="Customer reply draft"></textarea>
+<div class="row"><button id="rewrite" hidden>Rewrite on device</button><button id="restore">Reset draft</button><button class="primary" id="copyReply">Copy reply</button></div>
+<p id="draftInfo"></p>
+</section>
+<p class="helperFoot">Local search and classification · Human review required. Nothing is sent to customers.</p>
+</dialog>
+
 <dialog id="notices" aria-labelledby="noticeTitle">
 <div class="row"><h2 id="noticeTitle">Notifications</h2><button id="dismiss" aria-label="Close notifications">✕</button></div>
 <p>Upcoming deadlines and recent activity in this workspace. Read status stays on this device.</p>
@@ -119,7 +164,7 @@
 <label>Owner<input name="owner" maxlength="40" placeholder="Unassigned"></label>
 <label>Due by<input name="due" type="datetime-local" required></label>
 </div>
-<div id="deadline"></div><label id="noteLabel">Internal comment<textarea name="note" rows="3" maxlength="1500" placeholder="Add context or describe the resolution"></textarea></label>
+<button type="button" id="analyze" data-icon="spark" hidden>Analyze saved ticket</button><div id="deadline"></div><label id="noteLabel">Internal comment<textarea name="note" rows="3" maxlength="1500" placeholder="Add context or describe the resolution"></textarea></label>
 <p role="alert" id="error"></p>
 <div class="row"><a id="reviewLink" hidden>Check refund ↗</a><button class="primary" id="save">Create ticket</button></div>
 <div id="logControls" hidden><h3>Activity timeline</h3><button type="button" id="notesOnly" aria-pressed="false">Comments only</button></div><section id="activity"></section>
