@@ -251,3 +251,13 @@ The CSV has `prompt` and `completion` columns for supervised training. The docum
 [![Portfolio](https://img.shields.io/badge/Portfolio-Visit-FF5722?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolio-website-alpha-nine-69.vercel.app/)
 
 </div>
+
+## Ticket board and SLA monitoring
+
+Open Board for the four status lanes. Drag a card or use Move to. Open a card to add internal comments or change its deadline. Shared resolutions require a supervisor and a work note. Viewers can inspect the timeline. Owner names are free-text aliases, so use consistent spelling for workload reporting.
+
+Auto triage orders the visible queue by effective priority, then due time. It raises overdue tickets to urgent and tickets due within four hours to at least high. This is a deterministic sort. It leaves the stored priority unchanged. Waiting time counts toward the deadline. The queue briefing and Ctrl/Cmd + K shortcuts use ticket data directly, with no external model or paid inference.
+
+The bell shows deadline warnings and the latest 30 activity entries (up to 20 per ticket). Read status is browser-local. The page must be open for in-app alerts. The analytics tab breaks down active tickets by owner and deadline risk.
+
+Visible team sessions use Supabase Realtime broadcast to signal a refresh after a successful app save. The public channel carries an empty refresh event only. Its timing can be observed. All ticket data is fetched separately under authenticated database policies. The 30-second fallback also covers direct database edits. No new SQL migration is required.

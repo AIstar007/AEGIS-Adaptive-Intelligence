@@ -5,6 +5,7 @@ const railMarkup=`<aside id="rail">
 <small>Workspace</small>
 <a href="#dashboard" data-icon="grid">Dashboard</a>
 <a href="#tickets" data-icon="ticket">Tickets <b id="badge"></b></a>
+<a href="#board" data-icon="kanban">Board</a>
 <a href="/review.html" data-icon="shield">Refund review</a>
 <a href="#monitor" data-icon="pulse">Monitoring</a>
 <small>Tools</small>
@@ -40,6 +41,10 @@ toggle.onclick=()=>menu(!rail.classList.contains('expanded'));
 rail.querySelector('nav').addEventListener('click',()=>menu(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rail.classList.contains('expanded')){menu(false);toggle.focus()}});
 const icons = {
+ kanban:'M3 4h18v16H3zM8 8v7m4-7v3m4-3v9',
+ list:'M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1',
+ bell:'M5 10a7 7 0 0 1 14 0c0 6 2 6 2 8H3c0-2 2-2 2-8zm5 11h4',
+ spark:'M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2v6m-3-3h6',
  bars:'M4 20V10h2v10zM11 20V4h2v16zM18 20V8h2v12z',
  trend:'M2 18l7-9 5 5 8-10',
  grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',

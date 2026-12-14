@@ -85,7 +85,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   const results=dialog.querySelector('#results');
   const actions=[];
   if(document.getElementById('create')){
-    actions.push(['Create a ticket',()=>document.getElementById('create').click()]);
+    if(team.role!=='viewer')actions.push(['Create a ticket',()=>document.getElementById('create').click()]);
+    actions.push(['What is due in the next 4 hours?',()=>openQueue('Due soon')]);
+    actions.push(['Who has the most active tickets?',()=>{
+      location.hash='dashboard';route();$('dataTab').click();$('workload').scrollIntoView({block:'center'});
+    }]);
+    actions.push(['Which tickets are unassigned?',()=>{
+      openQueue('Active');
+      $('owner').value='Unassigned';
+      queue();
+    }]);
+    actions.push(['Open notifications',()=>$('bell').click()]);
     actions.push(['Show overdue tickets',()=>openQueue('Overdue')]);
   }
   document.querySelectorAll('#rail nav a').forEach(a=>{

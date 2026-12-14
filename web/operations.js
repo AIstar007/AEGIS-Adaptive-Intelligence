@@ -19,9 +19,9 @@ function options(node,values,placeholder){
 }
 options(field('stage'),stages);
 options(field('priority'),priorities);
-options($('status'),['Active','Overdue',...stages],'All statuses');
+options($('status'),['Active','Overdue','Due soon','On track',...stages],'All statuses');
 options($('priority'),priorities,'All priorities');
-let tickets=[],page='dashboard',editing=null,db;
+let boardView=false, tickets=[],page='dashboard',editing=null,db;
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('aegis-queue'):null;
 function warn(message){$('alert').hidden=false;$('alert').textContent=message;}
 let requestVersion=0, synced=false;
@@ -30,8 +30,10 @@ function load(){
   const version=++requestVersion;
   team.list().then(rows=>{
    if(version!==requestVersion)return;
+   if(synced && rows.length===tickets.length && rows.every((t,i)=>t.id===tickets[i].id&&t.events.length===tickets[i].events.length))return;
    tickets=rows;
    synced=true;
+   document.dispatchEvent(new Event('queueLoaded'));
    $('alert').hidden=true;
    render();
   }).catch(()=>{
@@ -48,6 +50,7 @@ function load(){
  q.onerror=()=>warn('Could not read local tickets.');
 }
 if(team.active){
+ team.watch(load);
  load();
  setInterval(()=>{if(!document.hidden)load();},30000);
 }else try {
@@ -82,7 +85,8 @@ function edit(t=null,params=new URLSearchParams()){
  }
  $('reviewLink').hidden=!t;
  if(t)$('reviewLink').href='/review.html#'+new URLSearchParams({order:t.order,amount:t.amount});
- $('activity').innerHTML=t?'<h3>Activity</h3>'+[...t.events].reverse().map(e=>'<div><b>'+fmt(e.at)+'</b> · '+esc(e.change)+'\n'+esc(e.note)+'</div>').join(''):'';
+ timeline(t);
+ $('deadline').innerHTML=t?slaTag(t):'';
  $('editor').showModal();
  $('editor').scrollTop=0;
 }
@@ -94,6 +98,7 @@ $('close').onclick=()=>$('editor').close();
 form.onsubmit=async e=>{
  e.preventDefault();
  const error=m=>$('error').textContent=m;
+ if(team.role==='viewer'||$('save').hidden||$('save').disabled)return;
  if(!db&&!team.active)return error('Storage unavailable. Ticket was not saved.');
  const data=Object.fromEntries(new FormData(form));
  const note=data.note.trim();
@@ -107,6 +112,7 @@ form.onsubmit=async e=>{
  const closing=resolved&&editing?.stage!=='Resolved';
  if(closing&&!note)return error('Add a work note explaining the resolution.');
  const now=Date.now();
+ if(editing&&data.due===Math.floor(editing.due/60000)*60000)data.due=editing.due;
  const display=(k,v)=>k==='due'?fmt(v):v||'—';
  const changes=Object.keys(data).filter(k=>editing?.[k]!==data[k]).map(k=>k+' '+(editing?display(k,editing[k])+' → ':'')+display(k,data[k]));
  if(!changes.length&&!note)return error('No changes to save.');
@@ -119,10 +125,11 @@ form.onsubmit=async e=>{
   $('editor').oncancel=e=>e.preventDefault();
   try{
    await team.save(editing?.id??null,editing?.events.length??0,data,note);
+   team.announce();
    $('editor').close();
    notifySaved(!editing);
-   if(page==='tickets')resetFilters();
-   if(page==='monitor'||resolved)location.hash='tickets';
+   if(page==='tickets'&&(!boardView||!editing))resetFilters();
+   if(page==='monitor'||(resolved&&page!=='tickets'))location.hash='tickets';
    load();
   }catch(e){
    error(e.status===409?'Updated elsewhere. Copy your note, close and reopen the ticket.':
@@ -145,8 +152,8 @@ form.onsubmit=async e=>{
   notifySaved(!editing);
   channel?.postMessage('updated');
   load();
-  if(page==='tickets')resetFilters();
-  if(page==='monitor'||resolved)location.hash='tickets';
+  if(page==='tickets'&&(!boardView||!editing))resetFilters();
+  if(page==='monitor'||(resolved&&page!=='tickets'))location.hash='tickets';
  };
  if(!editing)store.add(record);
  else{
@@ -253,6 +260,7 @@ function dashboard(){
  $('ring').innerHTML='<div><strong>'+tickets.length+'</strong>Total</div>';
  $('stages').innerHTML=stages.map((s,i)=>'<button data-filter="'+s+'"><i style="--c:'+colors[i]+'"></i>'+s+'<b>'+counts[i]+'</b></button>').join('');
  ringPreview(counts);
+ breakdown();
  const days=Number($('range').value);
  const points=new Map();
  for(let i=days-1;i>=0;i--){
@@ -271,22 +279,24 @@ function queue(){
  const full=page==='tickets';
  $('filters').hidden=!full;
  $('view').hidden=full;
- options($('owner'),[...new Set(tickets.map(owner))].sort(),'All owners');
+ options($('owner'),[...new Set(['Unassigned',...tickets.map(owner)])].sort(),'All owners');
  const status=full?$('status').value:'Active';
  const term=$('search').value.trim().toLowerCase();
  const list=tickets.filter(t=>{
-  if(status==='Active'?!active(t):status==='Overdue'?!late(t):status&&status!==t.stage)return false;
+  if(['Due soon','On track'].includes(status)){if(riskOf(t)!==status)return false;}
+  else if(status==='Active'?!active(t):status==='Overdue'?!late(t):status&&status!==t.stage)return false;
   if(!full)return true;
   return (!$('owner').value||owner(t)===$('owner').value)&&(!$('priority').value||t.priority===$('priority').value)&&[t.subject,t.order,number(t.id),owner(t)].join(' ').toLowerCase().includes(term);
  });
  const rank=t=>priorities.indexOf(t.priority);
- list.sort((a,b)=>full&&$('sort').value==='recent'?b.updated-a.updated:
+ list.sort((a,b)=>full&&$('sort').value==='auto'?triage(a,b):full&&$('sort').value==='recent'?b.updated-a.updated:
    Number(active(b))-Number(active(a))||(full&&$('sort').value==='high'?rank(a)-rank(b):0)||a.due-b.due);
  $('queueTitle').textContent=full?'Tickets ('+list.length+')':'Active queue';
+ drawBoard(list,full);
  const visible=full?list:list.slice(0,6);
  $('rows').innerHTML=visible.map(t=>{
   const i=stages.indexOf(t.stage);
-  return '<tr><td><button data-id="'+t.id+'">'+esc(t.subject)+'</button><span>'+number(t.id)+' · '+esc(t.order)+'</span></td><td>'+esc(t.priority)+'</td><td><em style="--bg:'+backgrounds[i]+';--fg:'+['#33589a','#64469c','#87540d','#096654'][i]+'">'+esc(t.stage)+'</em></td><td>'+esc(owner(t))+'</td><td class="'+(late(t)?'late':'')+'">'+(late(t)?'Overdue · ':'')+fmt(t.due)+'</td></tr>';
+  return '<tr><td><button data-id="'+t.id+'">'+esc(t.subject)+'</button><span>'+number(t.id)+' · '+esc(t.order)+'</span></td><td>'+esc(t.priority)+'</td><td><em style="--bg:'+backgrounds[i]+';--fg:'+['#33589a','#64469c','#87540d','#096654'][i]+'">'+esc(t.stage)+'</em></td><td>'+esc(owner(t))+'</td><td class="'+(late(t)?'late':'')+'">'+slaTag(t)+'<br><span>'+fmt(t.due)+'</span>'+'</td></tr>';
  }).join('');
  $('queue').classList.toggle('noRows',!visible.length);
  $('empty').hidden=!!visible.length;
@@ -298,7 +308,7 @@ function queue(){
 $('rows').onclick=e=>{if(e.target.dataset.id)edit(tickets.find(t=>String(t.id)===e.target.dataset.id))};
 function resetFilters(){
  for(const k of ['status','owner','priority','search'])$(k).value='';
- $('sort').value='due';
+ $('sort').value='auto';
 }
 function openQueue(s=''){
  resetFilters();$('status').value=s;location.hash='tickets';route();
@@ -309,7 +319,7 @@ $('dashboard').onclick=e=>{
 };
 document.querySelector('#rail a[href="#tickets"]').onclick=()=>openQueue();
 $('view').onclick=()=>openQueue();
-$('clear').onclick=()=>openQueue();
+$('clear').onclick=()=>{resetFilters();queue()};
 $('filters').onchange=queue;
 $('range').onchange=dashboard;
 $('search').oninput=()=>{if(page!=='tickets')location.hash='tickets';else queue()};
@@ -394,26 +404,32 @@ function render(){
  $('badge').textContent=tickets.filter(active).length;
  $('create').hidden=team.role==='viewer'||(team.active&&!synced);
  workspace();
+ notices();
  if(page==='monitor')monitoring();else queue();
 }
 function route(){
  const hash=location.hash.slice(1);
- page=['tickets','monitor'].includes(hash)?hash:'dashboard';
+ boardView=hash==='board';
+ page=boardView?'tickets':['tickets','monitor'].includes(hash)?hash:'dashboard';
  if(page!=='tickets')resetFilters();
  $('title').textContent={dashboard:'Operations overview',tickets:'Ticket queue',monitor:'Monitoring'}[page];
+ if(boardView)$('title').textContent='Ticket board';
+ document.body.classList.toggle('issuesPage',page==='tickets');
  $('crumb').textContent=page==='dashboard'?'Dashboard':$('title').textContent;
  $('dashboard').hidden=page!=='dashboard';
  $('queue').hidden=page==='monitor';
  $('monitor').hidden=page!=='monitor';
- document.querySelectorAll('#rail nav a').forEach(a=>{const on=a.hash==='#'+page;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('#rail nav a').forEach(a=>{const on=a.hash==='#'+(boardView?'board':page);a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  render();
  if(hash.startsWith('new?')){
   history.replaceState(null,'',location.pathname);
-  edit(null,new URLSearchParams(hash.slice(4)));
+  const start=()=>edit(null,new URLSearchParams(hash.slice(4)));
+  if(team.active&&!synced)document.addEventListener('queueLoaded',start,{once:true});else start();
  }
 }
+setupBoard();
 window.onhashchange=route;
 route();
 probe();
-setInterval(()=>{if(!document.hidden){render();probe();}},60000);
+setInterval(()=>{if(!document.hidden){if(!moving)render();probe();}},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(db||team.active)load();probe();}});
