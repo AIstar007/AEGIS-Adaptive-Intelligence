@@ -29,7 +29,7 @@ Tickets use IndexedDB on this origin and browser profile. Changes sync across ta
 
 Open the [review desk](https://aegis-adaptive-intelligence.vercel.app/review.html) on a private device. Enter INR payment records or import up to 5,000 CSV rows with headers `order_id,paid_inr,refunded_inr`. Use a unique order reference without personal details. Confirm intent, verification and any approval independently. The limit applies per request. Reconcile previous refunds and check the full return policy in your payment system.
 
-This is a manual rules-based aid. It never submits payments or messages. Saved reviews use browser local storage, visible to anyone sharing the browser profile. CSV exports are unencrypted. The desk has no shared ledger or account authentication.
+This is a manual rules-based aid. It never submits payments or messages. Signed-in team members share saved reviews. Local reviews remain visible to anyone sharing the browser profile. CSV exports are unencrypted. The payment method is a manually entered description. Neither the method nor the outcome proves settlement or authorizes a transfer.
 
 ## Research lab (/lab.html)
 

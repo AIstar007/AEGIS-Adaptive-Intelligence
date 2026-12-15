@@ -13,6 +13,8 @@
 <script src="/appearance.js"></script>
 <script defer src="/shell.js"></script>
 <script defer src="/refund-policy.js"></script>
+<script defer src="/backend.js"></script>
+<script defer src="/team.js"></script>
 <script defer src="/desk.js"></script>
 </head>
 <body class="subpage">
@@ -22,6 +24,7 @@
 
 </div></header>
 <main class="wrap">
+<p id="reviewScope" role="status">Local reviews · <a href="/">Sign in from the workspace for team history</a></p>
 <section id="review">
 <div class="panorama intro deskIntro"><div><small>SUPPORT OPERATIONS</small>
 <h1>Refund review desk</h1>
@@ -39,6 +42,7 @@
 <div class="row"><h2>Order details</h2><button type="reset" class="link">Clear form</button></div>
 <label id="picker" hidden>Imported orders<select id="orders"></select></label>
 <label>Order ID<input id="order" maxlength="64" pattern="[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]{0,63}" placeholder="Enter the merchant’s order ID" required></label>
+<label>Original payment method · manual record<select id="method"><option>Unknown</option><option>UPI</option><option>COD</option><option>Card</option><option>Bank transfer</option><option>Other</option></select></label>
 <div class="numbers">
 <label>Amount paid (₹)<input id="paid" required></label>
 <label>Already refunded (₹)<input id="refunded" required></label>
@@ -70,7 +74,7 @@
 <div class="panorama intro"><small>ON THIS DEVICE</small><h1>Review history</h1><p>Clearing browser data removes saved reviews. Export a CSV to keep a copy.</p></div>
 <div class="card"><div class="row"><h2 id="count"></h2><button class="link" id="export">Export all CSV</button></div>
 <input id="search" type="search" aria-label="Find order" placeholder="Find an order ID">
-<div class="scroll"><table><thead><tr><th>Reviewed</th><th>Order ID</th><th>Requested</th><th>Outcome</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Reviewed</th><th>Order ID</th><th>Method</th><th>Requested</th><th>Outcome</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p id="none">Save a review to see it here.</p></div>
 </section>
 <footer>AEGIS &nbsp; / &nbsp; INR refunds · Manual review</footer>

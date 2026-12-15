@@ -81,9 +81,11 @@ const team=(()=>{
   location.reload();
  });
  const open=()=>{menu(false);dialog.showModal();};
+ if(dialog){
  get('accountButton').onclick=open;
  get('closeAccount').onclick=()=>dialog.close();
  get('localHint').onclick=open;
+ }
  function headers(token){
   return {apikey:publishable,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})};
  }
@@ -113,6 +115,14 @@ const team=(()=>{
  async function logout(token){
   try{await request('/auth/v1/logout?scope=local',token,{});}catch{}
  }
+ function tools(op,p={}){
+  return authorized(token=>request('/rest/v1/rpc/aegis_tools',token,{op,p}));
+ }
+ if(!dialog){
+  if(locked)location.replace('/');
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+  return {active,locked,role:session?.role,tools};
+ }
  if(locked){
   get('accountTitle').textContent='Team session expired';
   get('accountNote').textContent='Sign in again to see shared tickets. Switching to local shows only tickets saved in this browser.';
@@ -133,6 +143,9 @@ const team=(()=>{
    const result=await request('/auth/v1/token?grant_type=password',null,
      {email:get('loginEmail').value.trim(),password:get('loginPassword').value});
    token=result.access_token;
+   const code=get('invitation').value.trim();
+   if(code)await request('/rest/v1/rpc/aegis_tools',token,{op:'claim',p:{code}});
+   get('invitation').value='';
    const {role}=await read(token);
    const destination=get('remember').checked?persistent:temporary;
    window[destination].setItem(storageKey,JSON.stringify(credentials(result,role,crypto.randomUUID())));
@@ -141,7 +154,7 @@ const team=(()=>{
   }catch(err){
    if(token)void logout(token);
    status.textContent=err.status===404?'Team tables are missing. Ask the project owner to run setup.sql.':
-     err.status===403?'Ask the project owner to add your user ID to the team.':
+     err.status===403?'Check your invitation code, confirmed email and team membership.':
      err.status===400||err.status===401?'Sign-in failed. Check your email and password.':
      'Could not open the team workspace. Check the connection and browser storage.';
   }finally{get('loginPassword').value='';button.disabled=false;}
@@ -152,9 +165,9 @@ const team=(()=>{
   get('accountTitle').textContent='Shared ticket queue';
   get('login').hidden=true;
   get('logout').hidden=false;
-  get('accountNote').textContent='Role · '+session.role+'. Only tickets sync. Sign out to return to your browser records.';
+  get('accountNote').textContent='Role · '+session.role+'. Tickets and saved refund reviews are shared. Sign out to return to your browser records.';
   get('localHint').textContent='Team · '+session.role;
-  document.querySelector('#rail .local').innerHTML='<span>Team tickets</span><p>Shared with approved members. Refund reviews stay on this device.</p>';
+  document.querySelector('#rail .local').innerHTML='<span>Team tickets</span><p>Shared with approved members. Saved reviews are shared.</p>';
   get('logout').onclick=()=>{
    session=current();
    window[store].removeItem(storageKey);
@@ -222,7 +235,7 @@ const team=(()=>{
   if('WebSocket' in window)connect();
  }
  return {
-  active,locked,
+  active,locked,tools,
   conversation:(name,body)=>authorized(token=>request("/rest/v1/rpc/aegis_"+name,token,body)),
   scope:active?'team.'+(session.uid||'session'):'local',
   watch,

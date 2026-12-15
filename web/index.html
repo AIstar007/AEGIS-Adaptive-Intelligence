@@ -18,6 +18,8 @@
 <script defer src="/backend.js"></script>
 <script defer src="/conversation.js"></script>
 <script defer src="/team.js"></script>
+<link rel="stylesheet" href="/admin.css">
+<script defer src="/admin.js"></script>
 <script defer src="/board.js"></script>
 <script defer src="/refund-policy.js"></script>
 <script defer src="/assistant.js"></script>
@@ -141,18 +143,35 @@
 <div class="row"><h2 id="noticeTitle">Notifications</h2><button id="dismiss" aria-label="Close notifications">✕</button></div>
 <p>Upcoming deadlines and recent activity in this workspace. Read status stays on this device.</p>
 <button id="readAll">Mark all read</button><div id="feed"></div></dialog>
+<dialog id="admin" aria-labelledby="adminTitle">
+<div class="row"><h2 id="adminTitle">Team access</h2><button id="dismissAdmin" aria-label="Close team access">✕</button></div>
+<p>Invite a verified email for 48 hours. Share the one-time code privately. Creating another code replaces the previous one.</p>
+<form id="inviteForm">
+<input type="email" required id="inviteEmail" maxlength="254" aria-label="Invite email" placeholder="name@example.com">
+<select id="inviteRole" aria-label="Invitation role"><option value="viewer">Viewer</option><option value="agent">Agent</option></select>
+<button class="primary">Create code</button></form>
+<div id="issued" hidden><label>Copy and share privately<input id="code" readonly></label><button id="copyCode">Copy invitation</button></div>
+<p id="adminNotice" role="status"></p>
+<h3>Members</h3><div id="members"></div>
+<h3>Pending invitations</h3><div id="pending"></div>
+<h3>Recent access changes</h3><div id="audit"></div>
+</dialog>
 <dialog id="account" aria-labelledby="accountTitle">
 <div class="row"><h2 id="accountTitle">Team sign-in</h2><button id="closeAccount" aria-label="Close sign-in">✕</button></div>
 <p id="accountNote">Approved team members share a ticket queue. Local tickets and refund history stay separate.</p>
 <form id="login" method="dialog">
 <label>Email<input id="loginEmail" type="email" required autocomplete="username"></label>
 <label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+<details><summary>Have a team invitation?</summary>
+<p>First <a href="/support.html">register and confirm your email</a> if you have no account. Then enter the code below with your team credentials.</p>
+<label>Invitation code<input id="invitation" autocomplete="off" maxlength="36"></label></details>
 <label class="remember"><input id="remember" type="checkbox" checked> Keep me signed in on this device</label>
 <p>Uncheck on a shared computer to sign in for this tab only.</p>
 <p id="loginStatus" role="alert"></p>
 <button id="signIn" class="primary">Sign in</button>
 </form>
 <button id="useLocal" hidden>Switch to local workspace</button>
+<button id="manage" hidden>Manage team →</button>
 <button id="logout" class="primary" hidden>Sign out to local workspace</button>
 </dialog>
 <dialog id="dayDetail" aria-labelledby="dayTitle"><div class="row"><h2 id="dayTitle"></h2><button aria-label="Close daily activity" id="dayClose">✕</button></div><div id="dayList"></div></dialog>

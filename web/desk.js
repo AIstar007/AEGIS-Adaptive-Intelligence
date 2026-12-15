@@ -9,7 +9,44 @@ const format = paise => money.format(paise / 100);
 let current = null;
 let imported = new Map();
 
+let shared=null,fetchId=0;
+async function refreshReviews(){
+ if(!team.active)return;
+ const seq=++fetchId;
+ try{
+  const rows=[];
+  while(true){
+   const page=await team.tools('history',{offset:rows.length});
+   if(seq!==fetchId)return;
+   rows.push(...page);
+   if(page.length<250)break;
+  }
+  shared=[...new Map(rows.map(r=>[r.id,r])).values()];
+  el('reviewScope').textContent='Team history · '+team.role+' · '+shared.length+' saved reviews';
+ }catch{
+  if(seq!==fetchId)return;
+  shared=null;
+  el('reviewScope').textContent='Shared history unavailable. Check your connection and team sign-in.';
+ }
+ if(!el('history').hidden)render();
+}
+if(team.active){
+ document.querySelector('#rail .local').textContent='Team reviews · '+team.role;
+ document.querySelector('#history small').textContent='TEAM WORKSPACE';
+ document.querySelector('#history .intro p').textContent='Saved reviews are shared with approved team members. Recheck to record a new assessment.';
+ document.querySelector('#review .note').textContent='Manual assessment only. Saving a review does not verify a payment or issue a refund.';
+ el('reviewScope').textContent='Loading shared reviews…';
+ el('supervisor').disabled=team.role!=='supervisor';
+ el('save').hidden=team.role==='viewer';
+ refreshReviews();
+ setInterval(()=>{if(!document.hidden)refreshReviews();},30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshReviews();});
+}
 function reviews() {
+ if(team.active){
+  if(!shared)throw Error('Shared reviews unavailable');
+  return shared;
+ }
   const records = JSON.parse(localStorage.getItem(key) || '[]');
   if (!Array.isArray(records)) throw Error();
   return records;
@@ -33,8 +70,9 @@ if (validOrder(incoming.get('order')||'')) {
   history.replaceState(null,'',location.pathname);
 }
 form.oninput = ({target:{id}}) => {
-  if (orderFields.includes(id) || id==='requested' || id==='intent') el('supervisor').checked = false;
+  if (id==='method'||id==='threshold'||id==='identity'||orderFields.includes(id) || id==='requested' || id==='intent') el('supervisor').checked = false;
   if (id==='order') {
+    el('method').selectedIndex=0;
     el('identity').checked = false;
     for (const field of ['paid','refunded','requested']) el(field).value='';
   }
@@ -69,18 +107,18 @@ form.onsubmit=e=>{
     r.supervisor=el('supervisor').checked;
     r.intent=el('intent').value;
     const [decision,reason,,,,style]=decide(r);
-    current={...r,decision};
+    current={...r,decision,method:el('method').value,id:crypto.randomUUID()};
     el('ticketLink').href='/#new?'+new URLSearchParams({order:r.order,amount:(r.requested/100).toFixed(2),outcome:decision});
     el('decision').textContent=decision;
     el('reason').textContent=reason;
     try {
-      if (reviews().some(item=>item.order===r.order)) el('reason').textContent+=' Previous review on this device. Check for duplicate refunds.';
-    } catch { el('reason').textContent+=' Local history unavailable.'; }
+      if (reviews().some(item=>item.order===r.order)) el('reason').textContent+=team.active?' Previous team review. Check for duplicate refunds.':' Previous review on this device. Check for duplicate refunds.';
+    } catch { el('reason').textContent+=' Review history unavailable. Check prior refunds manually.'; }
     el('verdict').className='verdict '+(style||'');
     el('empty').hidden=true;
     el('assessment').hidden=false;
     el('save').disabled=false;
-    el('save').textContent='Save to history';
+    el('save').textContent=team.active?'Save to team history':'Save to history';
     reply();
     el('assessment').scrollIntoView({block:'nearest'});
   } catch (err) { el('problem').textContent=err.message; }
@@ -142,8 +180,23 @@ el('orders').onchange=e=>{
     el(id).readOnly=true;
   }
 };
-el('save').onclick=()=>{
-  if (!current) return;
+el('save').onclick=async()=>{
+  if (!current||team.role==='viewer') return;
+  if(team.active){
+   const entry=current;
+   el('save').disabled=true;
+   try{
+    const outcome=await team.tools('record',entry);
+    if(current===entry)el('save').textContent=outcome===entry.decision?'Saved to team history':'Check shared outcome';
+   }catch{
+    if(current===entry){
+     el('save').disabled=false;
+     el('save').textContent='Save unconfirmed · Retry';
+    }
+   }
+   await refreshReviews();
+   return;
+  }
   try {
     const entry={...current,time:new Date().toISOString(),id:crypto.randomUUID()};
     localStorage.setItem(key,JSON.stringify([entry,...reviews()]));
@@ -156,7 +209,7 @@ function showHistory(active) {
   el('history').hidden=!active;
   el('reviewTab').classList.toggle('active',!active);
   el('historyTab').classList.toggle('active',active);
-  if (active) render();
+  if (active){render();refreshReviews();}
 }
 function render() {
   el('rows').replaceChildren();
@@ -171,13 +224,14 @@ function render() {
     el('none').textContent=all.length?'No matching orders.':'Save a review to see it here.';
     for (const r of matches) {
       const row=el('rows').insertRow();
-      for (const value of [new Date(r.time).toLocaleString(),r.order,format(r.requested),r.decision]) row.insertCell().textContent=value;
+      for (const value of [new Date(r.time).toLocaleString(),r.order,r.method||"Unknown",format(r.requested),r.decision+(r.reviewer?" · "+r.reviewer:"")]) row.insertCell().textContent=value;
       const actions=row.insertCell();
       const reopen=document.createElement('button');
       reopen.textContent='Recheck';
       reopen.onclick=()=>{
         form.reset();
         el('order').value=r.order;
+        el('method').value=r.method||'Unknown';
         for (const id of amounts) el(id).value=(r[id]/100).toFixed(2);
         showHistory(false);
         el('refunded').focus();
@@ -189,17 +243,18 @@ function render() {
         try { localStorage.setItem(key,JSON.stringify(reviews().filter(item=>item.id!==r.id))); render(); }
         catch { alert('Could not delete this review.'); }
       };
-      actions.append(reopen,remove);
+      actions.append(reopen);
+      if(!team.active)actions.append(remove);
     }
-  } catch { el('count').textContent='History unavailable. Check browser storage.'; }
+  } catch { el('count').textContent=team.active?'Waiting for shared history…':'History unavailable. Check browser storage.'; }
 }
 el('reviewTab').onclick=()=>showHistory(false);
 el('historyTab').onclick=()=>showHistory(true);
 el('search').oninput=render;
 window.addEventListener('storage',()=>{ if (!el('history').hidden) render(); });
 el('export').onclick=()=>{
-  const rows=reviews().map(r=>[r.time,r.order,...amounts.map(id=>(r[id]/100).toFixed(2)),r.intent,r.identity,r.supervisor,r.decision]);
-  download('refund-reviews',[['reviewed_utc',...columns,'requested_inr','limit_inr','confirmed','verified','approved','outcome'],...rows]);
+  const rows=reviews().map(r=>[r.time,r.order,...amounts.map(id=>(r[id]/100).toFixed(2)),r.intent,r.identity,r.supervisor,r.decision,r.method||'Unknown',r.reviewer||'']);
+  download('refund-reviews',[['reviewed_utc',...columns,'requested_inr','limit_inr','confirmed','verified','approved','outcome','payment_method','reviewer'],...rows]);
 };
 
 if (location.hash==='#import') el('import').click();

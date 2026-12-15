@@ -216,8 +216,9 @@ const assistant=(()=>{
   get('draftLang').onchange=get('restore').onclick=draft;
   get('draft').oninput=()=>{version++;get('copyReply').textContent='Copy reply';};
   const form=get('policyForm');
+  if(team.active&&team.role!=='supervisor')form.elements.supervisor.disabled=true;
   form.oninput=e=>{
-   if(['requested','intent','paid','refunded'].includes(e.target.name))form.elements.supervisor.checked=false;
+   if(['requested','intent','paid','refunded','identity','limit'].includes(e.target.name))form.elements.supervisor.checked=false;
    if(e.target.name==='requested')form.elements.intent.value='unknown';
    get('recommendation').hidden=true;
    if(decision){decision=null;draft();}

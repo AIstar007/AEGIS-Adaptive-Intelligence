@@ -22,3 +22,13 @@ Customer accounts never need a team role. The portal uses a separate tab session
 Members open a portal ticket and choose Customer messages. Viewers can read. Agents and supervisors can send public replies. Internal comments remain in the team timeline. Resolved threads are read-only. Replies stay in the portal with no outbound message delivery. Lists refresh every 30 seconds and visible conversations every 15 seconds. New requests have normal priority and a 24-hour deadline. Per customer limits are ten tickets per hour and twelve messages per minute including initial messages.
 
 Run tests/portal.mjs with PGlite installed from the repository root for isolated SQL tests. Run python tests/portal.py against the web server URL for browser tests using synthetic HTTP responses.
+
+### Team administration and shared reviews
+
+Apply team_tools.sql once after setup.sql. Keep aegis_private outside the exposed API schemas. The public invoker function calls a private function that checks auth.sessions and reads current membership for every operation. The first supervisor is still set up manually. No service key is used in the browser.
+
+Open Team → Manage team as a supervisor. Create a viewer or agent code, then share it privately. No email is sent. The recipient registers at /support.html if needed, confirms their email and enters the single-use code during Team sign-in. The code is bound to that email and expires after 48 hours. Reissuing or canceling invalidates it. Supervisors may promote other members or remove their team access. Self-edits are blocked. The panel displays the last 40 access changes. Access logs include member emails, so restrict supervisor access to trusted staff.
+
+Signed-in agents and supervisors can save manual assessments. Only supervisors can record approval. Viewers can read the history. The database computes the outcome from submitted facts in paise. These facts, including the per-request threshold and method, are staff reports. The review is separate from payment verification, approval enforcement in a gateway and settlement. Existing local history stays separate. The team history is append-only through the app, including when a user rechecks a prior review.
+
+Run node tests/team_tools.mjs with PGlite installed for isolated database checks. Run python tests/team_tools.py with the web URL as an argument for two browser sessions using simulated service responses.
