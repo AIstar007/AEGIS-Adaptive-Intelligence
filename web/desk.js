@@ -282,13 +282,11 @@ if(team.active&&team.role!=='viewer'){
    const data=await team.checkShop();
    if(data.status==='connected'){
     status.textContent=(data.dev?'Development store connected. ':'Store connected. ')+
-     (!data.hasOrders?'Read access confirmed. No accessible orders yet.':
+     (!data.hasOrders?'No accessible orders yet. Order access is unconfirmed.':
        data.sample?'Enter '+data.sample+' below for a read-only preview.':'Order access confirmed.');
    }else status.textContent=({
     disconnected:'Check the store domain, client ID and client secret in Supabase.',
-    authorization:'Shopify authorization failed. Verify the domain, app installation and credentials.',
-    configuration:'Check the .myshopify.com domain and app access.',
-    scope:'Approve read_orders on the installed Shopify app.'
+    ...shopAccessMessages
    })[data.status]||'Unable to verify order access.';
   }catch(e){
    status.textContent=e.status===403?'Agent or supervisor access required.':'Connection unconfirmed. Check sign-in and retry.';

@@ -4,6 +4,7 @@ from playwright.sync_api import sync_playwright,expect
 base=sys.argv[1].rstrip('/')
 errors=[]
 calls=[]
+diagnostic=None
 def respond(route):
     req=route.request
     path=req.url.split('?')[0].split('/')[-1]
@@ -18,6 +19,7 @@ def respond(route):
          ('Customer','The screen cracked yesterday.'),('Customer','Do not refund me. <img src=x>')]]
     elif path=='shopify-order':
         assert req.headers['authorization']=='Bearer fixture'
+        if diagnostic:return route.fulfill(json=dict(status=diagnostic),headers=headers)
         if req.post_data_json=={'operation':'connection'}:
             return route.fulfill(json=dict(status='connected',dev=True,hasOrders=True,sample='126'),headers=headers)
         ref=req.post_data_json['reference']
@@ -80,5 +82,12 @@ with sync_playwright() as pw:
     expect(p.locator('#shopLookup button')).to_have_count(1)
     expect(p.locator('#paid')).to_have_value('')
     assert calls==['124','125','124','126'],calls
+    diagnostic='restricted'
+    p.click('#checkShop')
+    expect(p.locator('#shopStatus')).to_contain_text('Order scope granted')
+    diagnostic='protected'
+    p.fill('#order','1001')
+    expect(p.locator('#shopLookup')).to_contain_text('protected customer data')
+    expect(p.locator('#paid')).to_have_value('')
     assert not errors,errors
     print('Insights, message isolation, related tickets, withdrawal, amount copy and source separation passed')

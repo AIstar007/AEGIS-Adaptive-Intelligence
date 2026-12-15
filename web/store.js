@@ -1,4 +1,12 @@
 'use strict';
+const shopAccessMessages={
+ scope:'The installed app lacks order access. Add read_orders to the active version and approve the update in Shopify.',
+ protected:'Shopify requires protected customer data access for orders. In the Dev Dashboard, open app Settings → Access requests → Protected customer data.',
+ restricted:'Order scope granted, but Shopify blocked the request. Check Protected customer data under app Settings → Access requests.',
+ access_unknown:'Shopify denied access. Could not verify the installed scopes. Check read_orders and protected customer data access.',
+ authorization:'Shopify authorization failed. Verify the domain, app installation and credentials.',
+ configuration:'Check the .myshopify.com domain and app access.'
+};
 // Order references are the only business data sent to the store lookup.
 function storeLookup(panel,apply){
  const allowed=team.active&&team.role!=='viewer';
@@ -7,7 +15,7 @@ function storeLookup(panel,apply){
   disconnected:'Shopify is not connected. Use verified records or import a CSV.',
   missing:'No exact Shopify match. Check the reference and order access window.',
   invalid:'Use a Shopify order number without #. Payment tests are excluded.',
-  configuration:'Check the store domain and read_orders access.',
+  ...shopAccessMessages,
   ambiguous:'Multiple possible matches. Check the order in Shopify.',
   test:'Test order excluded from refund checks.',
   currency:'Only INR order totals are supported.',

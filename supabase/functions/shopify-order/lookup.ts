@@ -37,6 +37,24 @@ async function access(host:string,env:(key:string)=>string|undefined){
   cached={token:data.access_token,until:Date.now()+(Number(data.expires_in)-120)*1000};
   return cached.token;
 }
+type ShopifyError={message?:string,extensions?:{code?:string}};
+async function diagnose(url:string,headers:Record<string,string>,errors:ShopifyError[]){
+  // A granted scope alone does not guarantee access to the Order object.
+  cached=undefined;
+  if(errors.some(e=>/protected[-_ ]customer[-_ ]data|not approved to access the order object/i.test(e.message||'')))return reply('protected');
+  try{
+    const result=await fetch(url,{method:'POST',headers,redirect:'error',signal:AbortSignal.timeout(4000),
+      body:JSON.stringify({query:'{ currentAppInstallation { accessScopes { handle } } }'})});
+    if(result.ok){
+      const {data,errors}=await result.json();
+      const scopes=data?.currentAppInstallation?.accessScopes;
+      if(!errors?.length&&Array.isArray(scopes)&&scopes.every(s=>typeof s?.handle==='string')){
+        return reply(scopes.some(s=>['read_orders','write_orders'].includes(s.handle))?'restricted':'scope');
+      }
+    }
+  }catch{ /* Keep the original denial if Shopify cannot confirm the scopes. */ }
+  return reply('access_unknown');
+}
 export async function lookup(req:Request,env:(key:string)=>string|undefined){
   if(req.method==='OPTIONS')return new Response(null,{headers:cors});
   if(req.method!=='POST')return reply('method',405);
@@ -64,19 +82,22 @@ export async function lookup(req:Request,env:(key:string)=>string|undefined){
     const token=await access(host,env).catch(()=>null);
     if(token===null)return reply('authorization');
     if(!token)return reply('disconnected');
-    const result=await fetch(host+'/admin/api/2026-04/graphql.json',{
+    const url=host+'/admin/api/2026-04/graphql.json';
+    const headers={'Content-Type':'application/json','X-Shopify-Access-Token':token};
+    const result=await fetch(url,{
       method:'POST',signal:AbortSignal.timeout(5000),redirect:'error',
-      headers:{'Content-Type':'application/json','X-Shopify-Access-Token':token},
+      headers,
       body:JSON.stringify(check?{query:`{
         shop { plan { partnerDevelopment } }
         orders(first:1,sortKey:CREATED_AT,reverse:true){ nodes { name } }
       }`}:{query,variables:{filter:'name:"'+ref+'"'}})
     });
-    if(result.status===401||result.status===403){cached=undefined;return reply('configuration');}
+    if(result.status===403)return diagnose(url,headers,[]);
+    if(result.status===401){cached=undefined;return reply('configuration');}
     if(!result.ok)return reply('unavailable',503);
     const {errors,data}=await result.json();
+    if(errors?.some((e:ShopifyError)=>e.extensions?.code==='ACCESS_DENIED'))return diagnose(url,headers,errors);
     if(check){
-      if(errors?.some((err:{extensions?:{code?:string}})=>err.extensions?.code==='ACCESS_DENIED'))return reply('scope');
       const dev=data?.shop?.plan?.partnerDevelopment;
       if(errors?.length||typeof dev!=='boolean'||!Array.isArray(data?.orders?.nodes))return reply('unavailable',503);
       const name=data.orders.nodes[0]?.name;
