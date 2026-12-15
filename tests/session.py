@@ -66,6 +66,9 @@ with TemporaryDirectory() as profile, sync_playwright() as pw:
     t.click('#accountButton')
     signin(t,True)
     age(t)
+    # Close the app tab before shutting down the persistent Chromium profile.
+    t.wait_for_timeout(2000)  # allow Chromium to flush its batched storage writes
+    t.close()
     ctx.close()
     ctx=start()
     a=visit()
@@ -92,6 +95,7 @@ with TemporaryDirectory() as profile, sync_playwright() as pw:
     for p in [a,b]:
         expect(p.locator('#accountButton')).to_contain_text('Team sign-in')
     a.close()
+    b.wait_for_load_state("networkidle")
     b.click('#accountButton')
     signin(b,True)
     failure=400
