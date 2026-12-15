@@ -42,6 +42,7 @@
 <div class="columns">
 <form class="card" id="caseForm" autocomplete="off">
 <div class="row"><h2>Order details</h2><button type="reset" class="link">Clear form</button></div>
+<div id="shopCheck" class="shopLookup" hidden><strong>Store connection</strong><button id="checkShop" type="button">Check Shopify</button><p id="shopStatus" role="status"></p></div>
 <label id="picker" hidden>Imported orders<select id="orders"></select></label>
 <label>Order ID<input id="order" maxlength="64" pattern="[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]{0,63}" placeholder="Order number without #" required></label>
 <div class="shopLookup" id="shopLookup" aria-live="polite" hidden></div>

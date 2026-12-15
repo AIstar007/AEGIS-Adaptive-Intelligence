@@ -271,3 +271,27 @@ el('export').onclick=()=>{
 
 if (location.hash==='#import') el('import').click();
 if (location.hash==='#history') showHistory(true);
+
+if(team.active&&team.role!=='viewer'){
+ el('shopCheck').hidden=false;
+ el('checkShop').onclick=async()=>{
+  const button=el('checkShop'),status=el('shopStatus');
+  button.disabled=true;
+  status.textContent='Checking Shopify order access…';
+  try{
+   const data=await team.checkShop();
+   if(data.status==='connected'){
+    status.textContent=(data.dev?'Development store connected. ':'Store connected. ')+
+     (!data.hasOrders?'Read access confirmed. No accessible orders yet.':
+       data.sample?'Enter '+data.sample+' below for a read-only preview.':'Order access confirmed.');
+   }else status.textContent=({
+    disconnected:'Check the store domain, client ID and client secret in Supabase.',
+    authorization:'Shopify authorization failed. Verify the domain, app installation and credentials.',
+    configuration:'Check the .myshopify.com domain and app access.',
+    scope:'Approve read_orders on the installed Shopify app.'
+   })[data.status]||'Unable to verify order access.';
+  }catch(e){
+   status.textContent=e.status===403?'Agent or supervisor access required.':'Connection unconfirmed. Check sign-in and retry.';
+  }finally{button.disabled=false;}
+ };
+}

@@ -18,6 +18,8 @@ def respond(route):
          ('Customer','The screen cracked yesterday.'),('Customer','Do not refund me. <img src=x>')]]
     elif path=='shopify-order':
         assert req.headers['authorization']=='Bearer fixture'
+        if req.post_data_json=={'operation':'connection'}:
+            return route.fulfill(json=dict(status='connected',dev=True,hasOrders=True,sample='126'),headers=headers)
         ref=req.post_data_json['reference']
         assert req.post_data_json=={'reference':ref}
         calls.append(ref)
@@ -70,6 +72,8 @@ with sync_playwright() as pw:
     p.fill('#order','TEST-112')
     assert p.locator('#shopLookup').is_hidden()
     expect(p.locator('#paid')).to_have_value('')
+    p.click('#checkShop')
+    expect(p.locator('#shopStatus')).to_contain_text('Enter 126')
     p.fill('#order','126')
     expect(p.locator('#shopLookup')).to_contain_text('Preview only')
     expect(p.locator('#shopLookup')).to_contain_text('499.90 INR')

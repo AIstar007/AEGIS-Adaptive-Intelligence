@@ -53,22 +53,37 @@ export async function lookup(req:Request,env:(key:string)=>string|undefined){
     if(!res.ok)return reply('unavailable',503);
     const members=await res.json();
     if(!id||!members.some((m:{user_id:string,role:string})=>m.user_id===id&&['agent','supervisor'].includes(m.role)))return reply('denied',403);
-    const ref=(await req.json()).reference;
-    if(typeof ref!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.\/-]{0,63}$/.test(ref)||/^TEST-/i.test(ref))return reply('invalid');
+    const body=await req.json();
+    const check=body.operation==='connection';
+    const ref=body.reference;
+    if(!check&&(typeof ref!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.\/-]{0,63}$/.test(ref)||/^TEST-/i.test(ref)))return reply('invalid');
     const domain=env('SHOPIFY_STORE_DOMAIN')?.toLowerCase();
     if(!domain)return reply('disconnected');
     if(!/^[a-z0-9][a-z0-9-]*\.myshopify\.com$/.test(domain))return reply('configuration');
     const host='https://'+domain;
-    const token=await access(host,env);
+    const token=await access(host,env).catch(()=>null);
+    if(token===null)return reply('authorization');
     if(!token)return reply('disconnected');
     const result=await fetch(host+'/admin/api/2026-04/graphql.json',{
       method:'POST',signal:AbortSignal.timeout(5000),redirect:'error',
       headers:{'Content-Type':'application/json','X-Shopify-Access-Token':token},
-      body:JSON.stringify({query,variables:{filter:'name:"'+ref+'"'}})
+      body:JSON.stringify(check?{query:`{
+        shop { plan { partnerDevelopment } }
+        orders(first:1,sortKey:CREATED_AT,reverse:true){ nodes { name } }
+      }`}:{query,variables:{filter:'name:"'+ref+'"'}})
     });
     if(result.status===401||result.status===403){cached=undefined;return reply('configuration');}
     if(!result.ok)return reply('unavailable',503);
     const {errors,data}=await result.json();
+    if(check){
+      if(errors?.some((err:{extensions?:{code?:string}})=>err.extensions?.code==='ACCESS_DENIED'))return reply('scope');
+      const dev=data?.shop?.plan?.partnerDevelopment;
+      if(errors?.length||typeof dev!=='boolean'||!Array.isArray(data?.orders?.nodes))return reply('unavailable',503);
+      const name=data.orders.nodes[0]?.name;
+      const sample=dev&&typeof name==='string'?name.replace(/^#/,''):'';
+      return reply('connected',200,{dev,hasOrders:!!name,
+        sample:/^[a-zA-Z0-9][a-zA-Z0-9_.\/-]{0,63}$/.test(sample)&&!/^TEST-/i.test(sample)?sample:null});
+    }
     if(errors?.length||!data?.orders)return reply('unavailable',503);
     const exact=data.orders.nodes.filter((o:{name:string})=>o.name===ref||o.name==='#'+ref);
     if(data.orders.pageInfo.hasNextPage||exact.length>1)return reply('ambiguous');
