@@ -275,3 +275,13 @@ Run `python tests/assistant.py http://localhost:9191` against the web server wit
 ### Customer portal
 
 Share [Customer support](https://aegis-adaptive-intelligence.vercel.app/support.html) for order-related requests. Customers register, confirm their email, sign in and choose a request to read or send messages. Team members open the ticket in the shared queue and choose **Customer messages**. Only use this button for customer-facing replies. See [Supabase setup](supabase/README.md) for deployment, permissions and email delivery requirements.
+
+### Payment tests
+
+Sign in to the team workspace and open [Payment tests](https://aegis-adaptive-intelligence.vercel.app/payments.html). Use only fictional TEST- references. This is a shared simulator with a separate database schema. It uses no payment provider and does not create real orders, accept funds, verify bank settlement or issue refunds.
+
+- Agents and supervisors can create a test checkout. For UPI, scan the QR with a camera or open the simulator link. The link allows one simulated success or failure within ten minutes. Treat it as private. COD uses a manual test collection button.
+- Supervisors can enter a fictional TEST- statement reference and amount. Matching amounts reconcile the test. A mismatch stays visible until corrected. A reconciled reference cannot be reused. A pending, collected, mismatched or reconciled order blocks another checkout for that reference.
+- Viewers can inspect the history without receiving checkout links. The list refreshes every 30 seconds, or every five seconds while a QR is open.
+
+QR generation uses qrcode-generator 2.0.4 by Kazuhiko Arase, bundled locally under the MIT license in web/qr.js. See supabase/README.md for setup.

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AEGIS · Payment tests</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/desk.css">
+<link rel="stylesheet" href="/shell.css">
+<link rel="stylesheet" href="/appearance.css">
+<link rel="stylesheet" href="/workspace.css">
+<script src="/appearance.js"></script>
+<script defer src="/shell.js"></script>
+<script defer src="/refund-policy.js"></script>
+<script defer src="/backend.js"></script>
+<script defer src="/team.js"></script>
+<link rel="stylesheet" href="/payments.css">
+<script defer src="/qr.js"></script>
+<script defer src="/payments.js"></script></head>
+<body class="subpage">
+<header><div class="wrap bar"><b class="sectionName">Payments</b><strong class="testBadge">TEST MODE</strong></div></header>
+<main class="wrap">
+<div class="panorama intro payHero"><small>UPI &nbsp; / &nbsp; CASH ON DELIVERY</small>
+<h1>Payment simulator</h1><p>Use fictional data. No bank connection or money movement.</p></div>
+<section class="card" id="welcome"><h2>Team sign-in required</h2>
+<p>Sign in from the workspace and reopen Payment tests in this tab.</p>
+<a class="link" href="/">Open workspace →</a></section>
+<div id="lab" hidden>
+<div class="payStats">
+<article><span>Pending</span><b id="pendingCount">—</b></article>
+<article><span>To reconcile</span><b id="unmatched">—</b></article>
+<article><span>Mismatches</span><b id="exceptions">—</b></article>
+<article><span>Reconciled · test INR</span><b id="total">—</b></article>
+</div>
+<p id="notice" role="status"></p>
+<div class="payGrid">
+<div>
+<form class="card" id="start">
+<h2>New test checkout</h2>
+<label>Test order ID<input id="reference" required maxlength="45" pattern="TEST-[A-Za-z0-9][A-Za-z0-9_\-]{0,39}" placeholder="TEST-001" value="TEST-"></label>
+<label>Expected amount (₹)<input id="amount" required inputmode="decimal" placeholder="500.00"></label>
+<label>Payment method<select id="method"><option value="UPI">UPI · test QR</option><option value="COD">Cash on delivery</option></select></label>
+<button class="primary">Create test checkout</button>
+</form>
+<section class="card" id="details" hidden>
+<div class="row"><h2 id="orderName"></h2><button class="link" id="back">Close</button></div>
+<p id="summary"></p>
+<div id="qrBox" hidden><div id="qr"></div>
+<p>Scan with a camera to open the simulator. Anyone with this link can submit one test result.</p>
+<b id="expiry"></b><a class="link" id="simulate" target="_blank" rel="noopener noreferrer">Open simulator ↗</a></div>
+<button class="primary" id="collect" hidden>Simulate cash collected</button>
+<button class="link" id="cancel" hidden>Cancel test checkout</button>
+<form id="match" hidden><h3>Test statement</h3>
+<label>Unique statement reference<input id="receipt" required maxlength="45" pattern="TEST-[A-Za-z0-9][A-Za-z0-9_\-]{0,39}" placeholder="TEST-REF-001"></label>
+<label>Statement amount (₹)<input required id="reported" inputmode="decimal" placeholder="Enter simulated amount"></label>
+<button class="primary">Compare amounts</button></form>
+<p id="instruction"></p>
+<h3>Activity</h3><ol id="events"></ol>
+</section>
+</div>
+<section class="card"><div class="row"><h2>Test transactions</h2><button class="link" id="reload">Refresh ↻</button></div>
+<div class="filters"><input type="search" id="filter" placeholder="Search order or receipt" aria-label="Search order or receipt">
+<select id="state" aria-label="Filter status"><option value="">All statuses</option><option>Pending</option><option>Collected</option><option>Mismatch</option><option>Reconciled</option><option>Cancelled</option><option>Expired</option><option>Failed</option></select></div>
+<div id="ledger"></div>
+</section>
+</div>
+</div></main></body></html>

@@ -11,6 +11,7 @@ const railMarkup=`<aside id="rail">
 <a href="#monitor" data-icon="pulse">Monitoring</a>
 <a href="/support.html" data-icon="ticket">Customer portal</a>
 <small>Tools</small>
+<a href="/payments.html" data-icon="shield">Payment tests</a>
 <a href="/lab.html" data-icon="lab">Research lab</a>
 <button id="accountButton" data-icon="shield">Team sign-in</button>
 <button id="export" data-icon="download">Export tickets</button>

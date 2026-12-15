@@ -32,3 +32,9 @@ Open Team → Manage team as a supervisor. Create a viewer or agent code, then s
 Signed-in agents and supervisors can save manual assessments. Only supervisors can record approval. Viewers can read the history. The database computes the outcome from submitted facts in paise. These facts, including the per-request threshold and method, are staff reports. The review is separate from payment verification, approval enforcement in a gateway and settlement. Existing local history stays separate. The team history is append-only through the app, including when a user rechecks a prior review.
 
 Run node tests/team_tools.mjs with PGlite installed for isolated database checks. Run python tests/team_tools.py with the web URL as an argument for two browser sessions using simulated service responses.
+
+### Payment simulator
+
+Run payment_test.sql once after setup.sql. Keep aegis_test out of exposed API schemas. The team RPC checks current membership and session validity. The separate checkout RPC takes a one-use capability from the QR fragment and allows only amount preview and simulated success or failure. It never returns order references or staff data. Test transaction history persists separately from reviews and tickets.
+
+Use node tests/payment_test.mjs with PGlite installed for authorization and state transition checks. Run python tests/payments.py with the web URL as an argument and Playwright, Pillow and zxing-cpp installed to decode a generated QR and exercise the multi-browser flow with mocked Supabase responses.

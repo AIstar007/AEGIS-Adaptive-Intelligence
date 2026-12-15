@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AEGIS · Test QR</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#102d38;font:16px/1.55 system-ui;color:#103645}
+main{width:min(92%,410px);background:white;padding:32px;text-align:center;border-radius:24px}
+small{display:block;margin:16px;color:#006959;letter-spacing:2px;font-weight:700}
+h1{margin:0;font-size:25px}strong{display:block;font-size:32px}p{color:#50606b}
+button{cursor:pointer;display:block;margin:12px 0;width:100%;border:0;border-radius:12px;font:inherit;font-weight:600;padding:14px;color:white;background:#00695e}
+#fail{color:#8c3425;background:#fdefe9}button:disabled{opacity:.5}
+</style><script defer src="/backend.js"></script><script defer src="/simulate.js"></script></head>
+<body><main><img src="/favicon.svg" alt="AEGIS" width="44"><small>TEST MODE</small>
+<h1>UPI simulator</h1><p>No bank connection. No real payment. Never enter a UPI PIN here.</p>
+<strong id="value"></strong><p role="status" id="msg">Checking this test link…</p>
+<div hidden id="choices"><button id="success">Simulate success</button><button id="fail">Simulate failure</button></div>
+</main></body></html>
