@@ -1,0 +1,84 @@
+// Read-only. Supabase Auth validates the presented JWT, then RLS verifies membership.
+const query = `query Lookup($filter: String!) {
+  orders(first: 10, query: $filter) {
+    pageInfo { hasNextPage }
+    nodes {
+      name test cancelledAt displayFinancialStatus displayFulfillmentStatus
+      totalReceivedSet { shopMoney { amount currencyCode } }
+      totalRefundedSet { shopMoney { amount currencyCode } }
+    }
+  }
+}`;
+const cors = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Cache-Control': 'no-store'
+};
+const reply=(status:string,code=200,fields={})=>Response.json({status,...fields},{status:code,headers:cors});
+const money=(n:string)=>{
+  if(typeof n!=='string'||!/^\d{1,10}(\.\d{1,2})?$/.test(n))return NaN;
+  const [whole,part='']=n.split('.');
+  return Number(whole)*100+Number(part.padEnd(2,'0'));
+};
+let cached:{token:string,until:number}|undefined;
+async function access(host:string,env:(key:string)=>string|undefined){
+  if(cached&&cached.until>Date.now())return cached.token;
+  const client_id=env('SHOPIFY_CLIENT_ID'),client_secret=env('SHOPIFY_CLIENT_SECRET');
+  if(!client_id||!client_secret)return env('SHOPIFY_ADMIN_TOKEN');
+  const res=await fetch(host+'/admin/oauth/access_token',{
+    method:'POST',redirect:'error',signal:AbortSignal.timeout(4000),
+    body:new URLSearchParams({grant_type:'client_credentials',client_id,client_secret})
+  });
+  if(!res.ok)throw Error('Store authorization');
+  const data=await res.json();
+  if(!data.access_token)throw Error('Missing access token');
+  cached={token:data.access_token,until:Date.now()+(Number(data.expires_in)-120)*1000};
+  return cached.token;
+}
+export async function lookup(req:Request,env:(key:string)=>string|undefined){
+  if(req.method==='OPTIONS')return new Response(null,{headers:cors});
+  if(req.method!=='POST')return reply('method',405);
+  const authorization=req.headers.get('authorization')||'';
+  if(!/^Bearer [^ ]+$/i.test(authorization))return reply('signin',401);
+  const base=env('SUPABASE_URL'),apikey=env('SUPABASE_ANON_KEY');
+  if(!base||!apikey)return reply('unavailable',503);
+  try{
+    const auth={headers:{authorization,apikey},redirect:'error' as const,signal:AbortSignal.timeout(4000)};
+    const user=await fetch(base+'/auth/v1/user',auth);
+    if(!user.ok)return reply('signin',user.status>=500?503:401);
+    const {id}=await user.json();
+    const res=await fetch(base+'/rest/v1/aegis_members?select=user_id,role',auth);
+    if(!res.ok)return reply('unavailable',503);
+    const members=await res.json();
+    if(!id||!members.some((m:{user_id:string,role:string})=>m.user_id===id&&['agent','supervisor'].includes(m.role)))return reply('denied',403);
+    const ref=(await req.json()).reference;
+    if(typeof ref!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.\/-]{0,63}$/.test(ref)||/^TEST-/i.test(ref))return reply('invalid');
+    const domain=env('SHOPIFY_STORE_DOMAIN')?.toLowerCase();
+    if(!domain)return reply('disconnected');
+    if(!/^[a-z0-9][a-z0-9-]*\.myshopify\.com$/.test(domain))return reply('configuration');
+    const host='https://'+domain;
+    const token=await access(host,env);
+    if(!token)return reply('disconnected');
+    const result=await fetch(host+'/admin/api/2026-04/graphql.json',{
+      method:'POST',signal:AbortSignal.timeout(5000),redirect:'error',
+      headers:{'Content-Type':'application/json','X-Shopify-Access-Token':token},
+      body:JSON.stringify({query,variables:{filter:'name:"'+ref+'"'}})
+    });
+    if(result.status===401||result.status===403){cached=undefined;return reply('configuration');}
+    if(!result.ok)return reply('unavailable',503);
+    const {errors,data}=await result.json();
+    if(errors?.length||!data?.orders)return reply('unavailable',503);
+    const exact=data.orders.nodes.filter((o:{name:string})=>o.name===ref||o.name==='#'+ref);
+    if(data.orders.pageInfo.hasNextPage||exact.length>1)return reply('ambiguous');
+    if(!exact.length)return reply('missing');
+    const order=exact[0];
+    if(order.test)return reply('test');
+    const got=order.totalReceivedSet.shopMoney,back=order.totalRefundedSet.shopMoney;
+    if(got.currencyCode!=='INR'||back.currencyCode!=='INR')return reply('currency');
+    const paid=money(got.amount),refunded=money(back.amount);
+    if(!Number.isFinite(paid+refunded)||refunded>paid)return reply('inconsistent');
+    return reply('found',200,{reference:ref,paid,refunded,cancelled:!!order.cancelledAt,
+      financial:order.displayFinancialStatus,fulfillment:order.displayFulfillmentStatus,checked:Date.now()});
+  }catch{return reply('unavailable',503);}
+}

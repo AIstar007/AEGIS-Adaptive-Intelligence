@@ -285,3 +285,9 @@ Sign in to the team workspace and open [Payment tests](https://aegis-adaptive-in
 - Viewers can inspect the history without receiving checkout links. The list refreshes every 30 seconds, or every five seconds while a QR is open.
 
 QR generation uses qrcode-generator 2.0.4 by Kazuhiko Arase, bundled locally under the MIT license in web/qr.js. See supabase/README.md for setup.
+
+### Conversation insights and read-only Shopify lookup
+
+Open Ask AEGIS and choose a ticket. Portal conversations show up to three ranked excerpts from the last 40 messages (up to 80 sentences), the latest customer topic and suggested action. TextRank and subject similarity run in the browser. Related cases share at least two meaningful subject terms and have different order references. Review the full conversation before acting. Intent detection is heuristic. A possible withdrawal can pause the assistant's refund checks. The optional on-device AI briefing uses up to ten recent customer and support messages on browsers with an already available LanguageModel. It excludes internal comments and never sends a reply.
+
+Agents and supervisors can look up an order automatically from an assistant ticket or by entering the Shopify order name without the leading # in Refund review. Select **Use amounts** to copy received and refunded totals into the form. Check identity, customer intent, prior refunds, policy and any pending transactions independently. The lookup cannot confirm ownership, move money, change Shopify or write a review. [Connect Shopify securely](supabase/README.md#shopify).

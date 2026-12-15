@@ -63,9 +63,18 @@ function invalidate() {
   } catch { /* Partial input is checked on submit. */ }
 }
 for (const id of amounts) el(id).inputMode = 'decimal';
+const shop=storeLookup(el('shopLookup'),(ref,paid,refunded)=>{
+ if(el('order').value!==ref||el('order').readOnly)return;
+ el('paid').value=paid;
+ el('refunded').value=refunded;
+ el('identity').checked=el('supervisor').checked=false;
+ el('intent').value='unknown';
+ invalidate();
+});
 const incoming = new URLSearchParams(location.hash.slice(1));
 if (validOrder(incoming.get('order')||'')) {
   el('order').value=incoming.get('order');
+  shop.find(el('order').value);
   el('requested').value=incoming.get('amount')||'';
   history.replaceState(null,'',location.pathname);
 }
@@ -73,6 +82,7 @@ form.oninput = ({target:{id}}) => {
   if (id==='method'||id==='threshold'||id==='identity'||orderFields.includes(id) || id==='requested' || id==='intent') el('supervisor').checked = false;
   if (id==='order') {
     el('method').selectedIndex=0;
+    shop.find(el('order').value,750);
     el('identity').checked = false;
     for (const field of ['paid','refunded','requested']) el(field).value='';
   }
@@ -80,6 +90,7 @@ form.oninput = ({target:{id}}) => {
   invalidate();
 };
 form.onreset = () => {
+  shop.reset();
   for (const id of orderFields) el(id).readOnly=false;
   queueMicrotask(invalidate);
 };
@@ -231,6 +242,7 @@ function render() {
       reopen.onclick=()=>{
         form.reset();
         el('order').value=r.order;
+        shop.find(r.order);
         el('method').value=r.method||'Unknown';
         for (const id of amounts) el(id).value=(r[id]/100).toFixed(2);
         showHistory(false);

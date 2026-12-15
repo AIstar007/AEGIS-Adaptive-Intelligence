@@ -118,10 +118,11 @@ const team=(()=>{
  function tools(op,p={}){
   return authorized(token=>request('/rest/v1/rpc/aegis_tools',token,{op,p}));
  }
+ const lookup=reference=>authorized(token=>request('/functions/v1/shopify-order',token,{reference}));
  if(!dialog){
   if(locked)location.replace('/');
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
-  return {active,locked,role:session?.role,tools,
+  return {active,locked,role:session?.role,tools,lookup,
    payments:(op,p={})=>authorized(token=>request('/rest/v1/rpc/aegis_test_payments',token,{op,p}))};
  }
  if(locked){
@@ -236,7 +237,7 @@ const team=(()=>{
   if('WebSocket' in window)connect();
  }
  return {
-  active,locked,tools,
+  active,locked,tools,lookup,
   conversation:(name,body)=>authorized(token=>request("/rest/v1/rpc/aegis_"+name,token,body)),
   scope:active?'team.'+(session.uid||'session'):'local',
   watch,

@@ -38,3 +38,15 @@ Run node tests/team_tools.mjs with PGlite installed for isolated database checks
 Run payment_test.sql once after setup.sql. Keep aegis_test out of exposed API schemas. The team RPC checks current membership and session validity. The separate checkout RPC takes a one-use capability from the QR fragment and allows only amount preview and simulated success or failure. It never returns order references or staff data. Test transaction history persists separately from reviews and tickets.
 
 Use node tests/payment_test.mjs with PGlite installed for authorization and state transition checks. Run python tests/payments.py with the web URL as an argument and Playwright, Pillow and zxing-cpp installed to decode a generated QR and exercise the multi-browser flow with mocked Supabase responses.
+
+### Shopify
+
+The shopify-order Edge Function supports one merchant store per AEGIS workspace. Use an existing Shopify store. AEGIS does not provision a subscription.
+
+1. In the [Shopify Dev Dashboard](https://dev.shopify.com/dashboard), create an app for your own organization. Request only read_orders, release the version and install it on the target store. The store and app must qualify for the [client credentials grant](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/client-credentials-grant). Shopify normally limits order reads to the past 60 days. Older orders require separate approval.
+2. In [Supabase Edge Function secrets](https://supabase.com/dashboard/project/wyydljfqkmpbhohktkbk/functions/secrets), save SHOPIFY_STORE_DOMAIN (example-store.myshopify.com, without https or a path), SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET. Keep credentials out of Git, Vercel frontend variables, screenshots and chat. The server exchanges the pair for a short-lived token. For an existing approved integration supplying its own Admin API access token, use SHOPIFY_ADMIN_TOKEN instead of the pair and maintain its rotation separately.
+3. Sign in as an agent or supervisor and open Refund review. Enter an exact recent order number without #. Check the displayed INR amounts against Shopify before copying them. When the store is unavailable, existing manual and CSV entry remain separate.
+
+The deployed function does its own JWT validation through Supabase Auth /user and requires the caller's matching agent or supervisor membership under RLS. For a fresh project deploy with supabase functions deploy shopify-order --no-verify-jwt from the repository root. Never remove the handler's authentication checks. The function uses the platform-provided SUPABASE_URL and SUPABASE_ANON_KEY. It requests only order name, payment and fulfillment states, cancellation, test flag and shop currency totals via Admin GraphQL 2026-04. It does not request names, addresses or customer email. It excludes TEST- references, test orders, ambiguous results and non-INR totals. The optional client credentials exchange is limited to a configured myshopify.com host. No browser input selects a host.
+
+Run node tests/shopify.mjs on Node 24 and python tests/insights.py with the site URL for mocked server and browser coverage.

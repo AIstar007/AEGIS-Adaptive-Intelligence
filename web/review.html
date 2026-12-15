@@ -15,6 +15,8 @@
 <script defer src="/refund-policy.js"></script>
 <script defer src="/backend.js"></script>
 <script defer src="/team.js"></script>
+<link rel="stylesheet" href="/insights.css">
+<script defer src="/store.js"></script>
 <script defer src="/desk.js"></script>
 </head>
 <body class="subpage">
@@ -41,7 +43,8 @@
 <form class="card" id="caseForm" autocomplete="off">
 <div class="row"><h2>Order details</h2><button type="reset" class="link">Clear form</button></div>
 <label id="picker" hidden>Imported orders<select id="orders"></select></label>
-<label>Order ID<input id="order" maxlength="64" pattern="[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]{0,63}" placeholder="Enter the merchant’s order ID" required></label>
+<label>Order ID<input id="order" maxlength="64" pattern="[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]{0,63}" placeholder="Order number without #" required></label>
+<div class="shopLookup" id="shopLookup" aria-live="polite" hidden></div>
 <label>Original payment method · manual record<select id="method"><option>Unknown</option><option>UPI</option><option>COD</option><option>Card</option><option>Bank transfer</option><option>Other</option></select></label>
 <div class="numbers">
 <label>Amount paid (₹)<input id="paid" required></label>

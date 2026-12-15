@@ -18,10 +18,13 @@
 <script defer src="/backend.js"></script>
 <script defer src="/conversation.js"></script>
 <script defer src="/team.js"></script>
+<link rel="stylesheet" href="/insights.css">
+<script defer src="/store.js"></script>
 <link rel="stylesheet" href="/admin.css">
 <script defer src="/admin.js"></script>
 <script defer src="/board.js"></script>
 <script defer src="/refund-policy.js"></script>
+<script defer src="/intelligence.js"></script>
 <script defer src="/assistant.js"></script>
 <script defer src="/operations.js"></script>
 </head>
@@ -114,6 +117,8 @@
 <button id="backResults">← Search results</button>
 <div id="caseSnapshot"></div>
 <div class="row"><button id="editCase">Open ticket ↗</button><button id="copySummary">Copy internal summary</button></div>
+<div class="intel" id="intel" hidden></div>
+<div class="shopLookup" id="shopLookup" aria-live="polite" hidden></div>
 <details id="policyPanel">
 <summary>Check refund eligibility</summary>
 <p>Use current merchant records. These checks stay in this panel and cannot issue a refund.</p>

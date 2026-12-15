@@ -137,14 +137,64 @@ const assistant=(()=>{
   get('matches').innerHTML=found.slice(0,limit).map(t=>'<button data-match="'+t.id+'"><span>'+number(t.id)+' · '+esc(classify(t.subject))+'</span><strong>'+esc(t.subject)+'</strong><span>'+esc(owner(t))+' · '+esc(t.stage)+' · '+countdown(t)+'</span></button>').join('');
   get('moreMatches').hidden=found.length<=limit;
  }
+ let contextId=0,waiting=false,withdrawn=false;
+ const shop=storeLookup(get('shopLookup'),(ref,paid,refunded)=>{
+  if(!selected||selected.order!==ref)return;
+  const f=get('policyForm').elements;
+  f.paid.value=paid;f.refunded.value=refunded;
+  f.identity.checked=f.supervisor.checked=false;
+  f.intent.value='unknown';
+  f.paid.dispatchEvent(new Event('input',{bubbles:true}));
+  get('policyPanel').open=true;
+ });
+ function clearContext(){
+  contextId++;
+  shop.reset();
+  get('intel').replaceChildren();
+  get('intel').hidden=true;
+  waiting=withdrawn=false;
+ }
+ async function context(t){
+  clearContext();
+  const box=get('intel'),id=contextId;
+  intelligence.render(box,t,tickets,open,!get('editor').open);
+  shop.find(t.order);
+  if(!team.active||!t.last_sender)return;
+  waiting=true;
+  const label=document.createElement('p');
+  label.textContent='Reading customer messages…';
+  box.prepend(label);box.hidden=false;
+  try{
+   const messages=await team.conversation('thread',{target:t.id});
+   if(contextId!==id)return;
+   const last=messages.findLast(m=>m.sender==='Customer');
+   if(!last)throw Error('No customer message');
+   const latest=classify(last.body);
+   withdrawn=latest==='Withdrawal'||/\b(?:cancel|withdraw|stop|do not|don.t|no longer)\b.{0,40}\b(?:it|request|proceed|money back)\b/i.test(last.body);
+   const topic=withdrawn?'Withdrawal':latest==='Other'?classify(t.subject):latest;
+   intelligence.thread(box,messages,topic,advice[topic]);
+   label.remove();waiting=false;
+   if(!withdrawn&&modelReady&&get('draftLang').selectedIndex===0&&classify(t.subject)!=='Withdrawal')get('rewrite').hidden=false;
+   if(withdrawn){
+    const tip=get('caseSnapshot').querySelector('.tip');
+    tip.textContent='Latest message · '+advice.Withdrawal;
+    if(tickets.some(x=>x.id!==t.id&&x.order===t.order))tip.textContent+=' Check other tickets on this order.';
+    get('recommendation').hidden=false;
+    get('recommendation').textContent='Possible withdrawal in the latest message. Pause and confirm with the customer.';
+    draft();
+   }
+  }catch{
+   if(contextId===id)label.textContent='Conversation unavailable. Reopen the assistant to retry before checking eligibility.';
+  }
+ }
  function draft(){
   if(!selected)return;
   version++;
   const lang=get('draftLang').selectedIndex;
-  const base=decision?decision[lang+2]:reply[active(selected)?classify(selected.subject):'Closed'][lang];
+  const base=decision?decision[lang+2]:reply[withdrawn?'Withdrawal':active(selected)?classify(selected.subject):'Closed'][lang];
   get('draft').value=base;
   get('copyReply').textContent='Copy reply';
-  get('rewrite').hidden=!modelReady||lang!==0||!!decision||classify(selected.subject)==='Withdrawal';
+  get('rewrite').hidden=withdrawn||waiting||!modelReady||lang!==0||!!decision||classify(selected.subject)==='Withdrawal';
   get('draftInfo').textContent='Editable template · Check details before sharing.'+(modelReady?'':' Browser AI unavailable.');
  }
  function inspect(t){
@@ -173,6 +223,7 @@ const assistant=(()=>{
   get('policyForm').elements.requested.value=t.amount;
   get('policyPanel').open=false;
   get('recommendation').hidden=true;
+  context(t);
   get('helper').scrollTop=0;
   draft();
  }
@@ -181,7 +232,7 @@ const assistant=(()=>{
   const t=tickets.find(x=>x.id===id);
   if(!get('helper').open)get('helper').showModal();
   if(t)return inspect(t);
-  selected=null;
+  clearContext();selected=null;
   limit=12;
   get('insight').hidden=true;
   get('findPanel').hidden=false;
@@ -195,7 +246,7 @@ const assistant=(()=>{
   const dialog=get('helper');
   get('ask').onclick=()=>open();
   get('helperClose').onclick=()=>dialog.close();
-  dialog.onclose=()=>{version++;selected=null;get('question').value='';get('draft').value='';get('caseSnapshot').replaceChildren();get('matches').replaceChildren();get('policyForm').reset();};
+  dialog.onclose=()=>{clearContext();version++;selected=null;get('question').value='';get('draft').value='';get('caseSnapshot').replaceChildren();get('matches').replaceChildren();get('policyForm').reset();};
   get('askForm').onsubmit=e=>{
    e.preventDefault();limit=12;search();
    const matches=get('matches').children;
@@ -228,7 +279,8 @@ const assistant=(()=>{
    const f=form.elements,box=get('recommendation');
    box.hidden=false;
    try{
-    if(classify(selected.subject)==='Withdrawal'&&f.intent.value!=='no')throw Error('Possible withdrawal. Confirm the latest request and update the ticket before proceeding.');
+    if(waiting)throw Error('Check the latest messages before assessing eligibility.');
+    if((withdrawn||classify(selected.subject)==='Withdrawal')&&f.intent.value!=='no')throw Error('Possible withdrawal. Confirm the latest request and update the ticket before proceeding.');
     const r=readOrder(selected.order,f.paid.value,f.refunded.value);
     const requested=parseAmount(f.requested.value);
     if(!requested)throw Error('Request must be positive.');
@@ -240,7 +292,7 @@ const assistant=(()=>{
   if(window.LanguageModel?.availability){
    LanguageModel.availability().then(state=>{
     modelReady=state==='available';
-    if(selected&&modelReady&&!decision&&classify(selected.subject)!=='Withdrawal')get('rewrite').hidden=get('draftLang').selectedIndex!==0;
+    if(selected&&!withdrawn&&!waiting&&modelReady&&!decision&&classify(selected.subject)!=='Withdrawal')get('rewrite').hidden=get('draftLang').selectedIndex!==0;
    }).catch(()=>{});
   }
   get('rewrite').onclick=async()=>{
@@ -265,7 +317,7 @@ const assistant=(()=>{
   if(!get('helper').open)return;
   if(!selected)return search();
   const live=tickets.find(t=>t.id===selected.id);
-  if(!live||live.events.length!==selected.events.length){
+  if(!live||live.updated!==selected.updated||live.events.length!==selected.events.length){
    get('helper').close();
    warn('Ticket changed or became unavailable. Reopen the assistant for the latest details.');
   }

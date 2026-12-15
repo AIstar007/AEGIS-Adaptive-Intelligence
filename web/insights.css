@@ -1,0 +1,11 @@
+.shopLookup,.intel{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0;overflow-wrap:anywhere;color:var(--ink);font-size:14px;line-height:1.55}
+.shopLookup[hidden],.intel[hidden]{display:none}
+.shopLookup button,.intel button{color:var(--teal);font-size:13px;font-weight:650}
+.shopLookup strong+button{float:right}
+.shopLookup p,.intel p{font-size:14px;color:var(--ink);margin:6px 0}
+.shopLookup p+button,.intel button{display:block;text-align:left;padding:6px 0}
+#helper .intel{background:var(--paper)}
+#helper .intel summary{cursor:pointer;color:var(--teal);font-weight:600}
+#helper .intel details{padding-top:8px}
+#helper .intel blockquote{border-left:3px solid var(--teal);margin:10px 0;padding-left:12px;font-size:14px}
+#helper .intel small{display:block;color:var(--gray);font-size:12px}
