@@ -1,5 +1,6 @@
 // Read-only. Supabase Auth validates the presented JWT, then RLS verifies membership.
 const query = `query Lookup($filter: String!) {
+  shop { plan { partnerDevelopment } }
   orders(first: 10, query: $filter) {
     pageInfo { hasNextPage }
     nodes {
@@ -73,6 +74,14 @@ export async function lookup(req:Request,env:(key:string)=>string|undefined){
     if(data.orders.pageInfo.hasNextPage||exact.length>1)return reply('ambiguous');
     if(!exact.length)return reply('missing');
     const order=exact[0];
+    const dev=data.shop?.plan?.partnerDevelopment;
+    if(typeof dev!=='boolean'||typeof order.test!=='boolean')return reply('unavailable',503);
+    if(dev){
+      const received=order.totalReceivedSet.shopMoney,returned=order.totalRefundedSet.shopMoney;
+      return reply('development',200,{reference:ref,financial:order.displayFinancialStatus,
+        fulfillment:order.displayFulfillmentStatus,previewReceived:received.amount+' '+received.currencyCode,
+        previewRefunded:returned.amount+' '+returned.currencyCode});
+    }
     if(order.test)return reply('test');
     const got=order.totalReceivedSet.shopMoney,back=order.totalRefundedSet.shopMoney;
     if(got.currencyCode!=='INR'||back.currencyCode!=='INR')return reply('currency');

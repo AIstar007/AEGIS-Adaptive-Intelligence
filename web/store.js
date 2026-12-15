@@ -32,6 +32,13 @@ function storeLookup(panel,apply){
    const retry=node('button','Refresh');
    retry.type='button';retry.onclick=()=>find(ref);
    panel.replaceChildren(node('strong','Shopify · '+ref),retry);
+   if(data.status==='development'&&data.reference===ref){
+    panel.append(node('p','Development store · Preview only'),
+     node('p',[data.financial,data.fulfillment].filter(Boolean).join(' · ').replaceAll('_',' ')),
+     node('p','Test receipts '+data.previewReceived+' · Test refunds '+data.previewRefunded),
+     node('p','Test amounts cannot be copied into refund checks.'));
+    return;
+   }
    if(data.status!=='found'||data.reference!==ref){
     panel.append(node('p',messages[data.status]||messages.unavailable));return;
    }

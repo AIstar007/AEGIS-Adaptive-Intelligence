@@ -22,6 +22,7 @@ def respond(route):
         assert req.post_data_json=={'reference':ref}
         calls.append(ref)
         data=dict(status='found',reference=ref,paid=50000,refunded=2500,financial='PARTIALLY_REFUNDED',fulfillment='FULFILLED',checked=1760000000000) if ref=='124' else dict(status='disconnected')
+        if ref=='126':data=dict(status='development',reference=ref,financial='PAID',fulfillment='FULFILLED',previewReceived='499.90 INR',previewRefunded='0 INR')
     elif path=='aegis_tools':data=[]
     else:raise ValueError(path)
     route.fulfill(json=data,headers=headers)
@@ -69,6 +70,11 @@ with sync_playwright() as pw:
     p.fill('#order','TEST-112')
     assert p.locator('#shopLookup').is_hidden()
     expect(p.locator('#paid')).to_have_value('')
-    assert calls==['124','125','124'],calls
+    p.fill('#order','126')
+    expect(p.locator('#shopLookup')).to_contain_text('Preview only')
+    expect(p.locator('#shopLookup')).to_contain_text('499.90 INR')
+    expect(p.locator('#shopLookup button')).to_have_count(1)
+    expect(p.locator('#paid')).to_have_value('')
+    assert calls==['124','125','124','126'],calls
     assert not errors,errors
     print('Insights, message isolation, related tickets, withdrawal, amount copy and source separation passed')

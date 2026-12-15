@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {lookup} from '../supabase/functions/shopify-order/lookup.ts';
 const config={SUPABASE_URL:'https://fixture.invalid',SUPABASE_ANON_KEY:'publishable'};
 let role='viewer',sent=0,oauth=0;
-const order={name:'#123',email:'private@example.invalid',displayFinancialStatus:'PARTIALLY_REFUNDED',displayFulfillmentStatus:'FULFILLED',
+const plan={partnerDevelopment:false};
+const order={test:false,name:'#123',email:'private@example.invalid',displayFinancialStatus:'PARTIALLY_REFUNDED',displayFulfillmentStatus:'FULFILLED',
  totalReceivedSet:{shopMoney:{amount:'549.99',currencyCode:'INR'}},totalRefundedSet:{shopMoney:{amount:'10',currencyCode:'INR'}}};
 const orders={nodes:[order],pageInfo:{hasNextPage:false}};
 globalThis.fetch=async(url,opts)=>{
@@ -13,7 +14,7 @@ globalThis.fetch=async(url,opts)=>{
  assert.equal(opts.headers['X-Shopify-Access-Token'],'server');
  assert(!/email|address|mutation/i.test(opts.body));
  sent++;
- return Response.json({data:{orders}});
+ return Response.json({data:{orders,shop:{plan}}});
 };
 const call=async(reference='123')=> (await lookup(new Request('https://test.invalid',{method:'POST',headers:{authorization:'Bearer fixture'},body:JSON.stringify({reference})}),k=>config[k])).json();
 assert.equal((await call()).status,'denied');
@@ -34,5 +35,14 @@ order.totalReceivedSet.shopMoney.currencyCode='USD';
 assert.equal((await call()).status,'currency');
 order.test=true;
 assert.equal((await call()).status,'test');
+plan.partnerDevelopment=true;
+const preview=await call();
+assert.equal(preview.status,'development');
+assert.equal(preview.previewReceived,'549.99 USD');
+assert(!('paid' in preview)&&!('refunded' in preview));
+order.test=false;
+assert.equal((await call()).status,'development');
+delete plan.partnerDevelopment;
+assert.equal((await call()).status,'unavailable');
 assert.equal(oauth,1);
 console.log('Store authorization, isolation, token reuse, exact match, INR and privacy passed');
