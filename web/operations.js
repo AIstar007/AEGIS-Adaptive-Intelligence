@@ -30,7 +30,7 @@ function load(){
   const version=++requestVersion;
   team.list().then(rows=>{
    if(version!==requestVersion)return;
-   if(synced && rows.length===tickets.length && rows.every((t,i)=>t.id===tickets[i].id&&t.events.length===tickets[i].events.length))return;
+   if(synced && rows.length===tickets.length && rows.every((t,i)=>t.id===tickets[i].id&&t.updated===tickets[i].updated&&t.events.length===tickets[i].events.length))return;
    tickets=rows;
    synced=true;
    document.dispatchEvent(new Event('queueLoaded'));
@@ -70,6 +70,8 @@ function edit(t=null,params=new URLSearchParams()){
  $('noteLabel').hidden=locked;
  $('analyze').hidden=!t;
  $('analyze').onclick=()=>assistant.open(t.id);
+ $('customerChat').hidden=!(team.active&&t?.last_sender);
+ $('customerChat').onclick=()=>conversation(t,team.conversation,team.role==='viewer',()=>{team.announce();load();});
  editing=t;
  form.reset();
  $('error').textContent='';
@@ -298,7 +300,7 @@ function queue(){
  const visible=full?list:list.slice(0,6);
  $('rows').innerHTML=visible.map(t=>{
   const i=stages.indexOf(t.stage);
-  return '<tr><td><button data-id="'+t.id+'">'+esc(t.subject)+'</button><span>'+number(t.id)+' · '+esc(t.order)+'</span></td><td>'+esc(t.priority)+'</td><td><em style="--bg:'+backgrounds[i]+';--fg:'+['#33589a','#64469c','#87540d','#096654'][i]+'">'+esc(t.stage)+'</em></td><td>'+esc(owner(t))+'</td><td class="'+(late(t)?'late':'')+'">'+slaTag(t)+'<br><span>'+fmt(t.due)+'</span>'+'</td></tr>';
+  return '<tr><td><button data-id="'+t.id+'">'+esc(t.subject)+'</button><span>'+number(t.id)+' · '+esc(t.order)+senderLabel(t)+'</span></td><td>'+esc(t.priority)+'</td><td><em style="--bg:'+backgrounds[i]+';--fg:'+['#33589a','#64469c','#87540d','#096654'][i]+'">'+esc(t.stage)+'</em></td><td>'+esc(owner(t))+'</td><td class="'+(late(t)?'late':'')+'">'+slaTag(t)+'<br><span>'+fmt(t.due)+'</span>'+'</td></tr>';
  }).join('');
  $('queue').classList.toggle('noRows',!visible.length);
  $('empty').hidden=!!visible.length;
@@ -409,6 +411,9 @@ function render(){
  assistant.refresh();
  notices();
  if(page==='monitor')monitoring();else queue();
+}
+function senderLabel(t){
+ return t.last_sender==='Customer'?' · Customer wrote':t.last_sender==='Support'?' · Support replied':'';
 }
 function route(){
  const hash=location.hash.slice(1);

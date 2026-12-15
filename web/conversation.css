@@ -1,0 +1,12 @@
+dialog.conversation{width:min(92vw,540px);max-height:90dvh;overflow:auto;border:0;padding:22px;border-radius:20px;background:#fff;color:#163340;font:15px/1.5 system-ui;margin:auto}
+.conversation::backdrop{background:#071e30aa;backdrop-filter:blur(4px)}
+.conversation .threadHeading{display:flex;align-items:center;justify-content:space-between}
+.conversation .threadHeading button{background:#eef5f5;color:#234;padding:7px 12px;border:0;border-radius:10px}
+.conversation section{overflow:auto;max-height:39dvh;margin:14px 0}
+.conversation article{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:14px 14px 14px 2px;padding:12px;background:#eff4f8;margin:10px 8% 10px 0}
+.conversation .supportMsg{margin:10px 0 10px 8%;background:#daf6eb;border-radius:14px 14px 2px 14px}
+.conversation b,.conversation small{display:block;font-size:12px;color:#475f6d;margin-bottom:5px}
+.conversation form label{display:block;color:#194654;font-size:13px;margin:14px 0 8px}
+.conversation textarea{box-sizing:border-box;display:block;width:100%;font:inherit;border:1px solid #a2beba;background:white;color:#142d35;border-radius:10px;padding:10px;margin:6px 0}
+.conversation form button,#customerChat{border:0;border-radius:10px;padding:11px 16px;background:#07695f;color:white;font-weight:600}
+.conversation form[hidden],#customerChat[hidden]{display:none}

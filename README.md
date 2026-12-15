@@ -271,3 +271,7 @@ Search uses supported phrases and keywords. Topic suggestions use local TF-IDF s
 English, Hindi and Hinglish replies are editable templates. A compatible browser with an already available LanguageModel can optionally rewrite ordinary English templates on-device. Only the editable reply goes into that prompt. Review it before sharing. The assistant does not download models, call paid services, send replies, issue payments or change tickets.
 
 Run `python tests/assistant.py http://localhost:9191` against the web server with Playwright and Chromium installed. The test uses synthetic local records and a stub for browser AI.
+
+### Customer portal
+
+Share [Customer support](https://aegis-adaptive-intelligence.vercel.app/support.html) for order-related requests. Customers register, confirm their email, sign in and choose a request to read or send messages. Team members open the ticket in the shared queue and choose **Customer messages**. Only use this button for customer-facing replies. See [Supabase setup](supabase/README.md) for deployment, permissions and email delivery requirements.

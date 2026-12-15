@@ -1,8 +1,4 @@
 'use strict';
-// Supabase publishable browser key. All data access is enforced by Postgres.
-const teamUrl='https://wyydljfqkmpbhohktkbk.supabase.co';
-const publishable='sb_publishable_8DWA21EXdxTqURR8vvnAmQ_AWeah6Sx';
-
 const team=(()=>{
  const get=id=>document.getElementById(id);
  const storageKey='aegis.team.'+new URL(teamUrl).hostname;
@@ -227,6 +223,7 @@ const team=(()=>{
  }
  return {
   active,locked,
+  conversation:(name,body)=>authorized(token=>request("/rest/v1/rpc/aegis_"+name,token,body)),
   scope:active?'team.'+(session.uid||'session'):'local',
   watch,
   announce(){if(joined)push('broadcast',{type:'broadcast',event:'refresh',payload:{}});},

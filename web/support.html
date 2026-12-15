@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AEGIS · Customer support</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/support.css"><link rel="stylesheet" href="/conversation.css">
+<script defer src="/backend.js"></script><script defer src="/conversation.js"></script><script defer src="/support.js"></script>
+</head><body>
+<header><div><strong><img src="/favicon.svg" width="34" alt="">AEGIS</strong><span>Customer support</span><a href="/">Team workspace ↗</a><button id="exit" hidden>Sign out</button></div></header>
+<main>
+<div class="hero"><small>SUPPORT CENTER</small><h1>How can we help?</h1><p>Open a request, follow its progress or talk to the team.</p></div>
+<p id="notice" role="status"></p>
+<div id="guest">
+<section><h2 id="heading">Sign in to support</h2>
+<form id="auth">
+<label>Email address<input type="email" autocomplete="username" required id="email"></label>
+<label>Password<input type="password" autocomplete="current-password" required id="password"></label>
+<button id="enter">Sign in →</button>
+</form>
+<button class="link" id="toggle">Create a customer account</button></section>
+<aside><small>YOUR REQUESTS</small>
+<h3>01 &nbsp; Tell us what happened</h3><p>Have your order reference handy. Leave out card numbers, passwords and one-time codes.</p>
+<h3>02 &nbsp; Follow the conversation</h3><p>Return here to check your status and read replies. Messages stay in the portal.</p>
+</aside></div>
+<div id="member" hidden>
+<section><div class="bar"><h2>My requests</h2><button id="refresh" class="link">Refresh ↻</button></div>
+<div id="requests" aria-live="polite">Loading…</div></section>
+<section><h2>New request</h2>
+<form id="create">
+<label>Order reference<input id="reference" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_.\/\-]{0,63}" required placeholder="ORD-1042" title="Start with a letter or digit. Use letters, numbers, dots, slashes, underscores or hyphens."></label>
+<label>Subject<input id="subject" required maxlength="100" placeholder="What do you need help with?"></label>
+<label>Message<textarea id="message" rows="5" maxlength="1500" required placeholder="Describe the issue and what you have tried."></textarea></label>
+<p>Keep payment details, passwords and one-time codes private.</p>
+<button>Submit request →</button></form></section></div>
+</main></body></html>

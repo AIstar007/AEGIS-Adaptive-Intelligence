@@ -88,7 +88,7 @@ function drawBoard(list,full){
    const movable=canMove(t);
    const tag=active(t)&&priorities[urgency(t)]!==t.priority?'<span class="boost">↑ '+priorities[urgency(t)]+' by deadline</span>':'';
    return '<div class="issue" draggable="'+movable+'" data-ticket="'+t.id+'"><div class="row"><b>'+number(t.id)+'</b><span>'+t.priority+'</span></div>'+
-    '<button class="issueTitle">'+esc(t.subject)+'</button><div class="orderRef">'+esc(t.order)+(t.amount?' · ₹'+esc(t.amount):'')+'</div>'+
+    '<button class="issueTitle">'+esc(t.subject)+'</button><div class="orderRef">'+esc(t.order)+senderLabel(t)+(t.amount?' · ₹'+esc(t.amount):'')+'</div>'+
     '<div class="assignee"><span>'+esc(owner(t).slice(0,1).toUpperCase())+'</span>'+esc(owner(t))+'</div>'+tag+slaTag(t)+
     (movable?'<select aria-label="Move '+number(t.id)+'"><option value="">Move to…</option>'+stages.filter(x=>x!==s&&!(x==='Resolved'&&team.role==='agent')).map(x=>'<option>'+x+'</option>').join('')+'</select>':'')+'</div>';
   }).join('');
