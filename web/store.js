@@ -41,10 +41,15 @@ function storeLookup(panel,apply){
    retry.type='button';retry.onclick=()=>find(ref);
    panel.replaceChildren(node('strong','Shopify · '+ref),retry);
    if(data.status==='development'&&data.reference===ref){
-    panel.append(node('p','Development store · Preview only'),
+    panel.append(node('p',data.sandbox&&team.sandbox?'Development store · Test payment':'Development store · Preview only'),
      node('p',[data.financial,data.fulfillment].filter(Boolean).join(' · ').replaceAll('_',' ')),
      node('p','Test receipts '+data.previewReceived+' · Test refunds '+data.previewRefunded),
-     node('p','Test amounts cannot be copied into refund checks.'));
+     node('p','Test amounts stay separate from manual refund checks.'));
+    if(data.sandbox&&team.sandbox&&typeof openSandbox==='function'){
+     const open=node('button','Open test refund');
+     open.type='button';open.onclick=()=>openSandbox(ref,()=>{if(seq===version)find(ref);});
+     panel.append(open);
+    }
     return;
    }
    if(data.status!=='found'||data.reference!==ref){

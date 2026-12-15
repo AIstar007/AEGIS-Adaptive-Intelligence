@@ -123,6 +123,7 @@ const team=(()=>{
   if(locked)location.replace('/');
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
   return {active,locked,role:session?.role,tools,lookup,
+   sandbox:(reference,action,params={})=>authorized(token=>request('/functions/v1/shopify-order',token,{operation:'sandbox',reference,action,...params})),
    checkShop:()=>authorized(token=>request('/functions/v1/shopify-order',token,{operation:'connection'})),
    payments:(op,p={})=>authorized(token=>request('/rest/v1/rpc/aegis_test_payments',token,{op,p}))};
  }

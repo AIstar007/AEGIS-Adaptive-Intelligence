@@ -1,10 +1,11 @@
-// Read-only. Supabase Auth validates the presented JWT, then RLS verifies membership.
+import {extra,money,sandbox} from './sandbox.ts';
+// Supabase Auth validates the presented JWT, then RLS verifies membership.
 const query = `query Lookup($filter: String!) {
   shop { plan { partnerDevelopment } }
   orders(first: 10, query: $filter) {
     pageInfo { hasNextPage }
     nodes {
-      name test cancelledAt displayFinancialStatus displayFulfillmentStatus
+      id name test cancelledAt displayFinancialStatus displayFulfillmentStatus
       totalReceivedSet { shopMoney { amount currencyCode } }
       totalRefundedSet { shopMoney { amount currencyCode } }
     }
@@ -17,11 +18,6 @@ const cors = {
   'Cache-Control': 'no-store'
 };
 const reply=(status:string,code=200,fields={})=>Response.json({status,...fields},{status:code,headers:cors});
-const money=(n:string)=>{
-  if(typeof n!=='string'||!/^\d{1,10}(\.\d{1,2})?$/.test(n))return NaN;
-  const [whole,part='']=n.split('.');
-  return Number(whole)*100+Number(part.padEnd(2,'0'));
-};
 let cached:{token:string,until:number}|undefined;
 async function access(host:string,env:(key:string)=>string|undefined){
   if(cached&&cached.until>Date.now())return cached.token;
@@ -112,9 +108,28 @@ export async function lookup(req:Request,env:(key:string)=>string|undefined){
     const order=exact[0];
     const dev=data.shop?.plan?.partnerDevelopment;
     if(typeof dev!=='boolean'||typeof order.test!=='boolean')return reply('unavailable',503);
+    if(body.operation==='sandbox'){
+      if(!dev||order.test!==true)return reply('blocked');
+      const detail=await fetch(url,{method:'POST',headers,redirect:'error',signal:AbortSignal.timeout(5000),
+        body:JSON.stringify({query:`query SandboxOrder($id:ID!){
+          shop { plan { partnerDevelopment } }
+          currentAppInstallation { accessScopes { handle } }
+          order(id:$id){ ${extra} test cancelledAt displayFinancialStatus
+            totalReceivedSet { shopMoney { amount currencyCode } }
+            totalRefundedSet { shopMoney { amount currencyCode } }
+          }}`,variables:{id:order.id}})});
+      if(!detail.ok)return reply('unavailable',503);
+      const snapshot=await detail.json(),d=snapshot.data;
+      if(snapshot.errors?.length||d?.shop?.plan?.partnerDevelopment!==true||d?.order?.id!==order.id)return reply('blocked');
+      const write=d.currentAppInstallation.accessScopes.some((s:{handle:string})=>s.handle==='write_orders');
+      if(!write)cached=undefined;
+      const result=await sandbox({base,key:env('SUPABASE_SERVICE_ROLE_KEY')||'',actor:id,
+        role:members.find((m:{user_id:string})=>m.user_id===id).role,domain,order:d.order,body,url,headers,write});
+      return reply(result.status,200,result);
+    }
     if(dev){
       const received=order.totalReceivedSet.shopMoney,returned=order.totalRefundedSet.shopMoney;
-      return reply('development',200,{reference:ref,financial:order.displayFinancialStatus,
+      return reply('development',200,{reference:ref,sandbox:order.test===true,financial:order.displayFinancialStatus,
         fulfillment:order.displayFulfillmentStatus,previewReceived:received.amount+' '+received.currencyCode,
         previewRefunded:returned.amount+' '+returned.currencyCode});
     }

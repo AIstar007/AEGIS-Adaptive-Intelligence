@@ -54,3 +54,13 @@ Run node tests/shopify.mjs on Node 24 and python tests/insights.py with the site
 ### Shopify order access troubleshooting
 
 An empty store cannot confirm access to individual orders. Use Check Shopify after creating a test order. If the installed app lacks order scope, release a version with `read_orders` and approve the update. If Shopify blocks access despite the scope, check **Settings → Access requests → Protected customer data → Manage** in the Dev Dashboard. Select basic customer data for order lookup only. AEGIS does not request names, addresses, emails or phone numbers. Follow [Shopify's development store instructions](https://shopify.dev/docs/apps/launch/protected-customer-data) and retry the same order. Development results are previews only.
+
+### Shopify sandbox refunds
+
+Apply shopify_sandbox.sql once, then deploy shopify-order with index.ts, lookup.ts and sandbox.ts. Keep SUPABASE_SERVICE_ROLE_KEY in the Edge runtime only. The journal uses server-only grants and RLS. Development store checkout must use the test gateway. For submission, add write_orders **only on the development app**, release the version and accept the permission update on the development store. Keep live app installations read-only.
+
+In Refund review, enter the test order number, choose **Open test refund**, and request an amount within the displayed balance. Agents and supervisors can request. A supervisor may approve their own sandbox request or reject it. Approval sends a Shopify refundCreate mutation immediately, with notifications disabled and no restocking. The order must be a development-store test order with one successful INR Bogus Gateway sale or capture. If the payment changes, reject the stale request. The latest 30 requests show actor prefixes, times, outcomes and receipt IDs. The full journal is retained in Supabase.
+
+If confirmation is delayed, refresh the dialog. AEGIS matches the refund note, parent transaction, test flag, amount and success status. An unresolved submission stays locked for manual reconciliation. Check Shopify before taking any further action. Do not resubmit an uncertain refund.
+
+Tests use Node 24 (tests/sandbox.mjs), PGlite (tests/sandbox_db.mjs) and Playwright (python tests/shopify_ui.py SITE_URL). They do not submit Shopify refunds.

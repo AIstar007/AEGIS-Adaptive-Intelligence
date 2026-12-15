@@ -27,3 +27,10 @@ input,select{min-width:0}
 @media(max-width:560px){.bar .labLink{display:block;font-size:12px}.bar{gap:10px}.brand{letter-spacing:0}nav{gap:10px}nav button{font-size:13px}.deskIntro{gap:14px}.numbers{grid-template-columns:1fr}.assessment{min-width:0}}
 @media(max-width:800px){.bar .labLink{display:block;margin-left:auto}}
 #reply{overflow-wrap:anywhere}
+#shopSandbox{background:var(--surface,#fff);color:var(--ink);max-height:90dvh;overflow:auto}
+#shopSandbox p{font-size:14px;margin:12px 0;line-height:1.5}
+#sandboxBody section{padding:15px;background:var(--soft);border-radius:12px;margin:14px 0;overflow-wrap:anywhere}
+#sandboxBody section p{margin:5px 0}
+#sandboxBody h3{margin:18px 0 10px;font-size:16px}
+#sandboxBody button{margin:10px 0;white-space:normal;height:auto}
+#sandboxBody label{display:block;margin-top:16px}

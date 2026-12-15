@@ -291,3 +291,7 @@ QR generation uses qrcode-generator 2.0.4 by Kazuhiko Arase, bundled locally und
 Open Ask AEGIS and choose a ticket. Portal conversations show up to three ranked excerpts from the last 40 messages (up to 80 sentences), the latest customer topic and suggested action. TextRank and subject similarity run in the browser. Related cases share at least two meaningful subject terms and have different order references. Review the full conversation before acting. Intent detection is heuristic. A possible withdrawal can pause the assistant's refund checks. The optional on-device AI briefing uses up to ten recent customer and support messages on browsers with an already available LanguageModel. It excludes internal comments and never sends a reply.
 
 Agents and supervisors can look up an order automatically from an assistant ticket or by entering the Shopify order name without the leading # in Refund review. Select **Use amounts** to copy received and refunded totals into the form. Check identity, customer intent, prior refunds, policy and any pending transactions independently. The lookup cannot confirm ownership, move money, change Shopify or write a review. [Connect Shopify securely](supabase/README.md#shopify).
+
+### Shopify development refunds
+
+On Refund review, open a development order and select **Open test refund**. AEGIS supports partial test refunds on a single INR Bogus Gateway payment. Requests, supervisor decisions and Shopify confirmation are recorded separately from manual reviews. See [sandbox setup](supabase/README.md#shopify-sandbox-refunds).

@@ -1,0 +1,17 @@
+import {PGlite} from '@electric-sql/pglite';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const db=new PGlite();
+await db.exec('create role anon;create role authenticated;create role service_role bypassrls;');
+await db.exec(readFileSync('supabase/shopify_sandbox.sql','utf8'));
+const insert="insert into shopify_sandbox_refunds(store,order_gid,parent_gid,amount,paid,refunded,requester) values ('test','order','payment',100,150,0,gen_random_uuid()) returning *";
+await db.exec('set role authenticated');
+await assert.rejects(db.exec(insert),/permission denied/);
+await db.exec('set role service_role');
+await db.exec(insert);
+await assert.rejects(db.exec(insert),/duplicate/);
+await db.exec("update shopify_sandbox_refunds set state='processing',supervisor=gen_random_uuid(),reviewed_at=now() returning *");
+await db.exec("update shopify_sandbox_refunds set state='completed',receipt='123',finished_at=now() returning *");
+await assert.rejects(db.exec(insert),/duplicate/);
+await assert.rejects(db.exec('update shopify_sandbox_refunds set amount=2'),/permission denied/);
+console.log('Journal grants and duplicate protections passed');

@@ -17,6 +17,7 @@
 <script defer src="/team.js"></script>
 <link rel="stylesheet" href="/insights.css">
 <script defer src="/store.js"></script>
+<script defer src="/sandbox.js"></script>
 <script defer src="/desk.js"></script>
 </head>
 <body class="subpage">
@@ -38,6 +39,11 @@
 <button class="link" id="template">Download CSV template</button>
 <input type="file" id="csv" accept=".csv,text/csv" aria-label="Orders CSV">
 <p role="alert" id="importError"></p>
+</dialog>
+<dialog id="shopSandbox" aria-labelledby="sandboxTitle">
+<div class="row"><h2 id="sandboxTitle">Test refund</h2><button class="link" type="button" id="sandboxClose">Close</button></div>
+<p>Shopify development store · No real money moves</p>
+<div id="sandboxBody" aria-live="polite"></div>
 </dialog>
 <div class="columns">
 <form class="card" id="caseForm" autocomplete="off">
