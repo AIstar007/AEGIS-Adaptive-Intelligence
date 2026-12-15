@@ -16,6 +16,7 @@ def handle(route):
     elif path=='aegis_members': data=[dict(role=role)]
     elif path=='aegis_tickets':data=[]
     elif path=='logout':data={}
+    elif path=='shopify-order':data={'status':'disconnected'}
     else:
         assert path=='aegis_tools',path
         op=r.post_data_json['op']
