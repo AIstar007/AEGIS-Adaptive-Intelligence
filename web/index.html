@@ -140,13 +140,16 @@
 <button id="readAll">Mark all read</button><div id="feed"></div></dialog>
 <dialog id="account" aria-labelledby="accountTitle">
 <div class="row"><h2 id="accountTitle">Team sign-in</h2><button id="closeAccount" aria-label="Close sign-in">✕</button></div>
-<p id="accountNote">Approved team members share a ticket queue. Local tickets and refund history stay separate. Sign in again when this tab's session expires.</p>
+<p id="accountNote">Approved team members share a ticket queue. Local tickets and refund history stay separate.</p>
 <form id="login" method="dialog">
 <label>Email<input id="loginEmail" type="email" required autocomplete="username"></label>
 <label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+<label class="remember"><input id="remember" type="checkbox" checked> Keep me signed in on this device</label>
+<p>Uncheck on a shared computer to sign in for this tab only.</p>
 <p id="loginStatus" role="alert"></p>
 <button id="signIn" class="primary">Sign in</button>
 </form>
+<button id="useLocal" hidden>Switch to local workspace</button>
 <button id="logout" class="primary" hidden>Sign out to local workspace</button>
 </dialog>
 <dialog id="dayDetail" aria-labelledby="dayTitle"><div class="row"><h2 id="dayTitle"></h2><button aria-label="Close daily activity" id="dayClose">✕</button></div><div id="dayList"></div></dialog>

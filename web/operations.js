@@ -53,7 +53,7 @@ if(team.active){
  team.watch(load);
  load();
  setInterval(()=>{if(!document.hidden)load();},30000);
-}else try {
+}else if(!team.locked)try {
  const req=indexedDB.open('aegis-operations',1);
  req.onupgradeneeded=()=>req.result.createObjectStore('tickets',{keyPath:'id',autoIncrement:true});
  req.onsuccess=()=>{db=req.result;load();if(channel)channel.onmessage=load;};
@@ -435,6 +435,7 @@ function route(){
   if(team.active&&!synced)document.addEventListener('queueLoaded',start,{once:true});else start();
  }
 }
+if(!team.locked){
 setupBoard();
 assistant.init();
 window.onhashchange=route;
@@ -442,3 +443,4 @@ route();
 probe();
 setInterval(()=>{if(!document.hidden){if(!moving)render();probe();}},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(db||team.active)load();probe();}});
+}

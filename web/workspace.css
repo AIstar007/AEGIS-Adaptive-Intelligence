@@ -140,3 +140,7 @@ article,#stats button{box-shadow:0 3px 8px #073c3304,0 1px 2px #073c3304;border-
 #account .primary{margin-top:8px}
 #loginStatus{color:var(--ink)}
 @media(max-width:620px){#switcher #localHint{display:none}}
+
+#account .remember{display:flex;align-items:center;gap:9px;margin-top:16px;cursor:pointer}
+#remember{width:18px;height:18px;margin:0;accent-color:var(--teal)}
+#useLocal{margin-top:16px;color:var(--teal)}

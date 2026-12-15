@@ -9,11 +9,81 @@ const team=(()=>{
  const dialog=get('account');
  const login=get('login');
  const status=get('loginStatus');
- let session=null,expiryTimer;
- try{session=JSON.parse(sessionStorage.getItem(storageKey));}catch{}
- const clear=()=>{try{sessionStorage.removeItem(storageKey);}catch{}};
- if(session&&session.until<=Date.now()){clear();session=null;}
- const active=!!session;
+ // A session ID fences off late responses after logout or account changes.
+ function stored(store){
+  try{return JSON.parse(window[store].getItem(storageKey));}catch{return null;}
+ }
+ const persistent='localStorage',temporary='sessionStorage';
+ const store=stored(temporary)?temporary:persistent;
+ let session=stored(store),pending;
+ const active=!!session?.token;
+ const locked=!!session&&!active;
+ function current(){
+  const saved=stored(store);
+  if(!saved?.token||saved.id!==session.id||saved.uid!==session.uid){
+   location.reload();
+   throw Error('Team session changed');
+  }
+  return saved;
+ }
+ function expire(token){
+  if(current().token!==token)return;
+  window[store].setItem(storageKey,JSON.stringify({expired:true}));
+  location.reload();
+ }
+ function credentials(result,role,id){
+  if(!result.access_token||!(result.expires_in>0))throw Error('Invalid session');
+  return {id,role,uid:result.user?.id,token:result.access_token,
+   refresh:result.refresh_token,until:Date.now()+result.expires_in*1000};
+ }
+ async function renew(rejected){
+  session=current();
+  if(session.token!==rejected&&session.until>Date.now()+(session.refresh?60000:0))return session.token;
+  if(!session.refresh){
+   expire(session.token);
+   throw Error('Sign in again');
+  }
+  const previous=session.token;
+  try{
+   const result=await request('/auth/v1/token?grant_type=refresh_token',null,{refresh_token:session.refresh});
+   const next=credentials(result,session.role,session.id);
+   if(current().token!==previous)return (session=current()).token;
+   if(!next.refresh||next.uid!==session.uid){
+    expire(previous);
+    throw Error('Unexpected session');
+   }
+   window[store].setItem(storageKey,JSON.stringify(next));
+   session=next;
+   return next.token;
+  }catch(err){
+   if([400,401,403].includes(err.status))expire(previous);
+   throw err;
+  }
+ }
+ function access(rejected){
+  // Serialize rotating refresh tokens across simultaneous reads, saves and tabs.
+  if(!pending){
+   const run=()=>renew(rejected);
+   pending=(navigator.locks?navigator.locks.request(storageKey,run):run()).finally(()=>{pending=null;});
+  }
+  return pending;
+ }
+ async function authorized(action){
+  let token=await access();
+  try{return await action(token);}
+  catch(err){
+   if(err.status!==401)throw err;
+   token=await access(token);
+   try{return await action(token);}
+   catch(retry){if(retry.status===401)expire(token);throw retry;}
+  }
+ }
+ window.addEventListener('storage',e=>{
+  if(store!==persistent||e.storageArea!==localStorage||(e.key!==storageKey&&e.key!==null))return;
+  const next=stored(store);
+  if(active&&next?.token&&next.id===session.id&&next.uid===session.uid)return;
+  location.reload();
+ });
  const open=()=>{menu(false);dialog.showModal();};
  get('accountButton').onclick=open;
  get('closeAccount').onclick=()=>dialog.close();
@@ -47,9 +117,15 @@ const team=(()=>{
  async function logout(token){
   try{await request('/auth/v1/logout?scope=local',token,{});}catch{}
  }
- function end(){
-  clear();
-  location.replace(location.pathname);
+ if(locked){
+  get('accountTitle').textContent='Team session expired';
+  get('accountNote').textContent='Sign in again to see shared tickets. Switching to local shows only tickets saved in this browser.';
+  get('closeAccount').hidden=true;
+  get('useLocal').hidden=false;
+  get('remember').checked=store===persistent;
+  get('useLocal').onclick=()=>{window[store].removeItem(storageKey);location.reload();};
+  dialog.oncancel=e=>e.preventDefault();
+  open();
  }
  login.onsubmit=async e=>{
   e.preventDefault();
@@ -62,7 +138,9 @@ const team=(()=>{
      {email:get('loginEmail').value.trim(),password:get('loginPassword').value});
    token=result.access_token;
    const {role}=await read(token);
-   sessionStorage.setItem(storageKey,JSON.stringify({role,uid:result.user?.id,token,until:Date.now()+result.expires_in*1000}));
+   const destination=get('remember').checked?persistent:temporary;
+   window[destination].setItem(storageKey,JSON.stringify(credentials(result,role,crypto.randomUUID())));
+   if(store!==destination&&locked)window[store].removeItem(storageKey);
    location.reload();
   }catch(err){
    if(token)void logout(token);
@@ -82,11 +160,12 @@ const team=(()=>{
   get('localHint').textContent='Team · '+session.role;
   document.querySelector('#rail .local').innerHTML='<span>Team tickets</span><p>Shared with approved members. Refund reviews stay on this device.</p>';
   get('logout').onclick=()=>{
-   clear();
+   session=current();
+   window[store].removeItem(storageKey);
    void fetch(teamUrl+'/auth/v1/logout?scope=local',{method:'POST',headers:headers(session.token),keepalive:true}).catch(()=>{});
-   end();
+   location.replace(location.pathname);
   };
-  expiryTimer=setTimeout(end,Math.max(0,session.until-Date.now()));
+  window.addEventListener('online',()=>{if(!document.hidden)load();});
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
  }
  // Broadcast only a refresh hint. Never send ticket data, IDs or credentials
@@ -101,7 +180,7 @@ const team=(()=>{
   let heartbeat,retry,queued,backoff=3000,pong=0,lastRead=0;
   const state=text=>{get('syncState').textContent=text;};
   function connect(){
-   if(document.hidden||Date.now()>=session.until)return;
+   if(document.hidden)return;
    const url=teamUrl.replace('https:','wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(publishable)+'&vsn=1.0.0';
    const ws=socket=new WebSocket(url);
    ws.onopen=()=>{
@@ -147,22 +226,22 @@ const team=(()=>{
   if('WebSocket' in window)connect();
  }
  return {
-  active,
+  active,locked,
   scope:active?'team.'+(session.uid||'session'):'local',
   watch,
   announce(){if(joined)push('broadcast',{type:'broadcast',event:'refresh',payload:{}});},
   get role(){return session?.role;},
   async list(){
    try{
-    const data=await read(session.token);
-    if(data.role!==session.role){end();return [];}
+    const data=await authorized(read);
+    if(data.role!==session.role){expire(session.token);throw Error("Membership changed");}
     return data.rows;
    }catch(e){
-    if([401,403].includes(e.status))end();
+    if(e.status===403)expire(session.token);
     throw e;
    }
   },
-  save:(id,expected,fields,work_note)=>request('/rest/v1/rpc/aegis_save',session.token,
-    {ticket_id:id,expected,fields,work_note})
+  save:(id,expected,fields,work_note)=>authorized(token=>request('/rest/v1/rpc/aegis_save',token,
+    {ticket_id:id,expected,fields,work_note}))
  };
 })();
