@@ -187,12 +187,17 @@ const assistant=(()=>{
    if(contextId===id)label.textContent='Conversation unavailable. Reopen the assistant to retry before checking eligibility.';
   }
  }
+ function topicForDraft(t){
+  return classify(t.subject)==='Duplicate charge'&&tickets.some(x=>x.id!==t.id&&x.order.toLowerCase()===t.order.toLowerCase());
+ }
  function draft(){
   if(!selected)return;
   version++;
   const lang=get('draftLang').selectedIndex;
   const base=decision?decision[lang+2]:reply[withdrawn?'Withdrawal':active(selected)?classify(selected.subject):'Closed'][lang];
-  get('draft').value=base;
+  const duplicate=topicForDraft(selected);
+  get('draft').value=!decision&&!withdrawn&&lang===0&&active(selected)&&duplicate?
+   'Thanks for flagging this. We’ll check the payment records and related requests for this order before taking any action. Please don’t share card details or one-time codes.':base;
   get('copyReply').textContent='Copy reply';
   get('rewrite').hidden=withdrawn||waiting||!modelReady||lang!==0||!!decision||classify(selected.subject)==='Withdrawal';
   get('draftInfo').textContent='Editable template · Check details before sharing.'+(modelReady?'':' Browser AI unavailable.');
@@ -204,12 +209,16 @@ const assistant=(()=>{
   get('backResults').hidden=get('editor').open;
   get('editCase').hidden=get('editor').open;
   const topic=classify(t.subject);
-  const duplicates=tickets.filter(x=>x.id!==t.id&&x.order===t.order);
+  const duplicates=tickets.filter(x=>x.id!==t.id&&x.order.toLowerCase()===t.order.toLowerCase());
+  const flags=[topic==='Withdrawal'?'Possible withdrawal':null,duplicates.length?'Overlapping requests':null,
+   topic==='Duplicate charge'?'Reconcile captures':null,!t.amount&&topic==='Refund'?'Missing amount':null,
+   late(t)?'SLA breached':null].filter(Boolean);
   const recent=[...t.events].reverse().find(e=>e.note);
   const lines=[
    owner(t)+' · '+t.stage+' · '+t.priority+' priority',
    'Order '+t.order+(t.amount?' · Requested '+money(+t.amount):' · Amount unknown'),
    countdown(t)+' · Due '+fmt(t.due),
+   ...(flags.length?['Review flags · '+flags.join(' · ')]:[]),
    t.events.length+' updates · Latest '+fmt(t.updated)
   ];
   const action=topic==='Withdrawal'?advice.Withdrawal:!active(t)?'Confirm the recorded resolution before reopening. A closed ticket does not prove a refund was paid.':advice[topic];
@@ -322,5 +331,5 @@ const assistant=(()=>{
    warn('Ticket changed or became unavailable. Reopen the assistant for the latest details.');
   }
  }
- return {init,open,refresh};
+ return {init,open,refresh,classify};
 })();

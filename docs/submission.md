@@ -1,0 +1,5 @@
+# AEGIS | Multilingual refund decisions
+
+A customer wants to keep one order and refund another. Can a support team tell which is which before processing a payment? AEGIS brings English, Hindi and Hinglish order selection into a ticket workspace with duplicate checks, deadline alerts and supervisor review. Adding 234 synthetic contrasts improved a local classifier from 360 to 440 correct selections on 480 synthetic examples. The test reuses 12 phrases, so this is a diagnostic result. A separate Shopify development-store workflow completed a ₹100 test refund and recorded the receipt. The judge demo uses fictional tickets and requires no account.
+
+[Interactive demo](https://aegis-adaptive-intelligence.vercel.app/?demo=1) · [Source and evidence](https://github.com/AIstar007/AEGIS-Adaptive-Intelligence) · [Pitch](https://github.com/AIstar007/AEGIS-Adaptive-Intelligence/blob/main/docs/AEGIS-pitch.pdf) · [Video](https://raw.githubusercontent.com/AIstar007/AEGIS-Adaptive-Intelligence/main/docs/AEGIS-demo.mp4)

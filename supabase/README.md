@@ -64,3 +64,9 @@ In Refund review, enter the test order number, choose **Open test refund**, and 
 If confirmation is delayed, refresh the dialog. AEGIS matches the refund note, parent transaction, test flag, amount and success status. An unresolved submission stays locked for manual reconciliation. Check Shopify before taking any further action. Do not resubmit an uncertain refund.
 
 Tests use Node 24 (tests/sandbox.mjs), PGlite (tests/sandbox_db.mjs) and Playwright (python tests/shopify_ui.py SITE_URL). They do not submit Shopify refunds.
+
+### Development order updates
+
+Apply shopify_updates.sql once. Deploy shopify-events and shopify-order with gateway JWT verification disabled for these two endpoints only. The receiver authenticates raw request bytes using Shopify HMAC-SHA256. The order function requires Supabase Auth and active team membership. Both use the existing server-side secrets.
+
+In Refund review, a signed-in supervisor can select **Check Shopify → Enable development order updates**. Confirm to register ORDERS_UPDATED with the fixed project callback and only the id and updated_at fields. The receiver stores a random revision, discards the body and never initiates a payment. An open order view compares revisions every 15 seconds while visible. Changes trigger a fresh lookup and invalidate the last assessment. Manual amounts still need confirmation. Use Refresh if delivery is delayed. To verify activation, update a test order and check the signal and the payment display. The deployed receiver has been tested with simulated signatures. Live merchant registration and delivery remain separate steps.

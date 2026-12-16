@@ -22,7 +22,7 @@ options(field('priority'),priorities);
 options($('status'),['Active','Overdue','Due soon','On track',...stages],'All statuses');
 options($('priority'),priorities,'All priorities');
 let boardView=false, tickets=[],page='dashboard',editing=null,db;
-const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('aegis-queue'):null;
+const channel=typeof BroadcastChannel==='function'?new BroadcastChannel(judging?'aegis-demo':'aegis-queue'):null;
 function warn(message){$('alert').hidden=false;$('alert').textContent=message;}
 let requestVersion=0, synced=false;
 function load(){
@@ -46,7 +46,7 @@ function load(){
   return;
  }
  const q=db.transaction('tickets').objectStore('tickets').getAll();
- q.onsuccess=()=>{tickets=q.result;render()};
+ q.onsuccess=()=>{tickets=q.result;$('showCase').disabled=false;render()};
  q.onerror=()=>warn('Could not read local tickets.');
 }
 if(team.active){
@@ -54,8 +54,8 @@ if(team.active){
  load();
  setInterval(()=>{if(!document.hidden)load();},30000);
 }else if(!team.locked)try {
- const req=indexedDB.open('aegis-operations',1);
- req.onupgradeneeded=()=>req.result.createObjectStore('tickets',{keyPath:'id',autoIncrement:true});
+ const req=indexedDB.open(judging?'aegis-judge':'aegis-operations',1);
+ req.onupgradeneeded=()=>{const store=req.result.createObjectStore('tickets',{keyPath:'id',autoIncrement:true});if(judging)seedQueue(store);};
  req.onsuccess=()=>{db=req.result;load();if(channel)channel.onmessage=load;};
  req.onerror=()=>warn('Local ticket storage unavailable. Enable site storage.');
 } catch { warn('Local ticket storage unavailable. Enable site storage.'); }
@@ -87,7 +87,31 @@ function edit(t=null,params=new URLSearchParams()){
   field('amount').value=params.get('amount')||'';
   if(params.has('outcome'))field('subject').value='Refund review · '+params.get('outcome').slice(0,60);
  }
- $('reviewLink').hidden=!t;
+ $('reviewLink').hidden=!t||judging;
+ const suggest=()=>{
+  const panel=$('routing'),topic=assistant.classify(field('subject').value);
+  panel.hidden=locked||!!field('owner').value||!field('subject').value.trim()||field('stage').value==='Resolved';
+  if(panel.hidden)return;
+  const loads=new Map();
+  for(const item of tickets){
+   if(!item.owner||item.id===t?.id)continue;
+   const stats=loads.get(item.owner)||{count:0,experience:0};
+   if(active(item))stats.count++;
+   if(item.stage==='Resolved'&&assistant.classify(item.subject)===topic)stats.experience++;
+   loads.set(item.owner,stats);
+  }
+  const score=stats=>stats.count-Math.min(2,stats.experience);
+  const best=[...loads].sort((a,b)=>score(a[1])-score(b[1])||a[1].count-b[1].count||a[0].localeCompare(b[0]))[0];
+  if(!best){panel.hidden=true;return;}
+  const [alias,stats]=best;
+  panel.textContent=topic+' · '+stats.count+' active · '+stats.experience+' similar resolved';
+  const use=document.createElement('button');
+  use.type='button';use.textContent='Assign to '+alias;
+  use.onclick=()=>{field('owner').value=alias;panel.hidden=true;};
+  panel.append(document.createElement('br'),use);
+ };
+ field('owner').oninput=field('stage').onchange=field('subject').onchange=suggest;
+ suggest();
  if(t)$('reviewLink').href='/review.html#'+new URLSearchParams({order:t.order,amount:t.amount});
  timeline(t);
  $('deadline').innerHTML=t?slaTag(t):'';
@@ -418,7 +442,7 @@ function senderLabel(t){
 function route(){
  const hash=location.hash.slice(1);
  if(hash==='assistant'){
-  history.replaceState(null,'',location.pathname+(boardView?'#board':page==='dashboard'?'':'#'+page));
+  history.replaceState(null,'',location.pathname+location.search+(boardView?'#board':page==='dashboard'?'':'#'+page));
   if(!document.querySelector('dialog[open]'))assistant.open();
  }
  if(hash==='assistant'&&$('date').textContent)return;
@@ -441,7 +465,7 @@ function route(){
  }
 }
 if(!team.locked){
-setupBoard();
+setupBoard();initTour();initExperiment();
 assistant.init();
 window.onhashchange=route;
 route();

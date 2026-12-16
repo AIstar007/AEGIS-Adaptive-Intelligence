@@ -1,21 +1,46 @@
-<div align="center">
+# AEGIS · Multilingual refund decisions
 
-# 🛡️ AEGIS · Multilingual Refund Decisions
+A customer writes “Keep my older order and refund the newer one.” AEGIS helps an agent identify the order, review potential duplicate requests and apply the merchant’s policy. The browser demo works in English, Hindi and Hinglish.
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Model](https://img.shields.io/badge/Qwen3.5--4B-Q4__K__M-7C3AED?style=for-the-badge)
-![Languages](https://img.shields.io/badge/Languages-EN_·_HI_·_Hinglish-FF9933?style=for-the-badge)
-![Data](https://img.shields.io/badge/Data-Synthetic-gray?style=for-the-badge)
-![Dependencies](https://img.shields.io/badge/Verify-Stdlib_Only-green?style=for-the-badge)
-![Status](https://img.shields.io/badge/Hosted_Training-Pending-yellow?style=for-the-badge)
+**[Try the judge demo](https://aegis-adaptive-intelligence.vercel.app/?demo=1)** · [Watch the walkthrough](docs/AEGIS-demo.mp4) · [Pitch deck](docs/AEGIS-pitch.pdf) · [Model card](grounding/MODEL.md) · [Deployment](DEPLOY.md)
 
-**Can a small language model change its proposed refund action when one governing fact changes — while still processing eligible requests?**
+![Sample support workspace](docs/workspace.png)
 
-A supervised-training and paired-evaluation experiment across English, Hindi and Hinglish. The research datasets are synthetic. No tool moves money.
+## Try it in 90 seconds
 
-</div>
+1. Choose **Investigate a double charge**. Compare the order references and review the suggested next step. The sample queue has its own IndexedDB database. No login is needed.
+2. Close the assistant and choose **Decision lab**. Switch from **Older** to **Newer**. The selected item changes from a ₹640 mug to ₹1,878 headphones. With a ₹1,000 threshold, the larger amount requires approval.
+3. Clear **Identity verified** and try **Conflicting cues**. The assistant asks for verification or clarification. This experiment cannot issue a payment.
+4. Explore the **Board**, deadline notifications and **Monitoring**. Reset samples to restore the demo queue. Exit the demo to use your own workspace.
 
----
+## Evidence at a glance
+
+| Question | Measured result | Evidence |
+|---|---|---|
+| Can a local model select the intended order? | 360 → 440 correct out of 480 after fitting on 234 additional contrasts. Both sides correct in 200 of 240 pairs. | [Training](grounding/adapt.py) and [results](grounding/selector-results.json) |
+| Can an untuned language model safely propose a complete refund action? | Qwen3.5-4B matched 19 of 30 frozen outputs and proposed refunds on 2 of 20 blocked cases. | [Frozen evaluation](frozen/README.md) |
+| Does the application connect to Shopify? | A supervisor approved a ₹100 refund on a ₹1,878 development payment. The journal recorded completion and a Shopify receipt. | [Sandbox design](supabase/README.md#shopify-sandbox-refunds) |
+
+The first two experiments use different models, tasks and scoring. The selector test repeats 12 wording templates that were visible during development. No independent field accuracy or hosted fine-tuning result is claimed. The model does not authorize a refund.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Browser[Browser workspace] --> Selector[Local order selector]
+  Selector --> Review[Human policy review]
+  Browser --> Auth[Supabase Auth]
+  Auth --> DB[(Postgres with RLS)]
+  Browser --> Lab[Render research API]
+  Lab --> Baseline[Frozen evaluation]
+  Auth --> Edge[Authenticated order function]
+  Edge --> Journal[(Refund journal)]
+  Edge --> Dev[Shopify development store]
+  Dev -. Signed change signal .-> Hook[Webhook receiver]
+  Hook --> DB
+```
+
+For a local demo, install Python 3.12 dependencies with `python -m pip install -r requirements.txt`, run `python -m uvicorn app:app --port 9192`, then visit [the sample queue](http://localhost:9192/?demo=1). Use fictional data. The static hosted build uses a same-origin proxy to the research API. Configure your own Supabase project before enabling shared access on a fork.
 
 ## Ticket dashboard
 

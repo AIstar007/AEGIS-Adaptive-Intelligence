@@ -278,12 +278,14 @@ if(team.active&&team.role!=='viewer'){
   const button=el('checkShop'),status=el('shopStatus');
   button.disabled=true;
   status.textContent='Checking Shopify order access…';
+  el('subscribeShop').hidden=true;
   try{
    const data=await team.checkShop();
+   el('subscribeShop').hidden=!(data.status==='connected'&&data.dev&&team.role==='supervisor');
    if(data.status==='connected'){
     status.textContent=(data.dev?'Development store connected. ':'Store connected. ')+
      (!data.hasOrders?'No accessible orders yet. Order access is unconfirmed.':
-       data.sample?'Enter '+data.sample+' below for a read-only preview.':'Order access confirmed.');
+       data.sample?'Enter '+data.sample+' below to inspect the test payment.':'Order access confirmed.');
    }else status.textContent=({
     disconnected:'Check the store domain, client ID and client secret in Supabase.',
     ...shopAccessMessages
@@ -292,4 +294,36 @@ if(team.active&&team.role!=='viewer'){
    status.textContent=e.status===403?'Agent or supervisor access required.':'Connection unconfirmed. Check sign-in and retry.';
   }finally{button.disabled=false;}
  };
+}
+
+if(team.active&&team.role!=='viewer'){
+ el('subscribeShop').onclick=async()=>{
+  if(!confirm('Subscribe this development store to order updates? Shopify will send order IDs and update times to AEGIS. Only a refresh signal is stored.'))return;
+  el('subscribeShop').disabled=true;
+  try{
+   const data=await team.subscribeShop();
+   el('shopStatus').textContent=data.status==='subscribed'?'Order update subscription confirmed.':'Subscription not confirmed. Use Refresh for current data.';
+  }catch{el('shopStatus').textContent='Could not verify subscription. Retry or use Refresh.';}
+  finally{el('subscribeShop').disabled=false;}
+ };
+ let previous,checking=false;
+ async function signal(){
+  if(document.hidden||checking||el('shopLookup').hidden)return;
+  checking=true;
+  try{
+   const [row]=await team.shopSignal();
+   const ref=el('order').value;
+   if(row&&row.revision!==previous&&!el('shopLookup').hidden&&validOrder(ref)){
+    if(previous){
+     invalidate();
+     el('shopStatus').textContent='Shopify activity detected. Recheck payment totals before using manual values.';
+     shop.find(ref);
+    }
+    previous=row.revision;
+   }
+  }catch{el('shopStatus').textContent='Automatic updates unavailable. Refresh the order to check totals.';}
+  finally{checking=false;}
+ }
+ setInterval(signal,15000);
+ document.addEventListener('visibilitychange',signal);
 }

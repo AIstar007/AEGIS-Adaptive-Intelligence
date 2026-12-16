@@ -17,6 +17,10 @@
 <link rel="stylesheet" href="/conversation.css">
 <script defer src="/backend.js"></script>
 <script defer src="/conversation.js"></script>
+<link rel="stylesheet" href="/tour.css">
+<script defer src="/selector.js"></script>
+<script defer src="/rank.js"></script>
+<script defer src="/tour.js"></script>
 <script defer src="/team.js"></script>
 <link rel="stylesheet" href="/insights.css">
 <script defer src="/store.js"></script>
@@ -38,8 +42,26 @@
 <div class="heading panorama"><div class="bannerText"><div class="eyebrow" id="date"></div><h1 id="title">Operations overview</h1><p id="summary"></p></div><div class="bannerButtons">
 <button id="create" class="primary" data-icon="plus">New ticket</button><a href="/review.html" data-icon="shield">Review refund</a></div></div>
 <p role="alert" id="alert" hidden></p>
+<section id="tour" hidden>
+<div><b>Judge demo</b><span>Isolated sample tickets</span></div>
+<button id="showCase" disabled>Investigate a double charge</button>
+<button id="resetDemo">Reset samples</button><a href="/">Exit demo</a>
+</section>
+<dialog id="experiment" aria-labelledby="experimentTitle">
+<div class="row"><b class="modelLabel">ON-DEVICE MODEL · SYNTHETIC DATA</b><button id="closeExperiment" aria-label="Close experiment">✕</button></div>
+<h2 id="experimentTitle">Which order did they mean?</h2>
+<p>Change one word or one policy condition. The model selects an order. The policy determines the next step.</p>
+<label>Customer message<input id="requestText" maxlength="180" value="Refund my older order."></label>
+<div class="examples"><button data-utterance="Refund my older order.">Older</button><button data-utterance="Refund my newer order.">Newer</button><button data-utterance="पहले वाले ऑर्डर का पैसा वापस चाहिए।">हिन्दी</button><button data-utterance="Mera naya order refund karo.">Hinglish</button><button data-utterance="Keep the newer order and refund the older one.">Conflicting cues</button></div>
+<div id="modelHint"></div>
+<div class="orderOptions"><div id="oldOrder">08 Mar · Older<strong>₹640</strong>Travel mug</div><div id="newOrder">23 Mar · Newer<strong>₹1,878</strong>Headphones</div></div>
+<div class="row"><label>Approval limit<select id="sampleLimit"><option value="500">₹500</option><option selected value="1000">₹1,000</option><option value="2000">₹2,000</option></select></label>
+<label><input type="checkbox" id="sampleVerified" checked> Identity verified</label></div>
+<section aria-live="polite"><b id="modelAction"></b><p id="modelDetail"></p></section>
+<details><summary>How reliable is the model?</summary><p>Character n-grams and logistic regression trained on 12 original messages and 234 synthetic contrasts. Correct selections rose from 360 to 440 of 480. Both requests were correct in 200 of 240 pairs, up from 120. This diagnostic reuses 12 test phrases known during design. It does not measure real customer performance.</p><p>Positive scores favor newer orders. Negative scores favor older ones. The demo asks for clarification when time cues are missing, below an absolute margin of 0.4 or on selected conflict cues. These extra checks are outside the benchmark. No payment is issued.</p></details>
+</dialog>
 <section id="dashboard">
-<div id="switcher"><button id="workTab" data-icon="grid">Workspace</button><button id="dataTab" data-icon="pulse">Analytics</button><button id="localHint" data-icon="disk">Local storage</button></div>
+<div id="switcher"><button id="workTab" data-icon="grid">Workspace</button><button id="dataTab" data-icon="pulse">Analytics</button><button id="trySelector">Decision lab</button><a id="tryDemo" href="/?demo=1" hidden>Try sample queue</a><button id="localHint" data-icon="disk">Local storage</button></div>
 <div id="workbench">
 <div class="launch">
 <a href="/review.html#import">
@@ -194,7 +216,7 @@
 <label>Owner<input name="owner" maxlength="40" placeholder="Unassigned"></label>
 <label>Due by<input name="due" type="datetime-local" required></label>
 </div>
-<button type="button" id="customerChat" hidden>Customer messages ↗</button>
+<div id="routing" hidden></div><button type="button" id="customerChat" hidden>Customer messages ↗</button>
 <button type="button" id="analyze" data-icon="spark" hidden>Analyze saved ticket</button><div id="deadline"></div><label id="noteLabel">Internal comment<textarea name="note" rows="3" maxlength="1500" placeholder="Add context or describe the resolution"></textarea></label>
 <p role="alert" id="error"></p>
 <div class="row"><a id="reviewLink" hidden>Check refund ↗</a><button class="primary" id="save">Create ticket</button></div>

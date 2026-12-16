@@ -68,7 +68,9 @@ export async function lookup(req:Request,env:(key:string)=>string|undefined){
     const members=await res.json();
     if(!id||!members.some((m:{user_id:string,role:string})=>m.user_id===id&&['agent','supervisor'].includes(m.role)))return reply('denied',403);
     const body=await req.json();
-    const check=body.operation==='connection';
+    const subscribe=body.operation==='subscribe';
+    const check=body.operation==='connection'||subscribe;
+    if(subscribe&&!members.some((m:{user_id:string,role:string})=>m.user_id===id&&m.role==='supervisor'))return reply('denied',403);
     const ref=body.reference;
     if(!check&&(typeof ref!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.\/-]{0,63}$/.test(ref)||/^TEST-/i.test(ref)))return reply('invalid');
     const domain=env('SHOPIFY_STORE_DOMAIN')?.toLowerCase();
@@ -96,6 +98,24 @@ export async function lookup(req:Request,env:(key:string)=>string|undefined){
     if(check){
       const dev=data?.shop?.plan?.partnerDevelopment;
       if(errors?.length||typeof dev!=='boolean'||!Array.isArray(data?.orders?.nodes))return reply('unavailable',503);
+      if(subscribe){
+        if(!dev||!env('SHOPIFY_CLIENT_SECRET'))return reply('blocked');
+        const uri=base+'/functions/v1/shopify-events';
+        const graph=async(query:string,variables={})=>{
+          const res=await fetch(url,{method:'POST',headers,redirect:'error',signal:AbortSignal.timeout(4500),
+            body:JSON.stringify({query,variables})});
+          const json=await res.json();
+          if(!res.ok||json.errors?.length)throw Error('Subscription unavailable');
+          return json.data;
+        };
+        const existing=await graph('{webhookSubscriptions(first:100,topics:[ORDERS_UPDATED]){nodes{uri}}}');
+        if(existing.webhookSubscriptions.nodes.some((n:{uri:string})=>n.uri===uri))return reply('subscribed');
+        const created=await graph(`mutation Watch($input:WebhookSubscriptionInput!){
+          webhookSubscriptionCreate(topic:ORDERS_UPDATED,webhookSubscription:$input){
+            webhookSubscription{id} userErrors{field}
+          }}`,{input:{uri,format:'JSON',includeFields:['id','updated_at']}});
+        return reply(created.webhookSubscriptionCreate?.webhookSubscription?.id?'subscribed':'blocked');
+      }
       const name=data.orders.nodes[0]?.name;
       const sample=dev&&typeof name==='string'?name.replace(/^#/,''):'';
       return reply('connected',200,{dev,hasOrders:!!name,

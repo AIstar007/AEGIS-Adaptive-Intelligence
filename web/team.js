@@ -1,5 +1,6 @@
 'use strict';
 const team=(()=>{
+ if(typeof judging!=='undefined'&&judging)return {active:false,locked:false,scope:"judge"};
  const get=id=>document.getElementById(id);
  const storageKey='aegis.team.'+new URL(teamUrl).hostname;
  const dialog=get('account');
@@ -124,6 +125,8 @@ const team=(()=>{
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
   return {active,locked,role:session?.role,tools,lookup,
    sandbox:(reference,action,params={})=>authorized(token=>request('/functions/v1/shopify-order',token,{operation:'sandbox',reference,action,...params})),
+   shopSignal:()=>authorized(token=>request('/rest/v1/aegis_shop_signal?select=revision',token)),
+   subscribeShop:()=>authorized(token=>request('/functions/v1/shopify-order',token,{operation:'subscribe'})),
    checkShop:()=>authorized(token=>request('/functions/v1/shopify-order',token,{operation:'connection'})),
    payments:(op,p={})=>authorized(token=>request('/rest/v1/rpc/aegis_test_payments',token,{op,p}))};
  }

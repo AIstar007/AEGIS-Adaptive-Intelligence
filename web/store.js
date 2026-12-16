@@ -7,7 +7,7 @@ const shopAccessMessages={
  authorization:'Shopify authorization failed. Verify the domain, app installation and credentials.',
  configuration:'Check the .myshopify.com domain and app access.'
 };
-// Order references are the only business data sent to the store lookup.
+// Lookup sends only the order reference. Test refunds have a separate action.
 function storeLookup(panel,apply){
  const allowed=team.active&&team.role!=='viewer';
  let version=0,timer,expire;
