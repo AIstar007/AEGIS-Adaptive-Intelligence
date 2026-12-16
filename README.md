@@ -2,7 +2,7 @@
 
 A customer writes “Keep my older order and refund the newer one.” AEGIS helps an agent identify the order, review potential duplicate requests and apply the merchant’s policy. The browser demo works in English, Hindi and Hinglish.
 
-**[Try the judge demo](https://aegis-adaptive-intelligence.vercel.app/?demo=1)** · [Watch the walkthrough](docs/AEGIS-demo.mp4) · [Pitch deck](docs/AEGIS-pitch.pdf) · [Model card](grounding/MODEL.md) · [Deployment](DEPLOY.md)
+**[Try the judge demo](https://aegis-adaptive-intelligence.vercel.app/?demo=1)** · [Watch the walkthrough](docs/AEGIS-demo.mp4) · [Pitch PDF](docs/AEGIS-pitch.pdf) · [PowerPoint](docs/AEGIS-pitch.pptx) · [Submission](docs/submission.md) · [Model card](grounding/MODEL.md) · [Deployment](DEPLOY.md)
 
 ![Sample support workspace](docs/workspace.png)
 
