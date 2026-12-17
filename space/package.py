@@ -11,7 +11,7 @@ for name in ('README.md','Dockerfile','serve.py'):
 for name in ('app.py','guard.py','bench.py','requirements.txt','frozen/convert_aegis.py',
              'frozen/metrics.py','frozen/inputs.jsonl','frozen/gold.jsonl','frozen/base-predictions.jsonl',
              'web/style.css','web/main.js','web/comparison.json','web/favicon.svg','web/appearance.css',
-             'web/appearance.js','web/lookout.svg','web/ridge.svg','web/workspace.css'):
+             'web/lookout.svg','web/ridge.svg','web/workspace.css'):
     (dest/name).parent.mkdir(exist_ok=True)
     shutil.copy(root/name, dest/name)
 app = dest/'app.py'
@@ -21,5 +21,7 @@ app.write_text(app.read_text().replace('from training_api import router as train
 page = (root/'web/lab.html').read_text()
 page = page.replace('<script defer src="/shell.js"></script>', '').replace('<link rel="stylesheet" href="/shell.css">','')
 page = page.replace('class="subpage"', '')
+page = page.replace('<script src="/appearance.js"></script>', '')
+page = page.replace("</head>", """<style>.intro.panorama{padding:24px;margin:20px 0;border-radius:16px;background:#103b39}.intro.panorama h1,.intro.panorama p{color:#fff}.bar{gap:16px}.bar nav{gap:12px}</style></head>""")
 (dest/'web/index.html').write_text(page)
 shutil.make_archive(str(dest), 'zip', root_dir=dest)
