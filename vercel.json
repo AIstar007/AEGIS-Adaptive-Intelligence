@@ -1,5 +1,23 @@
 {
   "buildCommand": "node build.mjs",
   "outputDirectory": "web",
-  "framework": null
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/api/health",
+      "destination": "https://aegis-refund-api.onrender.com/api/health"
+    },
+    {
+      "source": "/api/benchmark",
+      "destination": "https://aegis-refund-api.onrender.com/api/benchmark"
+    },
+    {
+      "source": "/api/simulate",
+      "destination": "https://aegis-refund-api.onrender.com/api/simulate"
+    },
+    {
+      "source": "/api/infer",
+      "destination": "https://aegis-refund-api.onrender.com/api/infer"
+    }
+  ]
 }

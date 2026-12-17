@@ -12,6 +12,8 @@ Open http://127.0.0.1:9021 for the dashboard, /review.html for the review desk a
 
 ## Hosting
 
+The production build uses same-origin rewrites for the four public lab routes by default. Set API_ORIGIN to override the browser destination for a separate deployment.
+
 1. [Create the Render service](https://render.com/deploy?repo=https://github.com/AIstar007/AEGIS-Adaptive-Intelligence) from the main branch with the included render.yaml. Choose the free plan. Confirm that /api/health returns status ok. The service also serves a standalone demo at its root.
 2. [Import into Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAIstar007%2FAEGIS-Adaptive-Intelligence&env=API_ORIGIN) or import the existing GitHub repository directly. Keep the root directory at repository level. Set API_ORIGIN to the Render HTTPS origin. The included build writes this public origin into web/config.js. Only web/ goes into the static deployment.
 3. Set WEB_ORIGIN on Render to the exact production Vercel origin without a trailing slash. Redeploy the API. Verify the Evaluation tab shows 19/30 exact responses. A sleeping Render instance may take time to wake.
