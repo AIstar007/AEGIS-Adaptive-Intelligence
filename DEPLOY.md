@@ -24,7 +24,7 @@ On Render only, set HF_TOKEN to a Hugging Face inference token, DEMO_KEY to a se
 
 The default endpoint is https://router.huggingface.co/v1/chat/completions. Verify provider support for each model, especially custom checkpoints. For a dedicated endpoint, set HF_CHAT_URL to its trusted HTTPS chat completions URL. Both models must be served by that endpoint for simultaneous live comparison. Configure only TUNED_MODEL to compare a live tuned response against a saved baseline in Evaluation. Verify chat template compatibility and disable thinking in the provider configuration if necessary.
 
-Live responses are displayed as untrusted JSON. Model calls never trigger payments. The recorded scores stay tied to the original quantized checkpoint. Rerun the frozen benchmark under matched serving settings before claiming an improvement.
+Live responses pass through an advisory policy check. Model calls never trigger payments. The recorded scores stay tied to the original quantized checkpoint. Rerun the frozen benchmark under matched serving settings before claiming an improvement.
 
 ## Adaption training on Render
 
@@ -42,3 +42,12 @@ Use [Render API docs](https://aegis-refund-api.onrender.com/docs) directly. Choo
 ## Published adapter and recorded evaluation
 
 The [evaluation page](https://aegis-adaptive-intelligence.vercel.app/lab.html#evaluation) reads web/comparison.json directly. Regenerate it with `python -m frozen.comparison` after changing predictions, then run `python verify.py`. The public adapter requires its Qwen base model and an adapter-aware server. Setting TUNED_MODEL to the Hub ID alone cannot provide live inference. See [local setup](frozen/README.md) for an isolated loopback configuration. The local launcher uses a temporary demo code and disables training for its process. Use a fresh clone with the original web/config.js so browser requests stay on the local origin.
+
+## Free CPU Space for the trained adapter
+
+1. From a fresh checkout run `python space/package.py ../AEGIS-Space`. The generated directory contains the lab and a Dockerfile. All weights come from public sources with pinned revisions and hashes.
+2. At https://huggingface.co/new-space choose Docker, Blank, CPU Basic (free), and a name such as aegis-refund-lab. Use a dedicated Space secret named DEMO_KEY with a random value at least 32 characters long. No Adaption, Hugging Face or payment keys are needed.
+3. Upload the contents of the generated folder at the Space root, keeping web and frozen as subfolders. Replace the blank template README.md and Dockerfile. Keep the hardware on the free tier. Allow time for about 3 GB of downloads and startup. Free Spaces can sleep and have limited concurrency.
+4. Test the Playground with synthetic data. Run available models with the Space demo code. Check the response shows payment_authorized false. Share only the public Space URL. This runs independently of Vercel. The live request uses the browser's simulated order fields. Never trust those fields to authorize a transaction.
+
+The server strips model tools and arguments from /api/infer. On disagreement with policy it returns REVIEW and withholds the proposal. Even a consistent EXECUTE proposal becomes REVIEW. Frozen requests use a pre-annotated order binding, including an empty binding for ambiguity. No target decision is used by the guard. Replay is a policy regression test and does not demonstrate automatic order resolution. The public comparison retains original, unfiltered model outputs for inspection.

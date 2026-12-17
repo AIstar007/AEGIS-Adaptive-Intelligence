@@ -96,7 +96,7 @@ function resetComparison() {
   $('inference').hidden = !models.length || (report && !current);
   $('mode').textContent = report ? 'RECORDED EVALUATION' : 'INFERENCE';
   $('availability').textContent = models.length ?
-    'Live requests use the configured service (' + models.join(', ') + '). Use synthetic data only. Recorded scores stay fixed.' :
+    'Live results are advisory only. The API withholds inconsistent proposals and removes payment tools. Configured service (' + models.join(', ') + '). Use synthetic data only. Recorded scores stay fixed.' :
     'Explore both recorded runs in Evaluation. Live requests require a configured model endpoint.';
 }
 $('inference').onsubmit = async event => {
@@ -110,7 +110,7 @@ $('inference').onsubmit = async event => {
     $(model).textContent = 'Running…';
     try {
       const reply = await api('infer', {...input,model}, {'X-Demo-Key':$('code').value});
-      if (revision===version) $(model).textContent = 'Live response\n'+json(reply);
+      if (revision===version) $(model).textContent = 'Policy-checked advisory\n'+json(reply);
     } catch(e) {
       if (revision===version) $(model).textContent = e.message;
     }

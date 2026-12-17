@@ -29,6 +29,7 @@ class DemoTests(unittest.TestCase):
             self.assertEqual(self.client.post("/api/infer", json=payload).status_code, 403)
             post.assert_not_called()
             response = self.client.post("/api/infer", json=payload, headers={"X-Demo-Key":"demo"})
-            self.assertEqual(response.json(), {"decision": "VERIFY"})
+            self.assertEqual(response.json()["check"], "proposal withheld")
+            self.assertIsNone(response.json()["tool"])
             body = post.call_args.kwargs["json"]
             self.assertEqual(body["messages"][0]["content"], app.inputs["case-01"]["prompt"])

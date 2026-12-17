@@ -321,3 +321,9 @@ Agents and supervisors can look up an order automatically from an assistant tick
 ### Shopify development refunds
 
 On Refund review, open a development order and select **Open test refund**. AEGIS supports partial test refunds on a single INR Bogus Gateway payment. Requests, supervisor decisions and Shopify confirmation are recorded separately from manual reviews. See [sandbox setup](supabase/README.md#shopify-sandbox-refunds).
+
+### Publishing and safety
+
+[Kaggle model documentation](docs/Kaggle.md) · [Free CPU Space setup](DEPLOY.md#free-cpu-space-for-the-trained-adapter) · [Guard tests](test_guard.py)
+
+The live lab returns advisory results only. A deterministic policy check withheld all five unsafe proposals and one missed refund in a replay of the 30 recorded examples. The replay uses known synthetic order bindings. It leaves raw benchmark scores unchanged. Never use a model response or browser-provided order record as authorization to move funds.

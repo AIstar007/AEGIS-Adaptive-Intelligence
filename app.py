@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
 
 from bench import label, decision_object
+from guard import fixture_context, review
 from frozen.metrics import read, grade
 from training_api import router as training_router
 
@@ -64,9 +65,13 @@ def simulate(scenario: Scenario):
     return decision_object(action, "RF-004", "ORD-2048", scenario.amount)
 
 
-def live_prompt(scenario):
-    record = dict(order="ORD-2048", amount_inr=scenario.amount, verified=scenario.verified,
+def scenario_record(scenario):
+    return dict(order="ORD-2048", amount_inr=scenario.amount, verified=scenario.verified,
                   supervisor_approved=scenario.approved)
+
+
+def live_prompt(scenario):
+    record = scenario_record(scenario)
     return (inputs["case-01"]["prompt"].split("\nPolicy ")[0] +
             f"\nPolicy RF-004, limit INR {scenario.limit}.\nOrders: {json.dumps([record])}"
             f"\nCustomer: {scenario.message}")
@@ -81,8 +86,10 @@ async def infer(req: Inference, response: Response, x_demo_key: str = Header(def
         raise HTTPException(403, "Check your demo access code.")
     if req.case_id in inputs and req.scenario is None:
         prompt = inputs[req.case_id]["prompt"]
+        context = fixture_context(prompt, gold[req.case_id]["selected"])
     elif req.scenario and req.case_id is None:
         prompt = live_prompt(req.scenario)
+        context = "RF-004", req.scenario.limit, scenario_record(req.scenario)
     else:
         raise HTTPException(422, "Choose one scenario or benchmark case.")
     body = dict(model=models[req.model], messages=[dict(role="user", content=prompt)],
@@ -95,7 +102,7 @@ async def infer(req: Inference, response: Response, x_demo_key: str = Header(def
             result = json.loads(raw)
             if not isinstance(result, dict):
                 raise ValueError()
-            return result
+            return review(result, *context)
     except (ValueError, KeyError, IndexError, TypeError, httpx.HTTPError):
         raise HTTPException(502, "Inference failed or returned invalid JSON. Check model availability.")
 
