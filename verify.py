@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from frozen.metrics import grade, read
+from frozen.comparison import DEST, comparison
 
 root = Path(__file__).resolve().parent / "frozen"
 
@@ -48,6 +49,11 @@ def verify():
         report = json.loads((root / f"{prefix}results.json").read_text())
         check(grade(gold, predictions) == report, "Recorded scores differ")
     print("Verified 3,600 training rows, 30 frozen cases and 18 validation predictions.")
+
+    check(json.loads(DEST.read_text(encoding="utf8")) == comparison(), "Refresh the lab comparison")
+    print("Verified paired base and adapter predictions against frozen prompts.")
+    check(grade(read(root / "gold.jsonl"), read(root / "tuned-predictions.jsonl")) ==
+          json.loads((root / "tuned-results.json").read_text()), "Adapter scores differ")
 
 
 if __name__ == "__main__":

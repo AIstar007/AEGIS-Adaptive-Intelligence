@@ -1,5 +1,9 @@
 # AEGIS | Multilingual refund decisions
 
+We used Adaption AutoScientist for supervised LoRA fine-tuning of Qwen3.5-4B on a 3,600-example synthetic refund dataset. In our frozen English, Hindi and Hinglish evaluation, the adapter matched 24/30 complete JSON targets versus 19/30 for the base. It proposed refunds on 5/20 blocked requests versus 2/20 for the base and missed 1/10 eligible refunds versus 4/10. These safety checks matter because the support team must verify each proposal before any action. Adaption’s separate 70% win rate measures comparative preference.
+
 A customer wants to keep one order and refund another. Can a support team tell which is which before processing a payment? AEGIS brings English, Hindi and Hinglish order selection into a ticket workspace with duplicate checks, deadline alerts and supervisor review. Adding 234 synthetic contrasts improved a local classifier from 360 to 440 correct selections on 480 synthetic examples. The test reuses 12 phrases, so this is a diagnostic result. A separate Shopify development-store workflow completed a ₹100 test refund and recorded the receipt. The judge demo uses fictional tickets and requires no account.
 
 [Interactive demo](https://aegis-adaptive-intelligence.vercel.app/?demo=1) · [Source and evidence](https://github.com/AIstar007/AEGIS-Adaptive-Intelligence) · [Pitch](https://github.com/AIstar007/AEGIS-Adaptive-Intelligence/blob/main/docs/AEGIS-pitch.pdf) · [Video](https://raw.githubusercontent.com/AIstar007/AEGIS-Adaptive-Intelligence/main/docs/AEGIS-demo.mp4)
+
+[Inspect the recorded cases](https://aegis-adaptive-intelligence.vercel.app/lab.html#evaluation) · [Hugging Face](https://huggingface.co/Alen-Thomas/adaption_aegis_refund_sft_69ab885dbd) · [Kaggle](https://www.kaggle.com/models/alenthomas007/adaption_aegi-dada5398-00fd-4064-857b-b12beafc5a65)

@@ -35,3 +35,8 @@ Use [Render API docs](https://aegis-refund-api.onrender.com/docs) directly. Choo
 3. GET /api/training/datasets/{dataset_id} reports processing and recommended settings for 3,600 rows. Review the actual AutoScientist credit quote in Adaption for instruction training with LoRA and zero augmentation. The API does not enforce a spending cap. For guaranteed review at purchase time, confirm directly in Adaption and skip step 4.
 4. Optional paid API launch after approval only. Set APPROVED_TRAINING_DATASET_ID on Render to the exact reviewed upload ID and redeploy. POST /api/training/datasets/{dataset_id}/train requires the JSON body `{"confirm":"START ONE PAID RUN"}`. Record the run ID and remove the approval variable after launch. Existing runs for that dataset are returned instead of launching another. Check the dashboard after a timeout.
 5. GET /api/training/runs/{run_id} reports status and checkpoint availability. Use the Adaption dashboard to export and review the checkpoint before serving it. Log out of the API docs when done.
+
+
+## Published adapter and recorded evaluation
+
+The [evaluation page](https://aegis-adaptive-intelligence.vercel.app/lab.html#evaluation) reads web/comparison.json directly. Regenerate it with `python -m frozen.comparison` after changing predictions, then run `python verify.py`. The public adapter requires its Qwen base model and an adapter-aware server. Setting TUNED_MODEL to the Hub ID alone cannot provide live inference. See [local setup](frozen/README.md) for an isolated loopback configuration. The local launcher uses a temporary demo code and disables training for its process. Use a fresh clone with the original web/config.js so browser requests stay on the local origin.

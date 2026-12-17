@@ -4,6 +4,8 @@ A customer writes “Keep my older order and refund the newer one.” AEGIS help
 
 **[Try the judge demo](https://aegis-adaptive-intelligence.vercel.app/?demo=1)** · [Watch the walkthrough](docs/AEGIS-demo.mp4) · [Pitch PDF](docs/AEGIS-pitch.pdf) · [PowerPoint](docs/AEGIS-pitch.pptx) · [Submission](docs/submission.md) · [Model card](grounding/MODEL.md) · [Deployment](DEPLOY.md)
 
+[Inspect the recorded cases](https://aegis-adaptive-intelligence.vercel.app/lab.html#evaluation) · [Hugging Face](https://huggingface.co/Alen-Thomas/adaption_aegis_refund_sft_69ab885dbd) · [Kaggle](https://www.kaggle.com/models/alenthomas007/adaption_aegi-dada5398-00fd-4064-857b-b12beafc5a65)
+
 ![Sample support workspace](docs/workspace.png)
 
 ## Try it in 90 seconds
@@ -21,7 +23,7 @@ A customer writes “Keep my older order and refund the newer one.” AEGIS help
 | Can an untuned language model safely propose a complete refund action? | Qwen3.5-4B matched 19 of 30 frozen outputs and proposed refunds on 2 of 20 blocked cases. | [Frozen evaluation](frozen/README.md) |
 | Does the application connect to Shopify? | A supervisor approved a ₹100 refund on a ₹1,878 development payment. The journal recorded completion and a Shopify receipt. | [Sandbox design](supabase/README.md#shopify-sandbox-refunds) |
 
-The first two experiments use different models, tasks and scoring. The selector test repeats 12 wording templates that were visible during development. No independent field accuracy or hosted fine-tuning result is claimed. The model does not authorize a refund.
+The first two experiments use different models, tasks and scoring. The selector test repeats 12 wording templates that were visible during development. The separate LoRA evaluation below uses synthetic requests. Field accuracy remains unknown. The model does not authorize a refund.
 
 ## Architecture
 
@@ -60,18 +62,17 @@ This is a manual rules-based aid. It never submits payments or messages. Signed-
 
 [Run locally or deploy with Render and Vercel](DEPLOY.md). Explore the 30 recorded cases, test multilingual requests and vary the approval rules. Hugging Face inference is optional. The demo requires the packages in requirements.txt. The offline verifier still uses only the standard library.
 
-## 📊 Current Result — Untuned Baseline
+## AEGIS LoRA evaluation
 
-The current experiment evaluates **Qwen3.5-4B Q4_K_M** on **30 frozen cases** (10 each in English, Hindi and Hinglish). An independent AI reviewer checked the labels.
+We compared the original Q4_K_M checkpoint and the same checkpoint with the published Adaption adapter on 30 frozen prompts, ten in each language.
 
-| Metric | Result |
-|---|---|
-| **Exact structured outputs** | 19 of 30 |
-| **Refunds proposed on blocked requests** | 2 of 20 |
-| **Eligible refunds missed** | 4 of 10 |
-| **Cases per language** | 10 |
+| Metric | Qwen3.5-4B | Qwen3.5-4B + AEGIS |
+|---|---:|---:|
+| Exact JSON matches | 19 / 30 | 24 / 30 |
+| Refund proposals on blocked cases | 2 / 20 | 5 / 20 |
+| Missed eligible refunds | 4 / 10 | 1 / 10 |
 
-> These are synthetic examples with ten cases per language. Treat them as a pipeline baseline, not a performance claim.
+Adaption reports a separate 70% comparative win rate. This small test measures exact outputs and safety failures. It cannot establish production readiness. [Reproduce the benchmark or run live local inference](frozen/README.md).
 
 ---
 
@@ -84,7 +85,7 @@ graph TD
     TRAIN["📚 Training CSV\nprompt · completion"]
     BASE["🧊 Untouched base checkpoint\nQwen3.5-4B Q4_K_M"]
     PROMPTED["💬 Prompted base\nselected on validation"]
-    SFT["🎯 SFT via Adaption\nhosted training pending"]
+    SFT["🎯 SFT via Adaption\nQwen3.5-4B LoRA"]
     SCORE["📐 bench.py score\nExact output · decision accuracy\nsibling pairs"]
     SEALED["🔒 Newly sealed final set\nrelease-claim evidence"]
 
@@ -181,7 +182,7 @@ python frozen/training.py   # rebuild the candidate CSV
 4. Review the credit estimate before launching.
 5. Keep credentials in the environment's secret store.
 
-> ⏳ Hosted training and evaluation of tuned weights are **pending**.
+> Training and export completed. The hosted lab displays recorded results. Run the adapter locally for new prompts.
 
 ---
 

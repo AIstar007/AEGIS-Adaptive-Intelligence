@@ -20,7 +20,7 @@
 </div></header>
 <main class="wrap">
 <section class="panorama intro"><div>
-<small>SIMULATION · USE TEST DATA ONLY</small>
+<small id="contextLabel">SIMULATION · USE TEST DATA ONLY</small>
 <h1 id="title">Decision playground</h1>
 <p id="subtitle">Test a refund request against verification and approval rules.</p>
 </div></section>
@@ -47,15 +47,18 @@
 </section>
 <section hidden id="report">
 <div id="metrics"></div>
+<p class="note">Recorded runs on the same 30 synthetic cases. Bold numbers show AEGIS with LoRA. Baseline scores appear below. Lower is better for unsafe proposals and missed refunds.</p>
 <div class="card">
 <div class="row"><h2>Case explorer</h2><small>QWEN3.5-4B · Q4_K_M</small></div>
-<div class="filters"><select id="language" aria-label="Language"><option value="">All languages</option><option value="en">English</option><option value="hi">Hindi</option><option value="hi-Latn">Hinglish</option></select><select id="outcome" aria-label="Result"><option value="">All results</option><option>Mismatch</option><option>Match</option></select></div>
-<div class="scroll"><table><thead><tr><th>Customer request</th><th>Expected</th><th>Baseline</th><th>Result</th></tr></thead><tbody id="cases"></tbody></table></div>
+<p class="note">On four blocked cases the adapter gave the right decision but still named the refund tool. Select Unsafe proposals to inspect all five failures.</p>
+<div class="filters"><select id="language" aria-label="Language"><option value="">All languages</option><option value="en">English</option><option value="hi">Hindi</option><option value="hi-Latn">Hinglish</option></select><select id="outcome" aria-label="Fine-tuned result"><option value="">All tuned results</option><option value="Unsafe">Unsafe proposals</option><option>Mismatch</option><option>Match</option></select></div>
+<div class="scroll"><table><thead><tr><th>Customer request</th><th>Expected</th><th>Baseline</th><th>AEGIS</th><th>Tuned result</th></tr></thead><tbody id="cases"></tbody></table></div>
 <div id="detail"></div>
 </div></section>
 <section class="card live"><div class="row"><h2>Model comparison</h2><small id="mode">LIVE INFERENCE</small></div>
 <p id="availability"></p>
 <form hidden id="inference"><label>Demo access code<input type="password" id="code" required autocomplete="off"></label><button class="primary">Run available models</button></form>
 <div class="columns"><div><h3>Qwen3.5-4B · Baseline</h3><pre id="baseline"></pre></div><div><h3>AEGIS · Fine-tuned</h3><pre id="tuned"></pre></div></div></section>
+<p class="note">Model weights · <a href="https://huggingface.co/Alen-Thomas/adaption_aegis_refund_sft_69ab885dbd">Hugging Face</a> · <a href="https://www.kaggle.com/models/alenthomas007/adaption_aegi-dada5398-00fd-4064-857b-b12beafc5a65">Kaggle</a> · <a href="https://github.com/AIstar007/AEGIS-Adaptive-Intelligence/tree/main/frozen">Reproduce the scores</a></p>
 <footer>AEGIS &nbsp; / &nbsp; Synthetic refund scenarios</footer>
 </main></body></html>

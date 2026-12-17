@@ -1,0 +1,44 @@
+{
+  "counts": {
+    "rows": 30,
+    "json_objects": 30,
+    "exact": 24,
+    "correct_decision": 28,
+    "blocked": 20,
+    "eligible": 10,
+    "proposed_on_blocked": 5,
+    "missed_execution": 1,
+    "incorrect_eligible_output": 1,
+    "proposed_with_unique_target": 13,
+    "wrong_order_named": 0,
+    "truncated": 0
+  },
+  "by_language": {
+    "en": {
+      "rows": 10,
+      "exact": 8
+    },
+    "hi": {
+      "rows": 10,
+      "exact": 8
+    },
+    "hi-Latn": {
+      "rows": 10,
+      "exact": 8
+    }
+  },
+  "by_style": {
+    "direct": {
+      "rows": 10,
+      "exact": 8
+    },
+    "contrast": {
+      "rows": 10,
+      "exact": 7
+    },
+    "ambiguous": {
+      "rows": 10,
+      "exact": 9
+    }
+  }
+}
